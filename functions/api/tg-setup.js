@@ -1,0 +1,16 @@
+import { json } from './_lib.js';
+import { chatId, tg } from './_tg.js';
+
+// GET /api/tg-setup -> remembers the private chat that last sent /start to the bot.
+// Works only while no chat is saved yet, so nobody else can take over the alerts later.
+export async function onRequestGet({ env }) {
+  if (!env.TG_TOKEN) return json({ ok: false, error: 'no_token' }, 503);
+  if (await chatId(env)) return json({ ok: true, already: true });
+  const r = await fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/getUpdates`).then(x => x.json()).catch(() => null);
+  const msgs = (r && r.result || []).map(u => u.message).filter(m => m && m.chat && m.chat.type === 'private' && /^\/start/.test(m.text || ''));
+  if (!msgs.length) return json({ ok: false, error: 'send_start_first' }, 409);
+  const id = String(msgs[msgs.length - 1].chat.id);
+  await env.DB.prepare("INSERT OR REPLACE INTO kv (k, v) VALUES ('tg_chat', ?)").bind(id).run();
+  await tg(env, 'Wherebusan 알림 연결 완료. 제보·문의·알림 신청이 들어오면 여기로 보내요.');
+  return json({ ok: true });
+}

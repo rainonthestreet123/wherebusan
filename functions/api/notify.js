@@ -1,7 +1,8 @@
+import { tg } from './_tg.js';
 import { json, who } from './_lib.js';
 
 // POST /api/notify { email, lang, topic } -> sign up for a one-off alert (e.g. overseas shipping opens)
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   let b;
   try { b = await request.json(); } catch { return json({ error: 'bad_json' }, 400); }
   const email = String(b.email || '').trim().toLowerCase();
@@ -13,5 +14,7 @@ export async function onRequestPost({ request, env }) {
   const n = await env.DB.prepare('SELECT COUNT(*) c FROM subs WHERE who = ? AND ts > ?').bind(h, Date.now() - 864e5).first();
   if (n.c >= 5) return json({ error: 'limit' }, 429);
   await env.DB.prepare('INSERT OR REPLACE INTO subs (email, topic, lang, who, ts) VALUES (?, ?, ?, ?, ?)').bind(email, topic, lang, h, Date.now()).run();
+  const c = await env.DB.prepare('SELECT COUNT(*) c FROM subs').first();
+  waitUntil(tg(env, `📬 알림 신청 (${lang}, ${topic}) · 누적 ${c.c}명`));
   return json({ ok: true });
 }

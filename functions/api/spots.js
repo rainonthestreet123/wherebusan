@@ -1,3 +1,4 @@
+import { tg } from './_tg.js';
 import { TYPES, inBusan, json, who, ensure } from './_lib.js';
 
 // GET /api/spots -> every visible reported spot (no photos)
@@ -10,7 +11,7 @@ export async function onRequestGet({ env }) {
 }
 
 // POST /api/spots (multipart: type, lat, lng, photo) -> new unverified spot
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   await ensure(env.DB);
   let f;
   try { f = await request.formData(); } catch { return json({ error: 'bad_form' }, 400); }
@@ -34,5 +35,6 @@ export async function onRequestPost({ request, env }) {
   }
   const buf = await photo.arrayBuffer();
   const r = await env.DB.prepare('INSERT INTO spots (type, lat, lng, photo, who, created) VALUES (?, ?, ?, ?, ?, ?)').bind(type, lat, lng, buf, h, Date.now()).run();
+  waitUntil(tg(env, `📍 새 제보: ${type}\nhttps://www.google.com/maps?q=${lat},${lng}`));
   return json({ id: r.meta.last_row_id });
 }
