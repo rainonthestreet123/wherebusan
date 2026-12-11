@@ -102,16 +102,28 @@ def head(lang, title, desc, url, path_tail, ld=None):
     return '\n'.join(h)
 
 
+GL_H = {'ko': '여행 가이드', 'zh-TW': '旅遊指南', 'ja': '旅行ガイド', 'en': 'Travel guides'}
+MORE = {'ko': '더 보기', 'zh-TW': '查看更多', 'ja': 'もっと見る', 'en': 'Show more'}
+
+
+def _fold(lang, items, n=5):
+    if len(items) <= n + 1:
+        return ''.join(items)
+    return ''.join(items[:n]) + (f'<details class="more"><summary class="row"><span class="rt"><b>{e(MORE[lang])} ({len(items) - n})</b></span></summary>'
+                                 + ''.join(items[n:]) + '</details>')
+
+
 def area_links(lang):
     tx = TX[lang]
-    rows = ''.join(f'<a class="row" href="/{SLUG[lang]}/{k}/"><span class="rt"><b>{e(n[lang])}</b></span><span class="chev"></span></a>'
-                   for k, (c, n) in AREAS.items())
+    rows = [f'<a class="row" href="/{SLUG[lang]}/{k}/"><span class="rt"><b>{e(n[lang])}</b></span><span class="chev"></span></a>'
+            for k, (c, n) in AREAS.items()]
     order = guides.ORDER[lang]
     gs = sorted(guides.GUIDES, key=lambda g: order.index(g['slug']) if g['slug'] in order else 99)
-    gl = ''.join(f'<a class="row" href="/{SLUG[lang]}/guide/{g["slug"]}/"><span class="rt"><b>{e(guides.NAMES[g["slug"]][lang])}</b></span><span class="chev"></span></a>' for g in gs)
-    shop = (gl + f'<a class="row" href="/{SLUG[lang]}/shopping/"><span class="rt"><b>{e(shopping.SHOP_LINK[lang])}</b></span><span class="chev"></span></a>'
-            f'<a class="row" href="/{SLUG[lang]}/olive-young/"><span class="rt"><b>{e(oliveyoung.OY_LINK[lang])}</b></span><span class="chev"></span></a>')
-    return f'<div class="list"><div class="sh"><h2>{e(tx["areas"])}</h2></div><nav class="rows">{shop}{rows}</nav></div>'
+    gl = [f'<a class="row" href="/{SLUG[lang]}/guide/{g["slug"]}/"><span class="rt"><b>{e(guides.NAMES[g["slug"]][lang])}</b></span><span class="chev"></span></a>' for g in gs]
+    gl += [f'<a class="row" href="/{SLUG[lang]}/shopping/"><span class="rt"><b>{e(shopping.SHOP_LINK[lang])}</b></span><span class="chev"></span></a>',
+           f'<a class="row" href="/{SLUG[lang]}/olive-young/"><span class="rt"><b>{e(oliveyoung.OY_LINK[lang])}</b></span><span class="chev"></span></a>']
+    return (f'<div class="list" id="gl"><div class="sh"><h2>{e(GL_H[lang])}</h2></div><nav class="rows">{_fold(lang, gl)}</nav></div>'
+            f'<div class="list"><div class="sh"><h2>{e(tx["areas"])}</h2></div><nav class="rows">{_fold(lang, rows)}</nav></div>')
 
 
 def main():
