@@ -4,7 +4,7 @@ Run from the repo root:  python3 tools/gen.py
 Reads tools/index.src.html, tools/icons.json, toilets.json. Writes index.html,
 <lang>/index.html, <lang>/<area>/index.html, sitemap.xml, robots.txt.
 """
-import html, json, math, pathlib, sys
+import html, json, math, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import shopping, oliveyoung, guides, pages_extra as px
 from urllib.parse import quote
@@ -143,6 +143,7 @@ def main():
             al = area_links(lang)
             assert seo.endswith(al), path
             doc, seo = seo[:-len(al)], al
+            seo = re.sub(r'<a class="row" href="/' + re.escape(path) + r'/">.*?</a>', '', seo)
             cta = f'/{SLUG[lang]}/{wb["near"]}/' if wb.get('near') else f'/{SLUG[lang]}/'
             doc = (f'<a class="back" href="/{SLUG[lang]}/">← Wherebusan</a>' + doc
                    + f'<a class="cta" href="{cta}"><img src="/icons/fe/toilet.svg" alt="">{e(CTA[lang])}</a>')
@@ -279,8 +280,8 @@ def main():
             an = AREAS[g['area']][1][lang]
             extra += f'<a class="row" href="/{sl}/{g["area"]}/"><span class="rt"><b>{e(guides.NEAR[lang].format(a=an))}</b></span><span class="chev"></span></a>'
             body += f'<div class="list"><div class="rows">{extra}</div>' + (f'<p class="note">{e(AFF[lang])}</p>' if g.get('pass') or g.get('aff') else '') + '</div>'
-            src = ' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in g['src'])
-            body += f'<p class="note">{e(guides.UPD[lang])}<br>{e(guides.SRC[lang])}: {src}</p>' + area_links(lang)
+            src = '<br>'.join(f'<a href="{u}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in g['src'])
+            body += f'<p class="note">{e(guides.UPD[lang])}<br>{e(guides.SRC[lang])}:<br>{src}</p>' + area_links(lang)
             ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': gx['h1'], 'inLanguage': HREFLANG[lang], 'dateModified': '2026-12-11',
                   'description': gx['desc']}
             page(f'{sl}/guide/{g["slug"]}', lang, head(lang, gx['title'], gx['desc'], url, f'guide/{g["slug"]}/', ld), {'lang': lang, 'doc': 1, 'path': f'guide/{g["slug"]}/', 'near': g['area']}, body)
