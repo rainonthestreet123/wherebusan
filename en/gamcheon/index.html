@@ -70,7 +70,11 @@ button,input{font:inherit;color:inherit}
 
 <style>
 .note{font-size:13px;color:var(--sub);border:1px dashed var(--rule);border-radius:12px;padding:8px 12px;margin:14px 0 12px}
-.here{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-bottom:18px;scrollbar-width:none}
+.here{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-bottom:18px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);cursor:grab;user-select:none}
+.here.end{-webkit-mask-image:none;mask-image:none}
+.here::-webkit-scrollbar{display:none}
+.subf{display:flex;gap:8px;margin-top:4px}.subf input{flex:1;min-width:0;border:1px solid var(--rule);border-radius:24px;padding:12px 16px;font-size:16px;background:var(--tag);color:var(--ink)}
+.subf button{border:0;background:var(--rail);color:#fff;border-radius:24px;padding:0 18px;font-weight:800;font-size:15px;min-height:48px;cursor:pointer}
 .here span{flex:none;font-size:13px;color:var(--sub);font-weight:700;align-self:center;margin-right:2px}
 .here button{flex:none;border:1px solid var(--rule);background:var(--tag);border-radius:22px;padding:7px 13px;font-size:14px;font-weight:700;cursor:pointer;min-height:38px}
 .here button small{color:var(--sub);font-weight:600}
@@ -89,11 +93,11 @@ form .k{font-size:14px;font-weight:700}
 html:lang(ja) body,html:lang(zh-Hant) body{word-break:normal;line-break:strict}
 .rows.guide .rt small a{color:var(--p);font-weight:700;text-decoration:none;white-space:nowrap}
 .row .rn .num+small{display:inline;margin-left:2px}
-.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:24px}
 .cat{background:none;border:0;padding:0;cursor:pointer;text-align:center}
 .cat .ico{display:grid;place-items:center;aspect-ratio:1;border-radius:20px;background:var(--tag);border:1px solid var(--rule);box-shadow:var(--sh)}
-.cat .ico img{width:46%;height:46%}
-.cat b{display:block;font-size:14px;font-weight:800;margin-top:7px}
+.cat .ico img{width:62%;height:62%}
+.cat b{display:block;font-size:13.5px;font-weight:800;margin-top:7px}
 .cat small{display:block;font-size:12px;color:var(--sub);font-weight:600}
 .cat.on .ico{border:2px solid var(--ink);background:var(--ps)}
 </style>
@@ -224,7 +228,7 @@ const EMO = SETS.D.i;
 const T = {
  ko:{name:"한국어",short:"한국어",sample:"부산시 공공데이터 화장실 2,400여 곳이 들어 있어요. 쓰레기통·맛집은 여러분 제보로 채워가는 중이에요.",status:"베타",here:"지금 여기",catT:"뭘 찾으세요?",
   toilet:"화장실",bin:"쓰레기통",food:"맛집",transit:"교통",near:n=>`근처 ${n}곳`,guide:"이용 안내",nearest:"가장 가까운 곳",walkL:"걸어서",minU:"분",
-  R:{btn:{toilet:"휴지·비데·청결 알려주기",bin:"분리수거 되는지 알려주기",food:"맛·친절·위생 알려주기"},good:"맛",kind:"친절",hyg:"위생",fmenu:"외국어 메뉴",up:"좋았어요",down:"별로였어요",goodY:"맛있어요",goodN:"맛 별로",kindY:"친절해요",kindN:"불친절",hygY:"깨끗해요",hygN:"위생 별로",fmenuY:"외국어 메뉴",fmenuN:"외국어 메뉴 없음",gr:"Google 리뷰",t:"여기 어땠어요?",s:"한 번만 눌러도 다음 사람한테 큰 도움이 돼요.",paper:"휴지",bidet:"비데",clean:"청결",sep:"분리수거",has:"있음",none:"없음",sepY:"분리수거함 있음",sepN:"일반 쓰레기만",paperY:"휴지 있음",paperN:"휴지 없음",bidetY:"비데 있음",bidetN:"비데 없음",thx:"고마워요! 다음 사람한테 보여줄게요.",pick:"하나만 골라줘도 돼요.",send:"보내기"},go:"길찾기",found:"찾았어요",nf:"없었어요",next:"다른 후보",ok:"확인됨",unok:"미확인",chk:d=>d===0?"오늘 확인":`${d}일 전 확인`,
+  R:{btn:{toilet:"휴지·비데·청결 알려주기",bin:"분리수거 되는지 알려주기",food:"맛·친절·위생 알려주기"},good:"맛",kind:"친절",hyg:"위생",fmenu:"외국어 메뉴",up:"좋았어요",down:"별로였어요",goodY:"맛있어요",goodN:"맛 별로",kindY:"친절해요",kindN:"불친절",hygY:"깨끗해요",hygN:"위생 별로",fmenuY:"외국어 메뉴",fmenuN:"외국어 메뉴 없음",gr:"Google 리뷰",t:"여기 어땠어요?",s:"한 번만 눌러도 다음 사람한테 큰 도움이 돼요.",paper:"휴지",bidet:"비데",clean:"청결",sep:"분리수거",has:"있음",none:"없음",sepY:"분리수거함 있음",sepN:"일반 쓰레기만",paperY:"휴지 있음",paperN:"휴지 없음",bidetY:"비데 있음",bidetN:"비데 없음",thx:"고마워요! 다음 사람한테 보여줄게요.",pick:"하나만 골라줘도 돼요.",send:"보내기"},shop:"쇼핑",shopS:"올리브영·면세",oy:"가까운 올리브영",oyS:"지도에서 내 주변 올리브영 매장을 바로 보여줘요.",oyGo:"올리브영 찾기",shopN:"근처 쇼핑 명소",guideL:"면세·택스리펀드 가이드",sub:"집에 가서도 한국 화장품 다시 사고 싶다면?",subS:"해외 배송을 열면 이메일로 알려드릴게요.",subPh:"이메일 주소",subGo:"알림 받기",subOk:"신청됐어요! 열리면 알려드릴게요.",subBad:"이메일 주소를 확인해 주세요.",go:"길찾기",found:"찾았어요",nf:"없었어요",next:"다른 후보",ok:"확인됨",unok:"미확인",chk:d=>d===0?"오늘 확인":`${d}일 전 확인`,
   menu:"외국어 메뉴",card:"해외카드",solo:"혼밥",report:"여기 있어요 · 제보하기",repT:"뭘 찾으셨어요?",repS:"사진 한 장이면 끝나요. 가입은 필요 없어요.",
   photo:"사진 찍기",photoOk:"사진 준비됨",send:"제보 보내기",cancel:"닫기",needPhoto:"사진이 있어야 제보할 수 있어요.",needType:"종류를 먼저 골라주세요.",
   sent:"검사 통과! 미확인 핀으로 올라갔어요. 두 사람이 확인하면 '확인됨'이 돼요. (프로토타입: 위치·AI 검사는 흉내만 내요)",
@@ -234,7 +238,7 @@ const T = {
   sp:{seomyeon:"서면역",station:"부산역",haeundae:"해운대",gwangalli:"광안리",nampo:"남포역"},letter:"샘플",ty:["공중화장실","개방화장실","간이화장실","이동화장실"],h24:"24시간",acc:"장애인 화장실",dia:"기저귀 교환대",quick:{toilet:"여기 화장실 있어요 · 사진 찍기",bin:"여기 쓰레기통 있어요 · 사진 찍기",food:"여기 맛집 있어요 · 사진 찍기"},sending:"올리는 중…",needGps:"내 위치를 켜야 제보할 수 있어요. 위치를 허용해 주세요.",sentR:"제보가 올라갔어요! 지금은 미확인으로 보이고, 2명이 찾았다고 하면 확인됨이 돼요.",failR:"전송에 실패했어요. 잠시 후 다시 해 주세요.",limitR:"오늘은 제보를 충분히 해주셨어요. 내일 다시 부탁해요!",outR:"부산 밖에서는 제보할 수 없어요.",kto:"한국관광공사 정보",gps:"내 위치",gpsWait:"위치 찾는 중…",gpsFail:"위치를 못 찾았어요. 아래에서 동네를 골라 주세요.",soon:"아직 모으는 중이에요. 보이면 제보해 주세요!",soonS:"준비 중",sentB:"고마워요! 제보 저장 기능은 곧 열려요. (베타)",outside:"부산 밖이라 가장 가까운 동네 기준으로 보여드려요.",src:m=>`부산시 공공데이터 · ${m} 기준`},
  "zh-TW":{name:"繁體中文",short:"繁中",sample:"收錄釜山市公開資料約 2,400 間廁所。垃圾桶和美食正靠大家回報慢慢補上。",status:"Beta",here:"我在",catT:"你要找什麼？",
   toilet:"廁所",bin:"垃圾桶",food:"美食",transit:"交通",near:n=>`附近 ${n} 處`,guide:"使用說明",nearest:"最近的地點",walkL:"步行",minU:"分",
-  R:{btn:{toilet:"回報衛生紙・免治馬桶・乾淨度",bin:"回報有沒有資源回收",food:"回報口味・服務・衛生"},good:"口味",kind:"服務",hyg:"衛生",fmenu:"外語菜單",up:"不錯",down:"不太好",goodY:"好吃",goodN:"口味普通",kindY:"服務親切",kindN:"服務不佳",hygY:"乾淨",hygN:"衛生不佳",fmenuY:"有外語菜單",fmenuN:"沒有外語菜單",gr:"Google 評論",t:"這裡怎麼樣？",s:"點一下就能幫到下一位旅客。",paper:"衛生紙",bidet:"免治馬桶",clean:"乾淨度",sep:"資源回收",has:"有",none:"沒有",sepY:"有資源回收桶",sepN:"只有一般垃圾",paperY:"有衛生紙",paperN:"沒有衛生紙",bidetY:"有免治馬桶",bidetN:"沒有免治馬桶",thx:"謝謝！會顯示給下一位旅客。",pick:"選一項就可以。",send:"送出"},go:"導航",found:"找到了",nf:"沒找到",next:"其他候選",ok:"已確認",unok:"未確認",chk:d=>d===0?"今天確認":`${d} 天前確認`,
+  R:{btn:{toilet:"回報衛生紙・免治馬桶・乾淨度",bin:"回報有沒有資源回收",food:"回報口味・服務・衛生"},good:"口味",kind:"服務",hyg:"衛生",fmenu:"外語菜單",up:"不錯",down:"不太好",goodY:"好吃",goodN:"口味普通",kindY:"服務親切",kindN:"服務不佳",hygY:"乾淨",hygN:"衛生不佳",fmenuY:"有外語菜單",fmenuN:"沒有外語菜單",gr:"Google 評論",t:"這裡怎麼樣？",s:"點一下就能幫到下一位旅客。",paper:"衛生紙",bidet:"免治馬桶",clean:"乾淨度",sep:"資源回收",has:"有",none:"沒有",sepY:"有資源回收桶",sepN:"只有一般垃圾",paperY:"有衛生紙",paperN:"沒有衛生紙",bidetY:"有免治馬桶",bidetN:"沒有免治馬桶",thx:"謝謝！會顯示給下一位旅客。",pick:"選一項就可以。",send:"送出"},shop:"購物",shopS:"Olive Young・免稅",oy:"最近的 Olive Young",oyS:"在地圖上直接顯示你附近的 Olive Young。",oyGo:"找 Olive Young",shopN:"附近購物景點",guideL:"免稅・退稅指南",sub:"回國後還想買韓國美妝？",subS:"開放海外配送時，我們會寄 email 通知你。",subPh:"Email",subGo:"通知我",subOk:"登記完成！開放時會通知你。",subBad:"請確認 email 地址。",go:"導航",found:"找到了",nf:"沒找到",next:"其他候選",ok:"已確認",unok:"未確認",chk:d=>d===0?"今天確認":`${d} 天前確認`,
   menu:"外語菜單",card:"海外卡",solo:"一人用餐",report:"這裡有 · 回報",repT:"你找到了什麼？",repS:"拍一張照片就完成，不需要註冊。",
   photo:"拍照",photoOk:"照片已準備",send:"送出回報",cancel:"關閉",needPhoto:"需要照片才能回報。",needType:"請先選擇種類。",
   sent:"檢查通過！已加入未確認標記。兩人確認後會變成「已確認」。（原型：位置與 AI 檢查為模擬）",
@@ -244,7 +248,7 @@ const T = {
   sp:{seomyeon:"西面站",station:"釜山站",haeundae:"海雲台",gwangalli:"廣安里",nampo:"南浦站"},letter:"範例",ty:["公共廁所","開放廁所","簡易廁所","移動廁所"],h24:"24小時",acc:"無障礙廁所",dia:"尿布台",quick:{toilet:"這裡有廁所・拍照",bin:"這裡有垃圾桶・拍照",food:"這裡有美食・拍照"},sending:"上傳中…",needGps:"要開啟定位才能回報，請允許位置權限。",sentR:"回報成功！目前顯示為未確認，2 人確認找到後就會變成已確認。",failR:"傳送失敗，請稍後再試。",limitR:"今天已經回報很多了，明天再麻煩你！",outR:"只能回報釜山境內的地點。",kto:"韓國觀光公社資料",gps:"我的位置",gpsWait:"正在定位…",gpsFail:"無法取得位置，請在下方選擇地區。",soon:"還在收集中，看到的話請回報！",soonS:"準備中",sentB:"謝謝！回報儲存功能即將開放。（Beta）",outside:"你不在釜山，先以最近的地區顯示。",src:m=>`釜山市公開資料 · ${m}`},
  ja:{name:"日本語",short:"日本語",sample:"釜山市の公開データからトイレ約2,400か所を収録。ゴミ箱とグルメはみなさんの報告で集めています。",status:"ベータ",here:"今ここ",catT:"何をお探しですか？",
   toilet:"トイレ",bin:"ゴミ箱",food:"グルメ",transit:"交通",near:n=>`近くに ${n} か所`,guide:"使い方",nearest:"いちばん近い場所",walkL:"徒歩",minU:"分",
-  R:{btn:{toilet:"紙・ウォシュレット・清潔さを教える",bin:"分別できるか教える",food:"味・接客・衛生を教える"},good:"味",kind:"接客",hyg:"衛生",fmenu:"外国語メニュー",up:"よかった",down:"いまいち",goodY:"おいしい",goodN:"味いまいち",kindY:"接客◎",kindN:"接客いまいち",hygY:"清潔",hygN:"衛生いまいち",fmenuY:"外国語メニューあり",fmenuN:"外国語メニューなし",gr:"Google レビュー",t:"どうでしたか？",s:"ワンタップで次の旅行者の助けになります。",paper:"トイレットペーパー",bidet:"ウォシュレット",clean:"清潔さ",sep:"分別",has:"あり",none:"なし",sepY:"分別ごみ箱あり",sepN:"一般ごみのみ",paperY:"紙あり",paperN:"紙なし",bidetY:"ウォシュレットあり",bidetN:"ウォシュレットなし",thx:"ありがとう！次の人に表示します。",pick:"1つ選ぶだけでOKです。",send:"送信"},go:"ルート案内",found:"見つかりました",nf:"ありませんでした",next:"ほかの候補",ok:"確認済み",unok:"未確認",chk:d=>d===0?"今日確認":`${d} 日前に確認`,
+  R:{btn:{toilet:"紙・ウォシュレット・清潔さを教える",bin:"分別できるか教える",food:"味・接客・衛生を教える"},good:"味",kind:"接客",hyg:"衛生",fmenu:"外国語メニュー",up:"よかった",down:"いまいち",goodY:"おいしい",goodN:"味いまいち",kindY:"接客◎",kindN:"接客いまいち",hygY:"清潔",hygN:"衛生いまいち",fmenuY:"外国語メニューあり",fmenuN:"外国語メニューなし",gr:"Google レビュー",t:"どうでしたか？",s:"ワンタップで次の旅行者の助けになります。",paper:"トイレットペーパー",bidet:"ウォシュレット",clean:"清潔さ",sep:"分別",has:"あり",none:"なし",sepY:"分別ごみ箱あり",sepN:"一般ごみのみ",paperY:"紙あり",paperN:"紙なし",bidetY:"ウォシュレットあり",bidetN:"ウォシュレットなし",thx:"ありがとう！次の人に表示します。",pick:"1つ選ぶだけでOKです。",send:"送信"},shop:"ショッピング",shopS:"オリヤン・免税",oy:"近くのオリーブヤング",oyS:"近くのオリーブヤングを地図ですぐ表示します。",oyGo:"オリーブヤングを探す",shopN:"近くのショッピングスポット",guideL:"免税・タックスリファンドガイド",sub:"帰国後も韓国コスメを買いたい？",subS:"海外配送を始めたらメールでお知らせします。",subPh:"メールアドレス",subGo:"通知を受け取る",subOk:"登録しました！始まったらお知らせします。",subBad:"メールアドレスを確認してください。",go:"ルート案内",found:"見つかりました",nf:"ありませんでした",next:"ほかの候補",ok:"確認済み",unok:"未確認",chk:d=>d===0?"今日確認":`${d} 日前に確認`,
   menu:"外国語メニュー",card:"海外カード",solo:"一人OK",report:"ここにあります・報告",repT:"何を見つけましたか？",repS:"写真1枚で完了です。登録は不要です。",
   photo:"写真を撮る",photoOk:"写真の準備ができました",send:"報告を送る",cancel:"閉じる",needPhoto:"報告には写真が必要です。",needType:"先に種類を選んでください。",
   sent:"チェック通過！未確認ピンとして追加されました。2人が確認すると「確認済み」になります。（プロトタイプ：位置・AIチェックは模擬です）",
@@ -254,7 +258,7 @@ const T = {
   sp:{seomyeon:"西面駅",station:"釜山駅",haeundae:"海雲台",gwangalli:"広安里",nampo:"南浦駅"},letter:"サンプル",ty:["公衆トイレ","開放トイレ","簡易トイレ","移動式トイレ"],h24:"24時間",acc:"多目的トイレ",dia:"おむつ台",quick:{toilet:"ここにトイレあり・写真を撮る",bin:"ここにゴミ箱あり・写真を撮る",food:"ここにグルメあり・写真を撮る"},sending:"送信中…",needGps:"報告するには現在地をオンにしてください。",sentR:"報告しました！今は未確認で表示され、2人が「見つかった」と押すと確認済みになります。",failR:"送信に失敗しました。少ししてからもう一度お試しください。",limitR:"今日はたくさん報告していただきました。また明日お願いします！",outR:"釜山の外からは報告できません。",kto:"韓国観光公社の情報",gps:"現在地",gpsWait:"現在地を取得中…",gpsFail:"現在地を取得できませんでした。下から地域を選んでください。",soon:"まだ集めているところです。見つけたら報告してください！",soonS:"準備中",sentB:"ありがとうございます！報告の保存機能はまもなく公開します。（ベータ）",outside:"釜山の外にいるため、近い地域で表示します。",src:m=>`釜山市公開データ · ${m}時点`},
  en:{name:"English",short:"EN",sample:"2,400+ toilets from Busan City open data. Trash bins and food spots are being added from traveler reports.",status:"Beta",here:"I'm at",catT:"What do you need?",
   toilet:"Toilet",bin:"Trash bin",food:"Food",transit:"Transit",near:n=>`${n} nearby`,guide:"How-to",nearest:"Closest spot",walkL:"Walk",minU:"min",
-  R:{btn:{toilet:"Paper? Bidet? Rate this toilet",bin:"Is there recycling? Tell us",food:"Taste? Service? Rate this place"},good:"Taste",kind:"Service",hyg:"Hygiene",fmenu:"Foreign-language menu",up:"Good",down:"Not good",goodY:"Tasty",goodN:"Taste meh",kindY:"Friendly",kindN:"Unfriendly",hygY:"Clean",hygN:"Not clean",fmenuY:"English/foreign menu",fmenuN:"No foreign menu",gr:"Google reviews",t:"How was it?",s:"One tap helps the next traveler.",paper:"Toilet paper",bidet:"Bidet",clean:"Cleanliness",sep:"Recycling",has:"Yes",none:"No",sepY:"Recycling bins",sepN:"General trash only",paperY:"Has paper",paperN:"No paper",bidetY:"Bidet",bidetN:"No bidet",thx:"Thanks! The next traveler will see this.",pick:"Pick at least one.",send:"Send"},go:"Directions",found:"Found it",nf:"Not there",next:"Other options",ok:"Verified",unok:"Unverified",chk:d=>d===0?"Checked today":`Checked ${d}d ago`,
+  R:{btn:{toilet:"Paper? Bidet? Rate this toilet",bin:"Is there recycling? Tell us",food:"Taste? Service? Rate this place"},good:"Taste",kind:"Service",hyg:"Hygiene",fmenu:"Foreign-language menu",up:"Good",down:"Not good",goodY:"Tasty",goodN:"Taste meh",kindY:"Friendly",kindN:"Unfriendly",hygY:"Clean",hygN:"Not clean",fmenuY:"English/foreign menu",fmenuN:"No foreign menu",gr:"Google reviews",t:"How was it?",s:"One tap helps the next traveler.",paper:"Toilet paper",bidet:"Bidet",clean:"Cleanliness",sep:"Recycling",has:"Yes",none:"No",sepY:"Recycling bins",sepN:"General trash only",paperY:"Has paper",paperN:"No paper",bidetY:"Bidet",bidetN:"No bidet",thx:"Thanks! The next traveler will see this.",pick:"Pick at least one.",send:"Send"},shop:"Shopping",shopS:"Olive Young · tax-free",oy:"Nearest Olive Young",oyS:"Opens a map of Olive Young stores around you.",oyGo:"Find Olive Young",shopN:"Shopping spots nearby",guideL:"Tax-free & tax refund guide",sub:"Want Korean beauty after you fly home?",subS:"We will email you when we start shipping abroad.",subPh:"Email address",subGo:"Notify me",subOk:"You are on the list! We will let you know.",subBad:"Please check the email address.",go:"Directions",found:"Found it",nf:"Not there",next:"Other options",ok:"Verified",unok:"Unverified",chk:d=>d===0?"Checked today":`Checked ${d}d ago`,
   menu:"English menu",card:"Foreign cards",solo:"Solo OK",report:"Add a spot · Report",repT:"What did you find?",repS:"One photo and you're done. No sign-up.",
   photo:"Take a photo",photoOk:"Photo ready",send:"Send report",cancel:"Close",needPhoto:"A photo is needed to report.",needType:"Pick a type first.",
   sent:"Passed the check! Added as an unverified pin. It becomes Verified when two people confirm it. (Prototype: location and AI checks are simulated)",
@@ -283,6 +287,7 @@ function openRate(pid,c){const R=t().R;rateP=pid;rateC=c;rateV={};
   $("rateQ").innerHTML=c==="toilet"?two("paper",R.has,R.none)+two("bidet",R.has,R.none)+`<div class="rq"><b>${esc(R.clean)}</b><div class="five">${[1,2,3,4,5].map(n=>`<button data-rv="clean:${n}">★${n}</button>`).join("")}</div></div>`:c==="food"?two("good",R.up,R.down)+two("kind",R.up,R.down)+two("hyg",R.up,R.down)+two("fmenu",R.has,R.none):two("sep",R.sepY,R.sepN);
   openS("rateSheet")}
 let TOI=[],REP=[],TOUR={},photoFile=null,me=null,map=null,mapReady=false,meMk=null,pinMk=null;
+const CI={toilet:"/icons/fe/toilet.svg",bin:"/icons/fe/bin.svg",food:"/icons/fe/food.svg",transit:"/icons/fe/transit.svg",shop:"/icons/fe/shop.svg"};let SHOP={};
 const FOODTAG=[["menu","card","solo"],["card","solo"],["menu"]];
 let lang="en",spot=WB.area||"gps",cat="toilet",skip=new Set(),extra=[],repType=null,photo=false,chosen=false;
 try{if(WB.lang){lang=WB.lang;chosen=true;throw 0}const s=localStorage.getItem("wb-lang");if(s&&T[s]){lang=s;chosen=true}else{const n=(navigator.language||"").toLowerCase();lang=n.startsWith("zh")?"zh-TW":n.startsWith("ja")?"ja":n.startsWith("ko")?"ko":"en"}}catch(e){}
@@ -315,8 +320,13 @@ function render(){
   $("status").textContent=tt.status;$("sampleNote").textContent=tt.sample;$("catT").textContent=tt.catT;
   $("seg").innerHTML=Object.keys(T).map(k=>`<button data-lang="${k}" class="${k===lang?"on":""}" lang="${k}">${T[k].short}</button>`).join("");
   $("here").innerHTML=`<span>${esc(tt.here)}</span><button data-spot="gps" class="gps ${spot==="gps"?"on":""}">◎ ${esc(spot==="gps"&&!me?tt.gpsWait:tt.gps)}</button>`+Object.keys(SPOTS).sort((x,y)=>(y===WB.area)-(x===WB.area)).map(k=>`<button data-spot="${k}" class="${k===spot?"on":""}">${esc(spName(k,lang))}${lang!=="ko"?` <small>${esc(spName(k,"ko"))}</small>`:""}</button>`).join("");
-  $("cats").innerHTML=["toilet","bin","food","transit"].map(k=>`<button class="cat ${k===cat?"on":""}" data-cat="${k}"><span class="ico"><img src="${EMO[k]}" alt=""></span><b>${esc(tt[k])}</b><small>${k==="transit"?esc(tt.guide):esc(k==="toilet"||nearN(k)?tt.near(nearN(k)):tt.soonS)}</small></button>`).join("");
-  $("fabIco").src=cat==="transit"?EMO.pin:EMO.camera;$("fabTxt").textContent=cat==="transit"?tt.report:tt.quick[cat];
+  $("cats").innerHTML=["toilet","bin","food","transit","shop"].map(k=>`<button class="cat ${k===cat?"on":""}" data-cat="${k}"><span class="ico"><img src="${CI[k]}" alt=""></span><b>${esc(tt[k])}</b><small>${k==="transit"?esc(tt.guide):k==="shop"?esc(tt.shopS):esc(k==="toilet"||nearN(k)?tt.near(nearN(k)):tt.soonS)}</small></button>`).join("");
+  const gen=cat==="transit"||cat==="shop";$("fabIco").src=gen?EMO.pin:EMO.camera;$("fabTxt").textContent=gen?tt.report:tt.quick[cat];
+  const h=$("here");if(h){const u=()=>h.classList.toggle("end",h.scrollLeft+h.clientWidth>=h.scrollWidth-4);u();if(!h.dataset.w){h.dataset.w=1;h.addEventListener("scroll",u,{passive:true});
+    h.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&h.scrollWidth>h.clientWidth){h.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+    let dx=null,sl=0,mv=0;h.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;dx=e.clientX;sl=h.scrollLeft;mv=0});
+    window.addEventListener("pointermove",e=>{if(dx===null)return;mv=Math.max(mv,Math.abs(e.clientX-dx));h.scrollLeft=sl-(e.clientX-dx)});
+    window.addEventListener("pointerup",()=>{dx=null});h.addEventListener("click",e=>{if(mv>6){e.stopPropagation();e.preventDefault();mv=0}},true)}}
   renderRes();
 }
 function renderRes(){
@@ -326,6 +336,14 @@ function renderRes(){
     r.innerHTML=(b?`<div class="sh"><h2>${esc(tt.stN)}</h2></div><article class="tagc"><div class="tagrow"><div class="tagl"><div class="chips"><span class="chip">${esc(tt.stC)}</span></div><h3>${esc(b.name)}</h3><div class="s">${esc(b.local)}</div></div><div class="tagr"><span class="k">${esc(tt.walkL)}</span><span class="big num">${mins(b.m)}<small>${esc(tt.minU)}</small></span><span class="m">${fm(b.m)}</span></div></div><div class="act"><a class="go" href="https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}&travelmode=walking" target="_blank" rel="noopener"><img src="${EMO.pin}" alt="">${esc(tt.go)}</a></div></article>`:`<div class="sh"><h2>${esc(tt.stN)}</h2></div><p class="note">${esc(tt.stLoad)}</p>`)
       +`<div class="fig" id="fig"></div>`+(sts.length>1?`<div class="list"><div class="sh"><h2>${esc(tt.next)}</h2></div><div class="rows">${sts.slice(1,4).map(p=>`<a class="row" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=walking" target="_blank" rel="noopener"><span class="ri"><img src="${EMO.transit}" alt=""></span><span class="rt"><b>${esc(p.name)}</b><small>${esc(p.local)}</small></span><span class="rn"><small>${esc(tt.walkL)}</small><span class="num">${mins(p.m)}${esc(tt.minU)}</span></span><span class="chev"></span></a>`).join("")}</div></div>`:"")+gd;
     drawMap(sts);return}
+  if(cat==="shop"){const [la,lo]=here(),tk=lang+"|"+la.toFixed(3)+"|"+lo.toFixed(3);
+    if(!SHOP[tk]){SHOP[tk]=[];fetch(`/api/places?lang=${encodeURIComponent(lang)}&type=shop&lat=${la}&lng=${lo}`).then(r=>r.ok?r.json():[]).then(d=>{if(Array.isArray(d)&&d.length){SHOP[tk]=d;if(cat==="shop")renderRes()}}).catch(()=>{})}
+    const sh=SHOP[tk].map(x=>({id:"k"+x.id,lat:x.lat,lng:x.lng,name:x.title,local:x.addr,m:dist(la,lo,x.lat,x.lng)})).sort((a,b)=>a.m-b.m).slice(0,6);
+    r.innerHTML=`<div class="sh"><h2>${esc(tt.oy)}</h2></div><article class="tagc"><div class="tagrow"><div class="tagl"><div class="chips"><span class="chip">${esc(tt.shop)}</span><span class="chip t">Olive Young</span></div><h3>${esc(tt.oyGo)}</h3><div class="s">${esc(tt.oyS)}</div></div></div><div class="act"><a class="go" href="https://www.google.com/maps/search/${encodeURIComponent("올리브영")}/@${la},${lo},16z" target="_blank" rel="noopener"><img src="${EMO.pin}" alt="">${esc(tt.oyGo)}</a></div></article>`
+     +`<div class="list"><div class="rows"><a class="row" href="/${SLUG[lang]}/shopping/"><span class="ri"><img src="${CI.shop}" alt=""></span><span class="rt"><b>${esc(tt.guideL)}</b></span><span class="chev"></span></a></div></div>`
+     +(sh.length?`<div class="list"><div class="sh"><h2>${esc(tt.shopN)}</h2></div><div class="rows">${sh.map(p=>`<a class="row" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=walking" target="_blank" rel="noopener"><span class="ri"><img src="${CI.shop}" alt=""></span><span class="rt"><b>${esc(p.name)}</b><small>${esc(p.local)} · ${esc(tt.kto)}</small></span><span class="rn"><small>${esc(tt.walkL)}</small><span class="num">${p.m<3000?mins(p.m)+esc(tt.minU):fm(p.m)}</span></span><span class="chev"></span></a>`).join("")}</div></div>`:"")
+     +`<div class="list"><div class="sh"><h2>${esc(tt.sub)}</h2></div><p class="note" style="margin:0 0 8px">${esc(tt.subS)}</p><form class="subf" id="subF"><input type="email" id="subE" required placeholder="${esc(tt.subPh)}" autocomplete="email"><button>${esc(tt.subGo)}</button></form></div>`;
+    return}
   const ps=places(cat);
   if(!ps.length){r.innerHTML=`<div class="tagc"><div class="tagrow"><div class="tagl"><h3>${esc(tt.soon)}</h3><div class="s">${esc(tt.repS)}</div></div></div><div class="act"><button class="go" data-report style="border:0;cursor:pointer"><img src="${EMO.camera}" alt="">${esc(tt.quick[cat])}</button></div></div>`;return}
   const b=ps[0],url=`https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}&travelmode=walking`;
@@ -336,7 +354,7 @@ function renderRes(){
      <div class="tagr"><span class="k">${esc(tt.walkL)}</span><span class="big num">${mins(b.m)}<small>${esc(tt.minU)}</small></span><span class="m">${fm(b.m)}</span></div></div>
      <div class="act"><a class="go" href="${url}" target="_blank" rel="noopener"><img src="${EMO.pin}" alt="">${esc(tt.go)}</a><button data-found="${b.id}">${esc(tt.found)}</button><button data-nf="${b.id}">${esc(tt.nf)}</button>${cat==="food"?`<a class="gr" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.name+" "+b.local)}" target="_blank" rel="noopener">${esc(tt.R.gr)} ↗</a>`:""}${tt.R.btn[cat]&&(b.real||b.kto||/^r\d+$/.test(b.id))?`<button data-rate="${pidOf(b)}" style="grid-column:1/-1">${esc(tt.R.btn[cat])}</button>`:""}</div></article>
    <div class="fig" id="fig"></div>
-   ${ps.length>1?`<div class="list"><div class="sh"><h2>${esc(tt.next)}</h2></div><div class="rows">${ps.slice(1,4).map(p=>`<button class="row" data-pick="${p.id}"><span class="ri"><img src="${EMO[cat]}" alt=""></span><span class="rt"><b>${esc(p.name)}</b><small>${tagChips(p).map(x=>esc(x[1])).concat([p.real||p.kto?esc(p.local):p.ok?"✓ "+esc(tt.ok):esc(tt.unok)]).join(" · ")}</small></span><span class="rn"><small>${esc(tt.walkL)}</small><span class="num">${mins(p.m)}${esc(tt.minU)}</span></span><span class="chev"></span></button>`).join("")}</div></div>`:""}`;
+   ${ps.length>1?`<div class="list"><div class="sh"><h2>${esc(tt.next)}</h2></div><div class="rows">${ps.slice(1,4).map(p=>`<button class="row" data-pick="${p.id}"><span class="ri"><img src="${CI[cat]}" alt=""></span><span class="rt"><b>${esc(p.name)}</b><small>${tagChips(p).map(x=>esc(x[1])).concat([p.real||p.kto?esc(p.local):p.ok?"✓ "+esc(tt.ok):esc(tt.unok)]).join(" · ")}</small></span><span class="rn"><small>${esc(tt.walkL)}</small><span class="num">${mins(p.m)}${esc(tt.minU)}</span></span><span class="chev"></span></button>`).join("")}</div></div>`:""}`;
   drawMap(ps);loadTags(ps);
 }
 const NAMEKEY={ko:["name:ko","name"],"zh-TW":["name:zh-Hant","name:zh","name_int","name"],ja:["name:ja","name_int","name"],en:["name:en","name_en","name_int","name"]};
@@ -399,7 +417,7 @@ $("quickIn").addEventListener("change",async e=>{const f=e.target.files[0],tt=t(
   catch(x){toast(tt.failR)}
   render()});
 function openReport(){
-  const tt=t();repType=cat!=="transit"?cat:null;photo=false;$("photoIn").value="";
+  const tt=t();repType=cat!=="transit"&&cat!=="shop"?cat:null;photo=false;$("photoIn").value="";
   $("repT").textContent=tt.repT;$("repS").textContent=tt.repS;$("photoTxt").textContent=tt.photo;$("camIco").src=EMO.camera;
   $("repGo").textContent=tt.send;$("repClose").textContent=tt.cancel;$("repMsg").className="msg";
   $("repOpts").innerHTML=["toilet","bin","food"].map(k=>`<button data-rt="${k}" class="${k===repType?"on":""}"><img src="${EMO[k]}" alt="">${esc(tt[k])}</button>`).join("");
@@ -418,7 +436,7 @@ document.addEventListener("click",e=>{
   if(el=q("[data-nf]")){vote(el.dataset.nf,-1);skip.add(el.dataset.nf);toast(tt.gone);render();return}
   if(el=q("[data-pick]")){const ps=places(cat),i=ps.findIndex(p=>p.id===el.dataset.pick);ps.slice(0,i).forEach(p=>skip.add(p.id));render();window.scrollTo({top:0,behavior:"smooth"});return}
   if(el=q("[data-lang]")){lang=el.dataset.lang;if(WB.lang){try{localStorage.setItem("wb-lang",lang)}catch(x){}location.href=`/${SLUG[lang]}/${WB.area?WB.area+"/":""}`;return}try{localStorage.setItem("wb-lang",lang)}catch(x){}$("hello").classList.remove("open");render();return}
-  if(q("#fab")||q("[data-report]")){if(cat==="transit")openReport();else quickReport(cat);return}
+  if(q("#fab")||q("[data-report]")){if(cat==="transit"||cat==="shop")openReport();else quickReport(cat);return}
   if(el=q("[data-rt]")){repType=el.dataset.rt;$("repOpts").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===el));return}
   if(q("#repGo")){const m=$("repMsg");
     if(!repType){m.className="msg bad";m.textContent=tt.needType;return}
@@ -428,6 +446,9 @@ document.addEventListener("click",e=>{
   if(el=q("[data-close]")){el.closest(".sheet").classList.remove("open");return}
   if(e.target.classList.contains("sheet"))e.target.classList.remove("open");
 });
+document.addEventListener("submit",e=>{if(e.target.id!=="subF")return;e.preventDefault();const tt=t(),v=$("subE").value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){toast(tt.subBad);return}
+  fetch("/api/notify",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:v,lang,topic:"shop"})}).then(r=>{toast(r.ok?tt.subOk:tt.subBad);if(r.ok)$("subE").value=""}).catch(()=>toast(tt.subBad))});
 function locate(){
   if(!navigator.geolocation){spot="seomyeon";toast(t().gpsFail);render();return}
   navigator.geolocation.getCurrentPosition(p=>{const c=[p.coords.latitude,p.coords.longitude];

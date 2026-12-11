@@ -1,5 +1,5 @@
 // Wherebusan service worker: app shell + toilet data offline, map tiles straight from the network.
-const V = 'wb-v1';
+const V = 'wb-v2';
 const SHELL = ['/', '/toilets.json', '/vendor/maplibre-gl.js', '/vendor/maplibre-gl.css', '/icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
