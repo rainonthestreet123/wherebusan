@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wherebusan — Toilets near you in Busan · 釜山廁所 · 釜山のトイレ</title>
+<meta name="description" content="Find the nearest public toilet in Busan in seconds. 2,400+ toilets from Busan City open data, in English, 繁體中文, 日本語 and 한국어.">
+<meta name="theme-color" content="#14161a">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<style>
+/* VOICE: 급한 여행자를 위한 도구. 짧고 단정하게. 어디 시리즈(어디팔지·어디싸지)와 한 가족.
+   IDEA: 어디싸지의 '마트 가격표' 문법을 길찾기에 옮김: 왼쪽 이름·칩, 세로 괘선, 오른쪽 큰 숫자(걸어서 N분).
+   PICTURE: 검정 레일 + 아이콘 타일 한 줄 + 가장 가까운 1곳 가격표 카드.
+   COLOUR and TYPE: 어디팔지/어디싸지 토큰(shelf #F3F5F9, tag #FFF, rule #DFE4EC, ink #1B1D21, rail #14161A, 브랜드 파랑 #2F6BEF). 숫자·워드마크 Black Han Sans, 나머지 Pretendard.
+   LAYOUT: 폰 한 열, 최대 520px, 좌우 16. 하단 고정 제보 바. */
+:root{color-scheme:light dark;--shelf:light-dark(#f3f5f9,#0f1114);--tag:light-dark(#fff,#1a1d22);--rule:light-dark(#dfe4ec,#2b3038);--ink:light-dark(#1b1d21,#eceef2);--sub:light-dark(#646b76,#9aa1ab);--rail:#14161a;--railsub:#a3a9b2;--p:#2f6bef;--ps:light-dark(#e8efff,#1d2a4a);--g:light-dark(#0b6e4c,#49c294);--gs:light-dark(#dff3e8,#16332a);--sh:0 1px 2px rgba(16,24,40,.05),0 4px 14px rgba(16,24,40,.06)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--shelf);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,"PingFang TC","Hiragino Sans","Noto Sans CJK TC",system-ui,sans-serif;word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+.num,.wm{font-family:"Black Han Sans","Pretendard Variable",sans-serif;font-weight:400;font-variant-numeric:tabular-nums}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px 110px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.rail{background:var(--rail);color:#fff;position:sticky;top:0;z-index:30}
+.railin{max-width:520px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:9px}
+.mark{width:32px;height:32px;flex:none}
+.wm{font-size:22px;letter-spacing:-.3px;line-height:1}
+.wm b{font-weight:400;color:#7aa7ff}
+.status{margin-left:auto;font-size:12.5px;color:var(--railsub);font-weight:600;white-space:nowrap}
+.lseg{max-width:520px;margin:0 auto;padding:0 16px 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.lseg button{border:1px solid #2b3038;background:transparent;color:var(--railsub);padding:8px 2px;font-weight:800;font-size:14px;cursor:pointer;min-height:42px}
+.lseg button:first-child{border-radius:12px 0 0 12px}.lseg button:last-child{border-radius:0 12px 12px 0}
+.lseg button+button{border-left:0}
+.lseg button.on{background:#fff;color:var(--rail);border-color:#fff}
+</style>
+<header class="rail">
+  <div class="railin">
+    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#2f6bef"/><circle cx="32" cy="50" r="15" fill="none" stroke="#fff" stroke-width="13"/><circle cx="32" cy="50" r="4" fill="#14161a"/><path d="M80 35.5H64Q57.5 35.5 57.5 42V58Q57.5 64.5 64 64.5H80" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="wm">Where<b>busan</b></div>
+    <div class="status" id="status"></div>
+  </div>
+  <div class="lseg" id="seg" role="group" aria-label="Language"></div>
+</header>
+
+<style>
+.note{font-size:13px;color:var(--sub);border:1px dashed var(--rule);border-radius:12px;padding:8px 12px;margin:14px 0 12px}
+.here{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-bottom:18px;scrollbar-width:none}
+.here span{flex:none;font-size:13px;color:var(--sub);font-weight:700;align-self:center;margin-right:2px}
+.here button{flex:none;border:1px solid var(--rule);background:var(--tag);border-radius:22px;padding:7px 13px;font-size:14px;font-weight:700;cursor:pointer;min-height:38px}
+.here button small{color:var(--sub);font-weight:600}
+.here button.on{background:var(--ink);color:var(--shelf);border-color:var(--ink)}
+.here button.on small{color:inherit;opacity:.7}
+.sh{display:flex;align-items:baseline;gap:8px;margin:0 2px 10px}
+.sh h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.3px}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.cat{background:none;border:0;padding:0;cursor:pointer;text-align:center}
+.cat .ico{display:grid;place-items:center;aspect-ratio:1;border-radius:20px;background:var(--tag);border:1px solid var(--rule);box-shadow:var(--sh)}
+.cat .ico img{width:46%;height:46%}
+.cat b{display:block;font-size:14px;font-weight:800;margin-top:7px}
+.cat small{display:block;font-size:12px;color:var(--sub);font-weight:600}
+.cat.on .ico{border:2px solid var(--ink);background:var(--ps)}
+</style>
+<main class="wrap">
+<p class="note" id="sampleNote"></p>
+<nav class="here" id="here" aria-label="location"></nav>
+<div class="sh"><h2 id="catT"></h2></div>
+<section class="cats" id="cats"></section>
+
+<style>
+.tagc{background:var(--tag);border:1px solid var(--rule);border-radius:20px;box-shadow:var(--sh);overflow:hidden}
+.tagrow{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:16px}
+.tagl{padding-right:14px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.chip{font-size:12.5px;font-weight:700;border:1px solid var(--rule);background:var(--shelf);color:var(--sub);border-radius:8px;padding:2px 8px}
+.chip.ok{background:var(--gs);border-color:transparent;color:var(--g)}
+.chip.t{background:var(--ps);border-color:transparent;color:var(--p)}
+.tagl h3{margin:0;font-size:18px;font-weight:800;line-height:1.3;letter-spacing:-.3px}
+.tagl .s{font-size:13px;color:var(--sub);margin-top:4px}
+.tagr{border-left:1px solid var(--rule);padding-left:16px;min-width:96px;display:flex;flex-direction:column;justify-content:center}
+.tagr .k{font-size:13px;font-weight:700}
+.tagr .big{font-size:40px;line-height:1.05;margin:2px 0}
+.tagr .big small{font-size:18px;margin-left:2px}
+.tagr .m{font-size:13px;color:var(--sub)}
+.act{border-top:1px solid var(--rule);padding:12px 16px 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.go{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--rail);color:#fff;text-decoration:none;font-weight:800;font-size:16px;border-radius:24px;padding:13px;min-height:50px}
+.go img{width:20px;height:20px;filter:brightness(0) invert(1)}
+.act button{border:1px solid var(--rule);background:var(--tag);border-radius:24px;padding:10px;font-weight:700;font-size:15px;cursor:pointer;min-height:46px}
+.fig{position:relative;height:300px;margin-top:12px;border:1px solid var(--rule);border-radius:20px;background:var(--tag);overflow:hidden}
+.fig .maplibregl-map{position:absolute;inset:0}
+.me{width:18px;height:18px;border-radius:50%;background:#2f6bef;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,107,239,.22)}
+.pin{width:34px;height:34px;transform:translateY(-14px)}
+.here button.gps{border-color:var(--p);color:var(--p)}
+.here button.gps.on{background:var(--p);border-color:var(--p);color:#fff}
+.list{margin-top:24px}
+.rows{background:var(--tag);border:1px solid var(--rule);border-radius:20px;box-shadow:var(--sh);overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--rule);padding:13px 14px 13px 16px;cursor:pointer;min-height:60px}
+.row:first-child{border-top:0}
+.row .ri{width:36px;height:36px;border-radius:11px;background:var(--ps);display:grid;place-items:center;flex:none}
+.row .ri img{width:60%;height:60%}
+.row .rt b{display:block;font-size:15.5px;font-weight:800}
+.row .rt small{font-size:12.5px;color:var(--sub)}
+.row .rn{margin-left:auto;text-align:right}
+.row .rn small{display:block;font-size:11.5px;color:var(--sub);font-weight:700}
+.row .rn .num{font-size:20px;line-height:1.1}
+.row .chev{width:9px;height:9px;border-right:2px solid var(--sub);border-top:2px solid var(--sub);transform:rotate(45deg);flex:none;margin-left:2px}
+.guide .row{cursor:default}
+.guide .rt small{display:block;font-size:14px;margin-top:2px;line-height:1.5}
+</style>
+<section id="res" aria-live="polite"></section>
+</main>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--rail);z-index:20;padding:10px 16px max(12px,env(safe-area-inset-bottom))}
+.bar button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:488px;margin:0 auto;border:0;background:#fff;color:var(--rail);font-weight:800;font-size:16px;border-radius:24px;padding:13px;cursor:pointer;min-height:50px}
+.bar img{width:22px;height:22px}
+.sheet{position:fixed;inset:0;background:rgba(10,12,16,.5);display:none;align-items:flex-end;justify-content:center;z-index:40}
+.sheet.open{display:flex}
+.panel{background:var(--tag);width:min(520px,100%);border-radius:24px 24px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.panel h3{margin:0 0 4px;font-size:20px;font-weight:800}
+.panel p{margin:0 0 14px;font-size:14.5px;color:var(--sub)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opts button{border:1px solid var(--rule);background:var(--tag);border-radius:16px;padding:12px 6px;font-weight:800;font-size:14px;cursor:pointer;display:grid;justify-items:center;gap:6px;min-height:84px}
+.opts button img{width:28px;height:28px}
+.opts button.on{border:2px solid var(--ink);background:var(--ps)}
+.photo{display:flex;align-items:center;gap:10px;border:1.5px dashed var(--rule);border-radius:16px;padding:14px;margin-top:10px;cursor:pointer;font-weight:800;position:relative}
+.photo img{width:26px;height:26px}
+.photo input{position:absolute;opacity:0;width:1px;height:1px}
+.msg{margin-top:10px;font-size:14px;font-weight:700;border-radius:12px;padding:10px 12px;display:none}
+.msg.ok{display:block;background:var(--gs);color:var(--g)}
+.msg.bad{display:block;background:light-dark(#fdecea,#3a1c1c);color:light-dark(#c62828,#ef8a8a)}
+.pbtn{display:block;width:100%;border:0;border-radius:24px;padding:13px;font-weight:800;font-size:16px;cursor:pointer;min-height:50px;margin-top:12px;background:var(--rail);color:#fff}
+.tbtn{display:block;width:100%;border:0;background:none;color:var(--sub);font-weight:700;padding:12px;margin-top:4px;cursor:pointer;min-height:44px}
+.dlist{display:grid;gap:8px}
+.dlist button{display:flex;align-items:center;gap:10px;border:1px solid var(--rule);background:var(--tag);border-radius:16px;padding:13px 14px;font-weight:800;font-size:15px;color:var(--sub);min-height:52px}
+.dlist img{width:24px;height:24px}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:var(--shelf);font-weight:700;font-size:14.5px;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90%}
+.toast.show{opacity:1}
+.hello{position:fixed;inset:0;background:var(--rail);color:#fff;z-index:60;display:none;flex-direction:column;justify-content:center;padding:24px max(24px,calc(50% - 240px))}
+.hello.open{display:flex}
+.hello .mark{width:48px;height:48px;margin-bottom:18px}
+.hello h2{font-size:30px;line-height:1.15;margin:0 0 8px}
+.hello p{margin:0 0 22px;color:var(--railsub);font-size:15px}
+.hello button{display:flex;align-items:center;justify-content:space-between;width:100%;border:1px solid #2b3038;background:#1d2026;color:#fff;border-radius:16px;padding:16px 18px;margin-bottom:10px;font-size:19px;font-weight:800;cursor:pointer;min-height:60px}
+.hello button small{font-size:13px;font-weight:800;color:#7aa7ff}
+</style>
+<div class="bar"><button id="fab"><img alt="" id="fabIco"><span id="fabTxt"></span></button></div>
+
+<div class="sheet" id="repSheet" role="dialog" aria-modal="true"><div class="panel">
+  <h3 id="repT"></h3><p id="repS"></p>
+  <div class="opts" id="repOpts"></div>
+  <label class="photo"><img alt="" id="camIco"><span id="photoTxt"></span><input type="file" accept="image/*" capture="environment" id="photoIn"></label>
+  <div class="msg" id="repMsg"></div>
+  <button class="pbtn" id="repGo"></button>
+  <button class="tbtn" data-close id="repClose"></button>
+</div></div>
+<div class="sheet" id="donSheet" role="dialog" aria-modal="true"><div class="panel">
+  <h3 id="donT"></h3><p id="donS"></p>
+  <div class="dlist" id="donOpts"></div>
+  <button class="tbtn" data-close id="donLater"></button>
+</div></div>
+<div class="toast" id="toast"></div>
+<div class="hello" id="hello" role="dialog" aria-modal="true">
+  <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#2f6bef"/><circle cx="32" cy="50" r="15" fill="none" stroke="#fff" stroke-width="13"/><circle cx="32" cy="50" r="4" fill="#14161a"/><path d="M80 35.5H64Q57.5 35.5 57.5 42V58Q57.5 64.5 64 64.5H80" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2 class="wm">Welcome to Busan</h2><p>歡迎來到釜山 · 釜山へようこそ · 부산에 오신 걸 환영해요</p><div id="helloOpts"></div>
+</div>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script>
+{
+const SETS = {"D": {"i": {"toilet": "data:image/svg+xml;base64,PHN2ZwogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB3aWR0aD0iMjQiCiAgaGVpZ2h0PSIyNCIKICB2aWV3Qm94PSIwIDAgMjQgMjQiCiAgZmlsbD0ibm9uZSIKICBzdHJva2U9IiMyZjZiZWYiCiAgc3Ryb2tlLXdpZHRoPSIyIgogIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICBzdHJva2UtbGluZWpvaW49InJvdW5kIgogIGNsYXNzPSJpY29uIGljb24tdGFibGVyIGljb25zLXRhYmxlci1vdXRsaW5lIGljb24tdGFibGVyLXRvaWxldC1wYXBlciIKPgogIDxwYXRoIHN0cm9rZT0ibm9uZSIgZD0iTTAgMGgyNHYyNEgweiIgZmlsbD0ibm9uZSIgLz4KICA8cGF0aCBkPSJNMyAxMGEzIDcgMCAxIDAgNiAwYTMgNyAwIDEgMCAtNiAwIiAvPgogIDxwYXRoIGQ9Ik0yMSAxMGMwIC0zLjg2NiAtMS4zNDMgLTcgLTMgLTciIC8+CiAgPHBhdGggZD0iTTYgM2gxMiIgLz4KICA8cGF0aCBkPSJNMjEgMTB2MTBsLTMgLTFsLTMgMmwtMyAtM2wtMyAydi0xMCIgLz4KICA8cGF0aCBkPSJNNiAxMGguMDEiIC8+Cjwvc3ZnPg==", "bin": "data:image/svg+xml;base64,PHN2ZwogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB3aWR0aD0iMjQiCiAgaGVpZ2h0PSIyNCIKICB2aWV3Qm94PSIwIDAgMjQgMjQiCiAgZmlsbD0ibm9uZSIKICBzdHJva2U9IiMyZjZiZWYiCiAgc3Ryb2tlLXdpZHRoPSIyIgogIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICBzdHJva2UtbGluZWpvaW49InJvdW5kIgogIGNsYXNzPSJpY29uIGljb24tdGFibGVyIGljb25zLXRhYmxlci1vdXRsaW5lIGljb24tdGFibGVyLXRyYXNoIgo+CiAgPHBhdGggc3Ryb2tlPSJub25lIiBkPSJNMCAwaDI0djI0SDB6IiBmaWxsPSJub25lIiAvPgogIDxwYXRoIGQ9Ik00IDdsMTYgMCIgLz4KICA8cGF0aCBkPSJNMTAgMTFsMCA2IiAvPgogIDxwYXRoIGQ9Ik0xNCAxMWwwIDYiIC8+CiAgPHBhdGggZD0iTTUgN2wxIDEyYTIgMiAwIDAgMCAyIDJoOGEyIDIgMCAwIDAgMiAtMmwxIC0xMiIgLz4KICA8cGF0aCBkPSJNOSA3di0zYTEgMSAwIDAgMSAxIC0xaDRhMSAxIDAgMCAxIDEgMXYzIiAvPgo8L3N2Zz4=", "food": "data:image/svg+xml;base64,PHN2ZwogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB3aWR0aD0iMjQiCiAgaGVpZ2h0PSIyNCIKICB2aWV3Qm94PSIwIDAgMjQgMjQiCiAgZmlsbD0ibm9uZSIKICBzdHJva2U9IiMyZjZiZWYiCiAgc3Ryb2tlLXdpZHRoPSIyIgogIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICBzdHJva2UtbGluZWpvaW49InJvdW5kIgogIGNsYXNzPSJpY29uIGljb24tdGFibGVyIGljb25zLXRhYmxlci1vdXRsaW5lIGljb24tdGFibGVyLWJvd2wtY2hvcHN0aWNrcyIKPgogIDxwYXRoIHN0cm9rZT0ibm9uZSIgZD0iTTAgMGgyNHYyNEgweiIgZmlsbD0ibm9uZSIgLz4KICA8cGF0aCBkPSJNNCAxMWgxNmExIDEgMCAwIDEgMSAxdi41YzAgMS41IC0yLjUxNyA1LjU3MyAtNCA2LjV2MWExIDEgMCAwIDEgLTEgMWgtOGExIDEgMCAwIDEgLTEgLTF2LTFjLTEuNjg3IC0xLjA1NCAtNCAtNSAtNCAtNi41di0uNWExIDEgMCAwIDEgMSAtMSIgLz4KICA8cGF0aCBkPSJNMTkgN2wtMTQgMSIgLz4KICA8cGF0aCBkPSJNMTkgMmwtMTQgMyIgLz4KPC9zdmc+", "transit": "data:image/svg+xml;base64,PHN2ZwogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB3aWR0aD0iMjQiCiAgaGVpZ2h0PSIyNCIKICB2aWV3Qm94PSIwIDAgMjQgMjQiCiAgZmlsbD0ibm9uZSIKICBzdHJva2U9IiMyZjZiZWYiCiAgc3Ryb2tlLXdpZHRoPSIyIgogIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICBzdHJva2UtbGluZWpvaW49InJvdW5kIgogIGNsYXNzPSJpY29uIGljb24tdGFibGVyIGljb25zLXRhYmxlci1vdXRsaW5lIGljb24tdGFibGVyLXRyYWluIgo+CiAgPHBhdGggc3Ryb2tlPSJub25lIiBkPSJNMCAwaDI0djI0SDB6IiBmaWxsPSJub25lIiAvPgogIDxwYXRoIGQ9Ik0yMSAxM2MwIC0zLjg3IC0zLjM3IC03IC0xMCAtN2gtOCIgLz4KICA8cGF0aCBkPSJNMyAxNWgxNmEyIDIgMCAwIDAgMiAtMiIgLz4KICA8cGF0aCBkPSJNMyA2djVoMTcuNSIgLz4KICA8cGF0aCBkPSJNMyAxMXY0IiAvPgogIDxwYXRoIGQ9Ik04IDExdi01IiAvPgogIDxwYXRoIGQ9Ik0xMyAxMXYtNC41IiAvPgogIDxwYXRoIGQ9Ik0zIDE5aDE4IiAvPgo8L3N2Zz4=", "pin": "data:image/svg+xml;base64,PHN2ZwogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB3aWR0aD0iMjQiCiAgaGVpZ2h0PSIyNCIKICB2aWV3Qm94PSIwIDAgMjQgMjQiCiAgZmlsbD0ibm9uZSIKICBzdHJva2U9IiMyZjZiZWYiCiAgc3Ryb2tlLXdpZHRoPSIyIgogIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICBzdHJva2UtbGluZWpvaW49InJvdW5kIgogIGNsYXNzPSJpY29uIGljb24tdGFibGVyIGljb25zLXRhYmxlci1vdXRsaW5lIGljb24tdGFibGVyLW1hcC1waW4iCj4KICA8cGF0aCBzdHJva2U9Im5vbmUiIGQ9Ik0wIDBoMjR2MjRIMHoiIGZpbGw9Im5vbmUiIC8+CiAgPHBhdGggZD0iTTkgMTFhMyAzIDAgMSAwIDYgMGEzIDMgMCAwIDAgLTYgMCIgLz4KICA8cGF0aCBkPSJNMTcuNjU3IDE2LjY1N2wtNC4yNDMgNC4yNDNhMiAyIDAgMCAxIC0yLjgyNyAwbC00LjI0NCAtNC4yNDNhOCA4IDAgMSAxIDExLjMxNCAwIiAvPgo8L3N2Zz4=", "camera": "data:image/svg+xml;base64,PHN2ZwogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB3aWR0aD0iMjQiCiAgaGVpZ2h0PSIyNCIKICB2aWV3Qm94PSIwIDAgMjQgMjQiCiAgZmlsbD0ibm9uZSIKICBzdHJva2U9IiMyZjZiZWYiCiAgc3Ryb2tlLXdpZHRoPSIyIgogIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICBzdHJva2UtbGluZWpvaW49InJvdW5kIgogIGNsYXNzPSJpY29uIGljb24tdGFibGVyIGljb25zLXRhYmxlci1vdXRsaW5lIGljb24tdGFibGVyLWNhbWVyYSIKPgogIDxwYXRoIHN0cm9rZT0ibm9uZSIgZD0iTTAgMGgyNHYyNEgweiIgZmlsbD0ibm9uZSIgLz4KICA8cGF0aCBkPSJNNSA3aDFhMiAyIDAgMCAwIDIgLTJhMSAxIDAgMCAxIDEgLTFoNmExIDEgMCAwIDEgMSAxYTIgMiAwIDAgMCAyIDJoMWEyIDIgMCAwIDEgMiAydjlhMiAyIDAgMCAxIC0yIDJoLTE0YTIgMiAwIDAgMSAtMiAtMnYtOWEyIDIgMCAwIDEgMiAtMiIgLz4KICA8cGF0aCBkPSJNOSAxM2EzIDMgMCAxIDAgNiAwYTMgMyAwIDAgMCAtNiAwIiAvPgo8L3N2Zz4=", "coffee": "data:image/svg+xml;base64,PHN2ZwogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB3aWR0aD0iMjQiCiAgaGVpZ2h0PSIyNCIKICB2aWV3Qm94PSIwIDAgMjQgMjQiCiAgZmlsbD0ibm9uZSIKICBzdHJva2U9IiMyZjZiZWYiCiAgc3Ryb2tlLXdpZHRoPSIyIgogIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICBzdHJva2UtbGluZWpvaW49InJvdW5kIgogIGNsYXNzPSJpY29uIGljb24tdGFibGVyIGljb25zLXRhYmxlci1vdXRsaW5lIGljb24tdGFibGVyLWNvZmZlZSIKPgogIDxwYXRoIHN0cm9rZT0ibm9uZSIgZD0iTTAgMGgyNHYyNEgweiIgZmlsbD0ibm9uZSIgLz4KICA8cGF0aCBkPSJNMyAxNGMuODMgLjY0MiAyLjA3NyAxLjAxNyAzLjUgMWMxLjQyMyAuMDE3IDIuNjcgLS4zNTggMy41IC0xYy44MyAtLjY0MiAyLjA3NyAtMS4wMTcgMy41IC0xYzEuNDIzIC0uMDE3IDIuNjcgLjM1OCAzLjUgMSIgLz4KICA8cGF0aCBkPSJNOCAzYTIuNCAyLjQgMCAwIDAgLTEgMmEyLjQgMi40IDAgMCAwIDEgMiIgLz4KICA8cGF0aCBkPSJNMTIgM2EyLjQgMi40IDAgMCAwIC0xIDJhMi40IDIuNCAwIDAgMCAxIDIiIC8+CiAgPHBhdGggZD0iTTMgMTBoMTR2NWE2IDYgMCAwIDEgLTYgNmgtMmE2IDYgMCAwIDEgLTYgLTZ2LTUiIC8+CiAgPHBhdGggZD0iTTE2Ljc0NiAxNi43MjZhMyAzIDAgMSAwIC4yNTIgLTUuNTU1IiAvPgo8L3N2Zz4="}}};
+const EMO = SETS.D.i;
+const T = {
+ ko:{name:"한국어",short:"한국어",sample:"부산시 공공데이터 화장실 2,400여 곳이 들어 있어요. 쓰레기통·맛집은 여러분 제보로 채워가는 중이에요.",status:"베타",here:"지금 여기",catT:"뭘 찾으세요?",
+  toilet:"화장실",bin:"쓰레기통",food:"맛집",transit:"교통",near:n=>`근처 ${n}곳`,guide:"이용 안내",nearest:"가장 가까운 곳",walkL:"걸어서",minU:"분",
+  go:"길찾기",found:"찾았어요",nf:"없었어요",next:"다른 후보",ok:"확인됨",unok:"미확인",chk:d=>d===0?"오늘 확인":`${d}일 전 확인`,
+  menu:"외국어 메뉴",card:"해외카드",solo:"혼밥",report:"여기 있어요 · 제보하기",repT:"뭘 찾으셨어요?",repS:"사진 한 장이면 끝나요. 가입은 필요 없어요.",
+  photo:"사진 찍기",photoOk:"사진 준비됨",send:"제보 보내기",cancel:"닫기",needPhoto:"사진이 있어야 제보할 수 있어요.",needType:"종류를 먼저 골라주세요.",
+  sent:"검사 통과! 미확인 핀으로 올라갔어요. 두 사람이 확인하면 '확인됨'이 돼요. (프로토타입: 위치·AI 검사는 흉내만 내요)",
+  donT:"도움이 됐나요?",donS:"Wherebusan은 무료예요. 커피 한 잔으로 서버비를 보태주세요.",kofi:"Ko-fi로 후원 (준비 중)",toss:"토스로 후원 (준비 중)",later:"다음에",
+  thanks:"알려줘서 고마워요!",gone:"다음 후보를 보여드릴게요.",
+  tr:[["교통카드 충전","지하철역 충전기나 편의점에서 현금으로 충전해요."],["택시","기본요금 4,800원(2km까지, 2023년 기준 · 확인 필요). 밤 11시~새벽 4시는 할증이 붙어요."],["택시 부르기","카카오T 앱은 해외 번호로도 가입돼요. 큰길에서 빈 차 표시등을 찾으세요."]],
+  sp:{seomyeon:"서면역",station:"부산역",haeundae:"해운대",gwangalli:"광안리",nampo:"남포역"},letter:"샘플",ty:["공중화장실","개방화장실","간이화장실","이동화장실"],h24:"24시간",acc:"장애인 화장실",dia:"기저귀 교환대",gps:"내 위치",gpsWait:"위치 찾는 중…",gpsFail:"위치를 못 찾았어요. 아래에서 동네를 골라 주세요.",soon:"아직 모으는 중이에요. 보이면 제보해 주세요!",soonS:"준비 중",sentB:"고마워요! 제보 저장 기능은 곧 열려요. (베타)",outside:"부산 밖이라 가장 가까운 동네 기준으로 보여드려요.",src:m=>`부산시 공공데이터 · ${m} 기준`},
+ "zh-TW":{name:"繁體中文",short:"繁中",sample:"收錄釜山市公開資料約 2,400 間廁所。垃圾桶和美食正靠大家回報慢慢補上。",status:"Beta",here:"我在",catT:"你要找什麼？",
+  toilet:"廁所",bin:"垃圾桶",food:"美食",transit:"交通",near:n=>`附近 ${n} 處`,guide:"使用說明",nearest:"最近的地點",walkL:"步行",minU:"分",
+  go:"導航",found:"找到了",nf:"沒找到",next:"其他候選",ok:"已確認",unok:"未確認",chk:d=>d===0?"今天確認":`${d} 天前確認`,
+  menu:"外語菜單",card:"海外卡",solo:"一人用餐",report:"這裡有 · 回報",repT:"你找到了什麼？",repS:"拍一張照片就完成，不需要註冊。",
+  photo:"拍照",photoOk:"照片已準備",send:"送出回報",cancel:"關閉",needPhoto:"需要照片才能回報。",needType:"請先選擇種類。",
+  sent:"檢查通過！已加入未確認標記。兩人確認後會變成「已確認」。（原型：位置與 AI 檢查為模擬）",
+  donT:"有幫上忙嗎？",donS:"Wherebusan 是免費的。請一杯咖啡支持伺服器費用。",kofi:"用 Ko-fi 支持（準備中）",toss:"用 Toss 支持（準備中）",later:"下次再說",
+  thanks:"謝謝你告訴我們！",gone:"為你顯示下一個地點。",
+  tr:[["交通卡儲值","可在捷運站儲值機或便利商店用現金儲值。"],["計程車","起跳 4,800 韓元（2 公里內，2023 年標準・需確認）。晚上 11 點至凌晨 4 點加價。"],["叫車","Kakao T 可用海外號碼註冊。在大馬路上找空車燈。"]],
+  sp:{seomyeon:"西面站",station:"釜山站",haeundae:"海雲台",gwangalli:"廣安里",nampo:"南浦站"},letter:"範例",ty:["公共廁所","開放廁所","簡易廁所","移動廁所"],h24:"24小時",acc:"無障礙廁所",dia:"尿布台",gps:"我的位置",gpsWait:"正在定位…",gpsFail:"無法取得位置，請在下方選擇地區。",soon:"還在收集中，看到的話請回報！",soonS:"準備中",sentB:"謝謝！回報儲存功能即將開放。（Beta）",outside:"你不在釜山，先以最近的地區顯示。",src:m=>`釜山市公開資料 · ${m}`},
+ ja:{name:"日本語",short:"日本語",sample:"釜山市の公開データからトイレ約2,400か所を収録。ゴミ箱とグルメはみなさんの報告で集めています。",status:"ベータ",here:"今ここ",catT:"何をお探しですか？",
+  toilet:"トイレ",bin:"ゴミ箱",food:"グルメ",transit:"交通",near:n=>`近くに ${n} か所`,guide:"使い方",nearest:"いちばん近い場所",walkL:"徒歩",minU:"分",
+  go:"ルート案内",found:"見つかりました",nf:"ありませんでした",next:"ほかの候補",ok:"確認済み",unok:"未確認",chk:d=>d===0?"今日確認":`${d} 日前に確認`,
+  menu:"外国語メニュー",card:"海外カード",solo:"一人OK",report:"ここにあります・報告",repT:"何を見つけましたか？",repS:"写真1枚で完了です。登録は不要です。",
+  photo:"写真を撮る",photoOk:"写真の準備ができました",send:"報告を送る",cancel:"閉じる",needPhoto:"報告には写真が必要です。",needType:"先に種類を選んでください。",
+  sent:"チェック通過！未確認ピンとして追加されました。2人が確認すると「確認済み」になります。（プロトタイプ：位置・AIチェックは模擬です）",
+  donT:"お役に立ちましたか？",donS:"Wherebusan は無料です。コーヒー1杯分でサーバー代を応援してください。",kofi:"Ko-fi で応援（準備中）",toss:"Toss で応援（準備中）",later:"また今度",
+  thanks:"教えてくれてありがとうございます！",gone:"次の候補を表示します。",
+  tr:[["交通カードのチャージ","地下鉄駅のチャージ機かコンビニで現金でチャージできます。"],["タクシー","初乗り 4,800ウォン（2kmまで、2023年基準・要確認）。夜11時〜朝4時は割増です。"],["タクシーを呼ぶ","Kakao T は海外の電話番号でも登録できます。大通りで空車ランプを探してください。"]],
+  sp:{seomyeon:"西面駅",station:"釜山駅",haeundae:"海雲台",gwangalli:"広安里",nampo:"南浦駅"},letter:"サンプル",ty:["公衆トイレ","開放トイレ","簡易トイレ","移動式トイレ"],h24:"24時間",acc:"多目的トイレ",dia:"おむつ台",gps:"現在地",gpsWait:"現在地を取得中…",gpsFail:"現在地を取得できませんでした。下から地域を選んでください。",soon:"まだ集めているところです。見つけたら報告してください！",soonS:"準備中",sentB:"ありがとうございます！報告の保存機能はまもなく公開します。（ベータ）",outside:"釜山の外にいるため、近い地域で表示します。",src:m=>`釜山市公開データ · ${m}時点`},
+ en:{name:"English",short:"EN",sample:"2,400+ toilets from Busan City open data. Trash bins and food spots are being added from traveler reports.",status:"Beta",here:"I'm at",catT:"What do you need?",
+  toilet:"Toilet",bin:"Trash bin",food:"Food",transit:"Transit",near:n=>`${n} nearby`,guide:"How-to",nearest:"Closest spot",walkL:"Walk",minU:"min",
+  go:"Directions",found:"Found it",nf:"Not there",next:"Other options",ok:"Verified",unok:"Unverified",chk:d=>d===0?"Checked today":`Checked ${d}d ago`,
+  menu:"English menu",card:"Foreign cards",solo:"Solo OK",report:"Add a spot · Report",repT:"What did you find?",repS:"One photo and you're done. No sign-up.",
+  photo:"Take a photo",photoOk:"Photo ready",send:"Send report",cancel:"Close",needPhoto:"A photo is needed to report.",needType:"Pick a type first.",
+  sent:"Passed the check! Added as an unverified pin. It becomes Verified when two people confirm it. (Prototype: location and AI checks are simulated)",
+  donT:"Did this help?",donS:"Wherebusan is free. Buy us a coffee to help with server costs.",kofi:"Support on Ko-fi (coming soon)",toss:"Support with Toss (coming soon)",later:"Maybe later",
+  thanks:"Thanks for letting us know!",gone:"Here's the next closest spot.",
+  tr:[["Top up a transit card","Use the machines in subway stations or any convenience store, with cash."],["Taxi","Base fare ₩4,800 for the first 2 km (2023 rate, to be confirmed). Higher rates 11 pm–4 am."],["Getting a taxi","Kakao T accepts foreign phone numbers. On big roads, look for the lit vacancy sign."]],
+  sp:{seomyeon:"Seomyeon Stn.",station:"Busan Stn.",haeundae:"Haeundae",gwangalli:"Gwangalli",nampo:"Nampo Stn."},letter:"Sample",ty:["Public toilet","Open toilet (in a building)","Portable toilet","Mobile toilet"],h24:"Open 24h",acc:"Accessible",dia:"Baby changing",gps:"My location",gpsWait:"Finding you…",gpsFail:"Couldn't get your location. Pick an area below.",soon:"Still collecting. Spot one? Please report it!",soonS:"Coming soon",sentB:"Thank you! Saving reports opens soon. (Beta)",outside:"You're outside Busan, so we're showing the nearest area.",src:m=>`Busan City open data · ${m}`}
+};
+const SPOTS={seomyeon:[35.1578,129.0600],station:[35.1151,129.0422],haeundae:[35.1587,129.1604],gwangalli:[35.1532,129.1186],nampo:[35.0979,129.0346]};
+const OFF={toilet:[[.0011,.0004,1,0],[-.0018,.0021,1,3],[.0026,-.0019,0,9]],bin:[[-.0006,-.0009,1,1],[.0014,.0016,0,5],[-.0024,.0008,1,2]],food:[[.0009,-.0013,1,0],[-.0013,-.0022,1,4],[.0021,.0027,0,12]]};
+let TOI=[],me=null,map=null,mapReady=false,meMk=null,pinMk=null;
+const FOODTAG=[["menu","card","solo"],["card","solo"],["menu"]];
+let lang="en",spot="gps",cat="toilet",skip=new Set(),extra=[],repType=null,photo=false,chosen=false;
+try{const s=localStorage.getItem("wb-lang");if(s&&T[s]){lang=s;chosen=true}else{const n=(navigator.language||"").toLowerCase();lang=n.startsWith("zh")?"zh-TW":n.startsWith("ja")?"ja":n.startsWith("ko")?"ko":"en"}}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const t=()=>T[lang];
+function dist(a,b,c,d){const R=6371e3,r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.round(Math.sqrt(x*x+y*y)*R)}
+const fm=m=>m<1000?`${m}m`:`${(m/1000).toFixed(1)}km`;
+const mins=m=>Math.max(1,Math.round(m/80));
+function here(){return spot==="gps"&&me?me:SPOTS[spot==="gps"?"seomyeon":spot]}
+function places(c){
+  const [la,lo]=here(),tt=t();
+  let base;
+  if(c==="toilet"){
+    base=[];
+    TOI.forEach((r,i)=>{if(Math.abs(r[0]-la)>.02||Math.abs(r[1]-lo)>.025)return;
+      const tags=[];if(r[4])tags.push(r[4]==="24"?tt.h24:r[4]);if(r[5])tags.push(tt.acc);if(r[6])tags.push(tt.dia);
+      base.push({id:"t"+i,lat:r[0],lng:r[1],ok:true,real:true,upd:r[7],tags,name:tt.ty[r[3]],local:r[2]});});
+  }else base=[];
+  return base.filter(p=>!skip.has(p.id)).map(p=>({...p,m:dist(la,lo,p.lat,p.lng)})).sort((a,b)=>a.m-b.m);
+}
+const nearN=c=>places(c).filter(p=>p.m<=500).length;
+function render(){
+  const tt=t();document.documentElement.lang=lang;
+  $("status").textContent=tt.status;$("sampleNote").textContent=tt.sample;$("catT").textContent=tt.catT;
+  $("seg").innerHTML=Object.keys(T).map(k=>`<button data-lang="${k}" class="${k===lang?"on":""}" lang="${k}">${T[k].short}</button>`).join("");
+  $("here").innerHTML=`<span>${esc(tt.here)}</span><button data-spot="gps" class="gps ${spot==="gps"?"on":""}">◎ ${esc(spot==="gps"&&!me?tt.gpsWait:tt.gps)}</button>`+Object.keys(SPOTS).map(k=>`<button data-spot="${k}" class="${k===spot?"on":""}">${esc(tt.sp[k])}${lang!=="ko"?` <small>${esc(T.ko.sp[k])}</small>`:""}</button>`).join("");
+  $("cats").innerHTML=["toilet","bin","food","transit"].map(k=>`<button class="cat ${k===cat?"on":""}" data-cat="${k}"><span class="ico"><img src="${EMO[k]}" alt=""></span><b>${esc(tt[k])}</b><small>${k==="transit"?esc(tt.guide):esc(k==="toilet"?tt.near(nearN(k)):tt.soonS)}</small></button>`).join("");
+  $("fabIco").src=EMO.pin;$("fabTxt").textContent=tt.report;
+  renderRes();
+}
+function renderRes(){
+  const tt=t(),r=$("res");
+  if(cat==="transit"){r.innerHTML=`<div class="sh"><h2>${esc(tt.guide)}</h2></div><div class="rows guide">${tt.tr.map(x=>`<div class="row"><span class="ri"><img src="${EMO.transit}" alt=""></span><span class="rt"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span></div>`).join("")}</div>`;return}
+  const ps=places(cat);
+  if(!ps.length){r.innerHTML=`<div class="tagc"><div class="tagrow"><div class="tagl"><h3>${esc(tt.soon)}</h3><div class="s">${esc(tt.repS)}</div></div></div></div>`;return}
+  const b=ps[0],url=`https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}&travelmode=walking`;
+  r.innerHTML=`<div class="sh"><h2>${esc(tt.nearest)}</h2></div>
+   <article class="tagc"><div class="tagrow"><div class="tagl">
+     <div class="chips"><span class="chip">${esc(tt[cat])}</span>${b.real?"":`<span class="chip ${b.ok?"ok":""}">${b.ok?"✓ "+esc(tt.ok):esc(tt.unok)}</span>`}${b.tags.map(g=>`<span class="chip t">${esc(g)}</span>`).join("")}</div>
+     <h3>${esc(b.name)}</h3><div class="s">${esc(b.local)} · ${esc(b.real?tt.src(b.upd):tt.chk(b.days))}</div></div>
+     <div class="tagr"><span class="k">${esc(tt.walkL)}</span><span class="big num">${mins(b.m)}<small>${esc(tt.minU)}</small></span><span class="m">${fm(b.m)}</span></div></div>
+     <div class="act"><a class="go" href="${url}" target="_blank" rel="noopener"><img src="${EMO.pin}" alt="">${esc(tt.go)}</a><button data-found="${b.id}">${esc(tt.found)}</button><button data-nf="${b.id}">${esc(tt.nf)}</button></div></article>
+   <div class="fig" id="fig"></div>
+   ${ps.length>1?`<div class="list"><div class="sh"><h2>${esc(tt.next)}</h2></div><div class="rows">${ps.slice(1,4).map(p=>`<button class="row" data-pick="${p.id}"><span class="ri"><img src="${EMO[cat]}" alt=""></span><span class="rt"><b>${esc(p.name)}</b><small>${p.real?esc(p.local):p.ok?"✓ "+esc(tt.ok):esc(tt.unok)}</small></span><span class="rn"><small>${esc(tt.walkL)}</small><span class="num">${mins(p.m)}${esc(tt.minU)}</span></span><span class="chev"></span></button>`).join("")}</div></div>`:""}`;
+  drawMap(ps);
+}
+const NAMEKEY={ko:["name:ko","name"],"zh-TW":["name:zh-Hant","name:zh","name_int","name"],ja:["name:ja","name_int","name"],en:["name:en","name_en","name_int","name"]};
+function labelLang(){if(!mapReady)return;const ex=["coalesce",...NAMEKEY[lang].map(k=>["get",k])];
+  map.getStyle().layers.forEach(l=>{if(l.type==="symbol"&&l.layout&&l.layout["text-field"]&&l.source!=="toi")try{map.setLayoutProperty(l.id,"text-field",ex)}catch(e){}})}
+function toiGeo(){return{type:"FeatureCollection",features:TOI.map((r,i)=>({type:"Feature",properties:{id:"t"+i},geometry:{type:"Point",coordinates:[r[1],r[0]]}}))}}
+function drawMap(ps){
+  const f=$("fig");if(!f||typeof maplibregl==="undefined")return;
+  const [la,lo]=here(),b=ps[0];
+  if(map){f.appendChild(map.getContainer());map.resize()}
+  if(!map){
+    const c=document.createElement("div");f.appendChild(c);
+    map=new maplibregl.Map({container:c,style:"https://tiles.openfreemap.org/styles/liberty",center:[lo,la],zoom:16,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false});
+    map.touchZoomRotate.disableRotation();
+    map.on("load",()=>{mapReady=true;labelLang();
+      map.addSource("toi",{type:"geojson",data:toiGeo()});
+      map.addLayer({id:"toi",type:"circle",source:"toi",paint:{"circle-radius":["interpolate",["linear"],["zoom"],12,3,16,7],"circle-color":"#2f6bef","circle-opacity":.55,"circle-stroke-color":"#fff","circle-stroke-width":1.5}});
+      map.on("click","toi",e=>{const id=e.features[0].properties.id;const ps2=places(cat),k=ps2.findIndex(p=>p.id===id);if(k>0){ps2.slice(0,k).forEach(p=>skip.add(p.id));render()}});
+      map.on("mouseenter","toi",()=>map.getCanvas().style.cursor="pointer");map.on("mouseleave","toi",()=>map.getCanvas().style.cursor="");
+      map.setLayoutProperty("toi","visibility",cat==="toilet"?"visible":"none");
+    });
+  }else{if(mapReady){labelLang();map.setLayoutProperty("toi","visibility",cat==="toilet"?"visible":"none")}}
+  if(!meMk){const d=document.createElement("div");d.className="me";meMk=new maplibregl.Marker({element:d})}
+  meMk.setLngLat([lo,la]).addTo(map);
+  if(pinMk){pinMk.remove();pinMk=null}
+  if(b){const im=document.createElement("img");im.src=EMO.pin;im.className="pin";im.alt="";pinMk=new maplibregl.Marker({element:im,anchor:"bottom"}).setLngLat([b.lng,b.lat]).addTo(map);
+    const bb=new maplibregl.LngLatBounds([lo,la],[lo,la]);ps.slice(0,3).forEach(p=>bb.extend([p.lng,p.lat]));
+    map.fitBounds(bb,{padding:46,maxZoom:17,duration:map.loaded()?500:0})}
+  else map.jumpTo({center:[lo,la],zoom:15});
+}
+function toast(m){const e=$("toast");e.textContent=m;e.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("show"),2200)}
+function openS(id){$(id).classList.add("open")}
+function donate(){
+  const tt=t(),d=new Date(),k=`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+  try{if(localStorage.getItem("wb-don")===k)return toast(tt.thanks);localStorage.setItem("wb-don",k)}catch(e){}
+  $("donT").textContent=tt.donT;$("donS").textContent=tt.donS;$("donLater").textContent=tt.later;
+  $("donOpts").innerHTML=`<button disabled><img src="${EMO.coffee}" alt="">${esc(tt.kofi)}</button>`+(lang==="ko"?`<button disabled><img src="${EMO.coffee}" alt="">${esc(tt.toss)}</button>`:"");
+  openS("donSheet");
+}
+function openReport(){
+  const tt=t();repType=cat!=="transit"?cat:null;photo=false;$("photoIn").value="";
+  $("repT").textContent=tt.repT;$("repS").textContent=tt.repS;$("photoTxt").textContent=tt.photo;$("camIco").src=EMO.camera;
+  $("repGo").textContent=tt.send;$("repClose").textContent=tt.cancel;$("repMsg").className="msg";
+  $("repOpts").innerHTML=["toilet","bin","food"].map(k=>`<button data-rt="${k}" class="${k===repType?"on":""}"><img src="${EMO[k]}" alt="">${esc(tt[k])}</button>`).join("");
+  openS("repSheet");
+}
+document.addEventListener("click",e=>{
+  const q=s=>e.target.closest(s),tt=t();let el;
+  if(el=q("[data-spot]")){spot=el.dataset.spot;skip.clear();if(spot==="gps")locate();render();return}
+  if(el=q("[data-cat]")){cat=el.dataset.cat;render();return}
+  if(q("[data-found]")){donate();return}
+  if(el=q("[data-nf]")){skip.add(el.dataset.nf);toast(tt.gone);render();return}
+  if(el=q("[data-pick]")){const ps=places(cat),i=ps.findIndex(p=>p.id===el.dataset.pick);ps.slice(0,i).forEach(p=>skip.add(p.id));render();window.scrollTo({top:0,behavior:"smooth"});return}
+  if(el=q("[data-lang]")){lang=el.dataset.lang;try{localStorage.setItem("wb-lang",lang)}catch(x){}$("hello").classList.remove("open");render();return}
+  if(q("#fab")){openReport();return}
+  if(el=q("[data-rt]")){repType=el.dataset.rt;$("repOpts").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===el));return}
+  if(q("#repGo")){const m=$("repMsg");
+    if(!repType){m.className="msg bad";m.textContent=tt.needType;return}
+    if(!photo){m.className="msg bad";m.textContent=tt.needPhoto;return}
+    m.className="msg ok";m.textContent=tt.sentB;return}
+  if(el=q("[data-close]")){el.closest(".sheet").classList.remove("open");return}
+  if(e.target.classList.contains("sheet"))e.target.classList.remove("open");
+});
+function locate(){
+  if(!navigator.geolocation){spot="seomyeon";toast(t().gpsFail);render();return}
+  navigator.geolocation.getCurrentPosition(p=>{const c=[p.coords.latitude,p.coords.longitude];
+    if(c[0]<34.85||c[0]>35.45||c[1]<128.7||c[1]>129.35){spot="seomyeon";me=null;toast(t().outside)}else me=c;render()},
+   ()=>{if(spot==="gps"){spot="seomyeon";toast(t().gpsFail);render()}},{enableHighAccuracy:true,timeout:9000,maximumAge:60000});
+}
+$("photoIn").addEventListener("change",e=>{photo=!!e.target.files.length;$("photoTxt").textContent=photo?t().photoOk:t().photo});
+fetch("toilets.json").then(r=>r.json()).then(d=>{TOI=d;if(mapReady)map.getSource("toi").setData(toiGeo());render()});
+render();locate();
+if(!chosen){$("helloOpts").innerHTML=["zh-TW","ja","en","ko"].map(k=>`<button data-lang="${k}" lang="${k}">${T[k].name}${k===lang?"<small>✓</small>":""}</button>`).join("");$("hello").classList.add("open")}
+}
+</script>
+</body>
+</html>
