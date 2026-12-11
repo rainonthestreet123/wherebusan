@@ -1,5 +1,5 @@
 import { tg } from './_tg.js';
-// Weekly summary to the operator's Telegram. Triggered by GitHub Actions every Monday; sends at most once per 6 days.
+// Weekly summary to the operator's Telegram. Triggered by GitHub Actions every Monday; sends at most once per 2 days.
 const ago = d => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
 
 async function tp(env) {
@@ -19,7 +19,7 @@ export async function onRequestGet({ env }) {
   const db = env.DB;
   await db.prepare('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)').run();
   const last = await db.prepare("SELECT v FROM kv WHERE k = 'rep_last'").first();
-  if (last && Date.now() - +last.v < 6 * 864e5) return new Response('already sent this week', { status: 200 });
+  if (last && Date.now() - +last.v < 2 * 864e5) return new Response('already sent this week', { status: 200 });
   await db.prepare('CREATE TABLE IF NOT EXISTS pv (day TEXT NOT NULL, path TEXT NOT NULL, cc TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, path, cc))').run();
   const d7 = ago(7), d14 = ago(14);
   const q = (sql, ...b) => db.prepare(sql).bind(...b);
