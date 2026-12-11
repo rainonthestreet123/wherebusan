@@ -10,7 +10,7 @@ export async function tg(env, text) {
     if (!env.TG_TOKEN) return;
     const id = await chatId(env);
     if (!id) return;
-    await fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/sendMessage`, {
+    await fetch(`https://api.telegram.org/bot${env.TG_TOKEN.trim()}/sendMessage`, {
       method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ chat_id: id, text: text.slice(0, 3500), disable_web_page_preview: true }),
     });

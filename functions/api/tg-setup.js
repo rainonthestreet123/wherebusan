@@ -6,7 +6,8 @@ import { chatId, tg } from './_tg.js';
 export async function onRequestGet({ env }) {
   if (!env.TG_TOKEN) return json({ ok: false, error: 'no_token' }, 503);
   if (await chatId(env)) return json({ ok: true, already: true });
-  const r = await fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/getUpdates`).then(x => x.json()).catch(() => null);
+  const r = await fetch(`https://api.telegram.org/bot${env.TG_TOKEN.trim()}/getUpdates`).then(x => x.json()).catch(e => ({ ok: false, description: String(e) }));
+  if (!r || !r.ok) return json({ ok: false, error: 'telegram', detail: r && r.description }, 502);
   const msgs = (r && r.result || []).map(u => u.message).filter(m => m && m.chat && m.chat.type === 'private' && /^\/start/.test(m.text || ''));
   if (!msgs.length) return json({ ok: false, error: 'send_start_first' }, 409);
   const id = String(msgs[msgs.length - 1].chat.id);
