@@ -271,7 +271,7 @@ function renderRes(){
   const tt=t(),r=$("res");
   if(cat==="transit"){r.innerHTML=`<div class="sh"><h2>${esc(tt.guide)}</h2></div><div class="rows guide">${tt.tr.map(x=>`<div class="row"><span class="ri"><img src="${EMO.transit}" alt=""></span><span class="rt"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span></div>`).join("")}</div>`;return}
   const ps=places(cat);
-  if(!ps.length){r.innerHTML=`<div class="tagc"><div class="tagrow"><div class="tagl"><h3>${esc(tt.soon)}</h3><div class="s">${esc(tt.repS)}</div></div></div></div>`;return}
+  if(!ps.length){r.innerHTML=`<div class="tagc"><div class="tagrow"><div class="tagl"><h3>${esc(tt.soon)}</h3><div class="s">${esc(tt.repS)}</div></div></div><div class="act"><button class="go" data-report style="border:0;cursor:pointer"><img src="${EMO.camera}" alt="">${esc(tt.report)}</button></div></div>`;return}
   const b=ps[0],url=`https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}&travelmode=walking`;
   r.innerHTML=`<div class="sh"><h2>${esc(tt.nearest)}</h2></div>
    <article class="tagc"><div class="tagrow"><div class="tagl">
@@ -335,7 +335,7 @@ document.addEventListener("click",e=>{
   if(el=q("[data-nf]")){vote(el.dataset.nf,-1);skip.add(el.dataset.nf);toast(tt.gone);render();return}
   if(el=q("[data-pick]")){const ps=places(cat),i=ps.findIndex(p=>p.id===el.dataset.pick);ps.slice(0,i).forEach(p=>skip.add(p.id));render();window.scrollTo({top:0,behavior:"smooth"});return}
   if(el=q("[data-lang]")){lang=el.dataset.lang;if(WB.lang){try{localStorage.setItem("wb-lang",lang)}catch(x){}location.href=`/${SLUG[lang]}/${WB.area?WB.area+"/":""}`;return}try{localStorage.setItem("wb-lang",lang)}catch(x){}$("hello").classList.remove("open");render();return}
-  if(q("#fab")){openReport();return}
+  if(q("#fab")||q("[data-report]")){openReport();return}
   if(el=q("[data-rt]")){repType=el.dataset.rt;$("repOpts").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===el));return}
   if(q("#repGo")){const m=$("repMsg");
     if(!repType){m.className="msg bad";m.textContent=tt.needType;return}
