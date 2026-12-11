@@ -91,7 +91,7 @@ a.row{color:inherit;text-decoration:none}
 a.row .rt{flex:1}
 .field{display:block;width:100%;border:1px solid var(--rule);background:var(--tag);border-radius:16px;padding:12px 14px;font-size:16px;margin-top:6px;resize:vertical}
 form .k{font-size:14px;font-weight:700}
-.note a{display:inline-block;padding:10px 0}
+.note a{display:inline-block;padding:12px 0}
 .note.foot{border:0;text-align:center;margin-top:28px}
 .note.foot a{color:var(--sub);font-weight:700;display:inline-block;padding:12px 6px}
 .act button.go{background:var(--rail);color:#fff;border:0}
@@ -154,7 +154,8 @@ html:lang(ja) body,html:lang(zh-Hant) body{word-break:normal;line-break:strict}
 .row .ri img{width:60%;height:60%}
 .row .rt b{display:block;font-size:15.5px;font-weight:800}
 .row .rt small{font-size:12.5px;color:var(--sub)}
-.row .rn{margin-left:auto;text-align:right}
+.row .rn{margin-left:auto;text-align:right;flex:none;white-space:nowrap;min-width:56px;padding-right:4px}
+.row .rt{min-width:0}
 .row .rn small{display:block;font-size:11.5px;color:var(--sub);font-weight:700}
 .row .rn .num{font-size:20px;line-height:1.1}
 .row .chev{width:9px;height:9px;border-right:2px solid var(--sub);border-top:2px solid var(--sub);transform:rotate(45deg);flex:none;margin-left:2px}
@@ -229,7 +230,7 @@ body.doc .bar,body.nofab .bar,body.acton .bar{display:none}
   <button class="pbtn" id="rateGo"></button>
   <button class="tbtn" data-close id="rateLater"></button>
 </div></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="hello" id="hello" role="dialog" aria-modal="true">
   <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#2f6bef"/><circle cx="32" cy="50" r="15" fill="none" stroke="#fff" stroke-width="13"/><circle cx="32" cy="50" r="4" fill="#14161a"/><path d="M80 35.5H64Q57.5 35.5 57.5 42V58Q57.5 64.5 64 64.5H80" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <h2 class="wm">Welcome to Busan</h2><p>歡迎來到釜山 · 釜山へようこそ · 부산에 오신 걸 환영해요</p><div id="helloOpts"></div>
