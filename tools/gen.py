@@ -4,7 +4,9 @@ Run from the repo root:  python3 tools/gen.py
 Reads tools/index.src.html, tools/icons.json, toilets.json. Writes index.html,
 <lang>/index.html, <lang>/<area>/index.html, sitemap.xml, robots.txt.
 """
-import html, json, math, pathlib
+import html, json, math, pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import shopping
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = 'https://wherebusan.pages.dev'
@@ -102,7 +104,8 @@ def area_links(lang):
     tx = TX[lang]
     rows = ''.join(f'<a class="row" href="/{SLUG[lang]}/{k}/"><span class="rt"><b>{e(n[lang])}</b></span><span class="chev"></span></a>'
                    for k, (c, n) in AREAS.items())
-    return f'<div class="list"><div class="sh"><h2>{e(tx["areas"])}</h2></div><nav class="rows">{rows}</nav></div>'
+    shop = f'<a class="row" href="/{SLUG[lang]}/shopping/"><span class="rt"><b>{e(shopping.SHOP_LINK[lang])}</b></span><span class="chev"></span></a>'
+    return f'<div class="list"><div class="sh"><h2>{e(tx["areas"])}</h2></div><nav class="rows">{shop}{rows}</nav></div>'
 
 
 def main():
@@ -163,6 +166,30 @@ def main():
                    f'<div class="sh"><h2>{e(tx["list"])}</h2></div><div class="rows">{"".join(rows)}</div></div>' + area_links(lang))
             page(f'{sl}/{k}', lang, head(lang, title, desc, url, f'{k}/', ld), {'lang': lang, 'area': k}, seo)
             urls.append(url)
+
+    for lang in LANGS:
+        sx, sl = shopping.TX[lang], SLUG[lang]
+        url = f'{BASE}/{sl}/shopping/'
+        tax = ''.join(f'<div class="row"><span class="rt"><b>{e(a)}</b><small>{e(b)}</small></span></div>' for a, b in sx['tax'])
+        where = ''
+        for k, names in shopping.AREAS_SHOP:
+            place, what = names[lang]
+            link = f'<a href="/{sl}/{k}/">{e(sx["toilets"])} →</a>' if k else ''
+            where += f'<div class="row"><span class="rt"><b>{e(place)}</b><small>{e(what)} {link}</small></span></div>'
+        online = ''
+        for name, what, href in sx['online']:
+            if href:
+                online += f'<a class="row" href="{href}" target="_blank" rel="noopener"><span class="rt"><b>{e(name)}</b><small>{e(what)}</small></span><span class="chev"></span></a>'
+            else:
+                online += f'<div class="row"><span class="rt"><b>{e(name)}</b><small>{e(what)}</small></span></div>'
+        seo = (f'<div class="list"><div class="sh"><h1 class="h1">{e(sx["h1"])}</h1></div><p class="note">{e(sx["lead"])}</p>'
+               f'<div class="sh"><h2>{e(sx["tax_h"])}</h2></div><div class="rows guide">{tax}</div></div>'
+               f'<div class="list"><div class="sh"><h2>{e(sx["where_h"])}</h2></div><div class="rows guide">{where}</div></div>'
+               f'<div class="list"><div class="sh"><h2>{e(sx["online_h"])}</h2></div><div class="rows guide">{online}</div>'
+               f'<p class="note">{e(sx["src"])}</p></div>' + area_links(lang))
+        ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': sx['h1'], 'inLanguage': HREFLANG[lang], 'dateModified': '2026-12-11'}
+        page(f'{sl}/shopping', lang, head(lang, sx['title'], sx['desc'], url, 'shopping/', ld), {'lang': lang}, seo)
+        urls.append(url)
 
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f'<url><loc>{u}</loc></url>' for u in urls]
