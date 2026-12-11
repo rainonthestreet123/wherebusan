@@ -29,7 +29,7 @@ AREAS = {
     'centum': ([35.1690, 129.1300], {'en': 'Centum City', 'zh-TW': '센텀城 Centum City', 'ja': 'センタムシティ', 'ko': '센텀시티'}),
     'songjeong': ([35.1786, 129.1997], {'en': 'Songjeong Beach', 'zh-TW': '松亭海水浴場', 'ja': '松亭海水浴場', 'ko': '송정해수욕장'}),
     'haedong-yonggungsa': ([35.1883, 129.2233], {'en': 'Haedong Yonggungsa Temple', 'zh-TW': '海東龍宮寺', 'ja': '海東龍宮寺', 'ko': '해동용궁사'}),
-    'gimhae-airport': ([35.1795, 128.9382], {'en': 'Gimhae International Airport', 'zh-TW': '金海國際機場', 'ja': '金海国際空港', 'ko': '김해국제공항'}),
+    'gimhae-airport': ([35.1734, 128.9468], {'en': 'Gimhae International Airport', 'zh-TW': '金海國際機場', 'ja': '金海国際空港', 'ko': '김해국제공항'}),
 }
 AREAS['centum'][1]['zh-TW'] = 'Centum City 新世界百貨'
 
@@ -102,6 +102,7 @@ def head(lang, title, desc, url, path_tail, ld=None):
     return '\n'.join(h)
 
 
+AIRNOTE = {'ko': '김해공항 국제선·국내선 터미널 안에는 층마다 화장실이 있어요. 아래 목록은 터미널 밖 공중화장실이에요.', 'zh-TW': '金海機場國際線、國內線航廈每層樓都有廁所。下面列出的是航廈外的公共廁所。', 'ja': '金海空港の国際線・国内線ターミナルには各階にトイレがあります。下のリストはターミナルの外の公衆トイレです。', 'en': 'Gimhae Airport’s international and domestic terminals have toilets on every floor. The list below covers public toilets outside the terminals.'}
 CTA = {'ko': '근처 화장실·역 바로 찾기', 'zh-TW': '馬上找附近的廁所和車站', 'ja': '近くのトイレと駅をすぐ探す', 'en': 'Find the nearest toilet and station'}
 GL_H = {'ko': '여행 가이드', 'zh-TW': '旅遊指南', 'ja': '旅行ガイド', 'en': 'Travel guides'}
 MORE = {'ko': '더 보기', 'zh-TW': '查看更多', 'ja': 'もっと見る', 'en': 'Show more'}
@@ -185,16 +186,16 @@ def main():
                     tags.append(tx['h24'] if r[4] == '24' else r[4])
                 if r[5]:
                     tags.append(tx['acc'])
-                gm = f'https://www.google.com/maps/dir/?api=1&destination={r[0]},{r[1]}&travelmode=walking'
-                small = e(r[2]) + (' · ' + e(' · '.join(tags)) if tags else '')
-                rows.append(f'<a class="row" href="{gm}" target="_blank" rel="noopener"><span class="rt"><b>{e(TY[lang][r[3]])}</b><small>{small}</small></span>'
+                gm = f'https://www.google.com/maps/dir/?api=1&destination={r[0]},{r[1]}&travelmode=transit'
+                small = e(' · '.join([TY[lang][r[3]]] + tags))
+                rows.append(f'<a class="row" href="{gm}" target="_blank" rel="noopener"><span class="rt"><b lang="ko">{e(r[2] or TY[lang][r[3]])}</b><small>{small}</small></span>'
                             f'<span class="rn"><span class="num">{max(1, round(d / 80))}</span><small>{e(MINWORD[lang].format(m="").strip())}</small></span><span class="chev"></span></a>')
                 places.append({'@type': 'PublicToilet', 'name': f'{r[2]} ({TY["en"][r[3]]})',
                                'geo': {'@type': 'GeoCoordinates', 'latitude': r[0], 'longitude': r[1]}})
             ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': title,
                   'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': p} for i, p in enumerate(places)]}
             seo = (f'<div class="list"><div class="sh"><h1 class="h1">{e(tx["h1"].format(a=a))}</h1></div>'
-                   f'<p class="note">{e(tx["intro"].format(a=a, n=n, m=m))}</p>'
+                   f'<p class="note">{e(AIRNOTE[lang] if k == "gimhae-airport" else tx["intro"].format(a=a, n=n, m=m))}</p>'
                    f'<div class="sh"><h2>{e(tx["list"])}</h2></div><div class="rows">{"".join(rows)}</div></div>' + area_links(lang))
             page(f'{sl}/{k}', lang, head(lang, title, desc, url, f'{k}/', ld), {'lang': lang, 'area': k}, seo)
             urls.append(url)
