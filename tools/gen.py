@@ -106,7 +106,9 @@ def area_links(lang):
     tx = TX[lang]
     rows = ''.join(f'<a class="row" href="/{SLUG[lang]}/{k}/"><span class="rt"><b>{e(n[lang])}</b></span><span class="chev"></span></a>'
                    for k, (c, n) in AREAS.items())
-    gl = ''.join(f'<a class="row" href="/{SLUG[lang]}/guide/{g["slug"]}/"><span class="rt"><b>{e(guides.NAMES[g["slug"]][lang])}</b></span><span class="chev"></span></a>' for g in guides.GUIDES)
+    order = guides.ORDER[lang]
+    gs = sorted(guides.GUIDES, key=lambda g: order.index(g['slug']) if g['slug'] in order else 99)
+    gl = ''.join(f'<a class="row" href="/{SLUG[lang]}/guide/{g["slug"]}/"><span class="rt"><b>{e(guides.NAMES[g["slug"]][lang])}</b></span><span class="chev"></span></a>' for g in gs)
     shop = (gl + f'<a class="row" href="/{SLUG[lang]}/shopping/"><span class="rt"><b>{e(shopping.SHOP_LINK[lang])}</b></span><span class="chev"></span></a>'
             f'<a class="row" href="/{SLUG[lang]}/olive-young/"><span class="rt"><b>{e(oliveyoung.OY_LINK[lang])}</b></span><span class="chev"></span></a>')
     return f'<div class="list"><div class="sh"><h2>{e(tx["areas"])}</h2></div><nav class="rows">{shop}{rows}</nav></div>'

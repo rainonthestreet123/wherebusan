@@ -365,3 +365,8 @@ AFFS = {
      'ja': ('着く前にデータ通信を（Airalo eSIM）', 'タクシーアプリ・地図・翻訳にはデータが必要です。韓国用 eSIM は出発前にスマホに入れておけます。'),
      'ko': ('도착 전에 데이터 준비 (Airalo eSIM)', '택시 앱·지도·번역은 데이터가 필요해요. 한국 eSIM은 출국 전에 폰에 깔아둘 수 있어요.')}),
 }
+
+ORDER = {'ko': ['gimhae-airport-to-city', 'transit-card', 'luggage-storage', 'paying-by-card', 'taxi', 'restaurant-reservation'],
+         'zh-TW': ['transit-card', 'paying-by-card', 'taxi', 'gimhae-airport-to-city', 'luggage-storage', 'restaurant-reservation'],
+         'ja': ['restaurant-reservation', 'transit-card', 'paying-by-card', 'gimhae-airport-to-city', 'luggage-storage', 'taxi'],
+         'en': ['gimhae-airport-to-city', 'luggage-storage', 'paying-by-card', 'taxi', 'transit-card', 'restaurant-reservation']}
