@@ -9,7 +9,10 @@ export async function onRequestGet({ env }) {
   const r = await fetch(`https://api.telegram.org/bot${env.TG_TOKEN.trim()}/getUpdates`).then(x => x.json()).catch(e => ({ ok: false, description: String(e) }));
   if (!r || !r.ok) return json({ ok: false, error: 'telegram', detail: r && r.description }, 502);
   const msgs = (r && r.result || []).map(u => u.message).filter(m => m && m.chat && m.chat.type === 'private' && /^\/start/.test(m.text || ''));
-  if (!msgs.length) return json({ ok: false, error: 'send_start_first' }, 409);
+  if (!msgs.length) {
+    const me = await fetch(`https://api.telegram.org/bot${env.TG_TOKEN.trim()}/getMe`).then(x => x.json()).catch(() => ({}));
+    return json({ ok: false, error: 'send_start_first', bot: me.result && me.result.username, updates: (r.result || []).length }, 409);
+  }
   const id = String(msgs[msgs.length - 1].chat.id);
   await env.DB.prepare("INSERT OR REPLACE INTO kv (k, v) VALUES ('tg_chat', ?)").bind(id).run();
   await tg(env, 'Wherebusan 알림 연결 완료. 제보·문의·알림 신청이 들어오면 여기로 보내요.');
