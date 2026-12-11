@@ -3,6 +3,8 @@ import { TYPES, inBusan, json, who, ensure } from './_lib.js';
 // GET /api/spots -> every visible reported spot (no photos)
 export async function onRequestGet({ env }) {
   await ensure(env.DB);
+  // privacy: report photos are kept for 90 days only
+  await env.DB.prepare('UPDATE spots SET photo = NULL WHERE photo IS NOT NULL AND created < ?').bind(Date.now() - 90 * 864e5).run();
   const { results } = await env.DB.prepare('SELECT id, type, lat, lng, created, yes, no FROM spots WHERE no < yes + 3 ORDER BY id DESC LIMIT 5000').all();
   return json(results);
 }

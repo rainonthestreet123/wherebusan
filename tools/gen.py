@@ -257,8 +257,18 @@ def main():
     page('', 'en', head('en', 'Page not found — Wherebusan', tx['home_desc'], BASE + '/', '') + '\n<meta name="robots" content="noindex">', {},
          f'<div class="list"><div class="sh"><h1 class="h1">Page not found · 找不到頁面 · ページが見つかりません · 페이지를 찾을 수 없어요</h1></div></div>' + area_links('en'), '404.html')
 
-    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sm += [f'<url><loc>{u}</loc></url>' for u in urls]
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    today = __import__('datetime').date.today().isoformat()
+    for u in urls:
+        alts = ''
+        for l in LANGS:
+            pre = f'{BASE}/{SLUG[l]}/'
+            if u.startswith(pre):
+                tail = u[len(pre):]
+                alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{HREFLANG[x]}" href="{BASE}/{SLUG[x]}/{tail}"/>' for x in LANGS)
+                alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/en/{tail}"/>'
+                break
+        sm.append(f'<url><loc>{u}</loc><lastmod>{today}</lastmod>{alts}</url>')
     sm.append('</urlset>')
     (ROOT / 'sitemap.xml').write_text('\n'.join(sm) + '\n')
     (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
