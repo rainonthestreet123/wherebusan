@@ -208,7 +208,7 @@ const T = {
   donT:"도움이 됐나요?",donS:"Wherebusan은 무료예요. 커피 한 잔으로 서버비를 보태주세요.",kofi:"Ko-fi로 후원 (준비 중)",toss:"토스로 후원 (준비 중)",later:"다음에",
   thanks:"알려줘서 고마워요!",gone:"다음 후보를 보여드릴게요.",
   tr:[["교통카드 충전","지하철역 충전기나 편의점에서 현금으로 충전해요."],["택시","기본요금 4,800원(2km까지, 2023년 기준 · 확인 필요). 밤 11시~새벽 4시는 할증이 붙어요."],["택시 부르기","카카오T 앱은 해외 번호로도 가입돼요. 큰길에서 빈 차 표시등을 찾으세요."]],
-  sp:{seomyeon:"서면역",station:"부산역",haeundae:"해운대",gwangalli:"광안리",nampo:"남포역"},letter:"샘플",ty:["공중화장실","개방화장실","간이화장실","이동화장실"],h24:"24시간",acc:"장애인 화장실",dia:"기저귀 교환대",gps:"내 위치",gpsWait:"위치 찾는 중…",gpsFail:"위치를 못 찾았어요. 아래에서 동네를 골라 주세요.",soon:"아직 모으는 중이에요. 보이면 제보해 주세요!",soonS:"준비 중",sentB:"고마워요! 제보 저장 기능은 곧 열려요. (베타)",outside:"부산 밖이라 가장 가까운 동네 기준으로 보여드려요.",src:m=>`부산시 공공데이터 · ${m} 기준`},
+  sp:{seomyeon:"서면역",station:"부산역",haeundae:"해운대",gwangalli:"광안리",nampo:"남포역"},letter:"샘플",ty:["공중화장실","개방화장실","간이화장실","이동화장실"],h24:"24시간",acc:"장애인 화장실",dia:"기저귀 교환대",needGps:"내 위치를 켜야 제보할 수 있어요. 위치를 허용해 주세요.",sentR:"제보가 올라갔어요! 지금은 미확인으로 보이고, 2명이 찾았다고 하면 확인됨이 돼요.",failR:"전송에 실패했어요. 잠시 후 다시 해 주세요.",limitR:"오늘은 제보를 충분히 해주셨어요. 내일 다시 부탁해요!",outR:"부산 밖에서는 제보할 수 없어요.",gps:"내 위치",gpsWait:"위치 찾는 중…",gpsFail:"위치를 못 찾았어요. 아래에서 동네를 골라 주세요.",soon:"아직 모으는 중이에요. 보이면 제보해 주세요!",soonS:"준비 중",sentB:"고마워요! 제보 저장 기능은 곧 열려요. (베타)",outside:"부산 밖이라 가장 가까운 동네 기준으로 보여드려요.",src:m=>`부산시 공공데이터 · ${m} 기준`},
  "zh-TW":{name:"繁體中文",short:"繁中",sample:"收錄釜山市公開資料約 2,400 間廁所。垃圾桶和美食正靠大家回報慢慢補上。",status:"Beta",here:"我在",catT:"你要找什麼？",
   toilet:"廁所",bin:"垃圾桶",food:"美食",transit:"交通",near:n=>`附近 ${n} 處`,guide:"使用說明",nearest:"最近的地點",walkL:"步行",minU:"分",
   go:"導航",found:"找到了",nf:"沒找到",next:"其他候選",ok:"已確認",unok:"未確認",chk:d=>d===0?"今天確認":`${d} 天前確認`,
@@ -218,7 +218,7 @@ const T = {
   donT:"有幫上忙嗎？",donS:"Wherebusan 是免費的。請一杯咖啡支持伺服器費用。",kofi:"用 Ko-fi 支持（準備中）",toss:"用 Toss 支持（準備中）",later:"下次再說",
   thanks:"謝謝你告訴我們！",gone:"為你顯示下一個地點。",
   tr:[["交通卡儲值","可在捷運站儲值機或便利商店用現金儲值。"],["計程車","起跳 4,800 韓元（2 公里內，2023 年標準・需確認）。晚上 11 點至凌晨 4 點加價。"],["叫車","Kakao T 可用海外號碼註冊。在大馬路上找空車燈。"]],
-  sp:{seomyeon:"西面站",station:"釜山站",haeundae:"海雲台",gwangalli:"廣安里",nampo:"南浦站"},letter:"範例",ty:["公共廁所","開放廁所","簡易廁所","移動廁所"],h24:"24小時",acc:"無障礙廁所",dia:"尿布台",gps:"我的位置",gpsWait:"正在定位…",gpsFail:"無法取得位置，請在下方選擇地區。",soon:"還在收集中，看到的話請回報！",soonS:"準備中",sentB:"謝謝！回報儲存功能即將開放。（Beta）",outside:"你不在釜山，先以最近的地區顯示。",src:m=>`釜山市公開資料 · ${m}`},
+  sp:{seomyeon:"西面站",station:"釜山站",haeundae:"海雲台",gwangalli:"廣安里",nampo:"南浦站"},letter:"範例",ty:["公共廁所","開放廁所","簡易廁所","移動廁所"],h24:"24小時",acc:"無障礙廁所",dia:"尿布台",needGps:"要開啟定位才能回報，請允許位置權限。",sentR:"回報成功！目前顯示為未確認，2 人確認找到後就會變成已確認。",failR:"傳送失敗，請稍後再試。",limitR:"今天已經回報很多了，明天再麻煩你！",outR:"只能回報釜山境內的地點。",gps:"我的位置",gpsWait:"正在定位…",gpsFail:"無法取得位置，請在下方選擇地區。",soon:"還在收集中，看到的話請回報！",soonS:"準備中",sentB:"謝謝！回報儲存功能即將開放。（Beta）",outside:"你不在釜山，先以最近的地區顯示。",src:m=>`釜山市公開資料 · ${m}`},
  ja:{name:"日本語",short:"日本語",sample:"釜山市の公開データからトイレ約2,400か所を収録。ゴミ箱とグルメはみなさんの報告で集めています。",status:"ベータ",here:"今ここ",catT:"何をお探しですか？",
   toilet:"トイレ",bin:"ゴミ箱",food:"グルメ",transit:"交通",near:n=>`近くに ${n} か所`,guide:"使い方",nearest:"いちばん近い場所",walkL:"徒歩",minU:"分",
   go:"ルート案内",found:"見つかりました",nf:"ありませんでした",next:"ほかの候補",ok:"確認済み",unok:"未確認",chk:d=>d===0?"今日確認":`${d} 日前に確認`,
@@ -228,7 +228,7 @@ const T = {
   donT:"お役に立ちましたか？",donS:"Wherebusan は無料です。コーヒー1杯分でサーバー代を応援してください。",kofi:"Ko-fi で応援（準備中）",toss:"Toss で応援（準備中）",later:"また今度",
   thanks:"教えてくれてありがとうございます！",gone:"次の候補を表示します。",
   tr:[["交通カードのチャージ","地下鉄駅のチャージ機かコンビニで現金でチャージできます。"],["タクシー","初乗り 4,800ウォン（2kmまで、2023年基準・要確認）。夜11時〜朝4時は割増です。"],["タクシーを呼ぶ","Kakao T は海外の電話番号でも登録できます。大通りで空車ランプを探してください。"]],
-  sp:{seomyeon:"西面駅",station:"釜山駅",haeundae:"海雲台",gwangalli:"広安里",nampo:"南浦駅"},letter:"サンプル",ty:["公衆トイレ","開放トイレ","簡易トイレ","移動式トイレ"],h24:"24時間",acc:"多目的トイレ",dia:"おむつ台",gps:"現在地",gpsWait:"現在地を取得中…",gpsFail:"現在地を取得できませんでした。下から地域を選んでください。",soon:"まだ集めているところです。見つけたら報告してください！",soonS:"準備中",sentB:"ありがとうございます！報告の保存機能はまもなく公開します。（ベータ）",outside:"釜山の外にいるため、近い地域で表示します。",src:m=>`釜山市公開データ · ${m}時点`},
+  sp:{seomyeon:"西面駅",station:"釜山駅",haeundae:"海雲台",gwangalli:"広安里",nampo:"南浦駅"},letter:"サンプル",ty:["公衆トイレ","開放トイレ","簡易トイレ","移動式トイレ"],h24:"24時間",acc:"多目的トイレ",dia:"おむつ台",needGps:"報告するには現在地をオンにしてください。",sentR:"報告しました！今は未確認で表示され、2人が「見つかった」と押すと確認済みになります。",failR:"送信に失敗しました。少ししてからもう一度お試しください。",limitR:"今日はたくさん報告していただきました。また明日お願いします！",outR:"釜山の外からは報告できません。",gps:"現在地",gpsWait:"現在地を取得中…",gpsFail:"現在地を取得できませんでした。下から地域を選んでください。",soon:"まだ集めているところです。見つけたら報告してください！",soonS:"準備中",sentB:"ありがとうございます！報告の保存機能はまもなく公開します。（ベータ）",outside:"釜山の外にいるため、近い地域で表示します。",src:m=>`釜山市公開データ · ${m}時点`},
  en:{name:"English",short:"EN",sample:"2,400+ toilets from Busan City open data. Trash bins and food spots are being added from traveler reports.",status:"Beta",here:"I'm at",catT:"What do you need?",
   toilet:"Toilet",bin:"Trash bin",food:"Food",transit:"Transit",near:n=>`${n} nearby`,guide:"How-to",nearest:"Closest spot",walkL:"Walk",minU:"min",
   go:"Directions",found:"Found it",nf:"Not there",next:"Other options",ok:"Verified",unok:"Unverified",chk:d=>d===0?"Checked today":`Checked ${d}d ago`,
@@ -238,14 +238,14 @@ const T = {
   donT:"Did this help?",donS:"Wherebusan is free. Buy us a coffee to help with server costs.",kofi:"Support on Ko-fi (coming soon)",toss:"Support with Toss (coming soon)",later:"Maybe later",
   thanks:"Thanks for letting us know!",gone:"Here's the next closest spot.",
   tr:[["Top up a transit card","Use the machines in subway stations or any convenience store, with cash."],["Taxi","Base fare ₩4,800 for the first 2 km (2023 rate, to be confirmed). Higher rates 11 pm–4 am."],["Getting a taxi","Kakao T accepts foreign phone numbers. On big roads, look for the lit vacancy sign."]],
-  sp:{seomyeon:"Seomyeon Stn.",station:"Busan Stn.",haeundae:"Haeundae",gwangalli:"Gwangalli",nampo:"Nampo Stn."},letter:"Sample",ty:["Public toilet","Open toilet (in a building)","Portable toilet","Mobile toilet"],h24:"Open 24h",acc:"Accessible",dia:"Baby changing",gps:"My location",gpsWait:"Finding you…",gpsFail:"Couldn't get your location. Pick an area below.",soon:"Still collecting. Spot one? Please report it!",soonS:"Coming soon",sentB:"Thank you! Saving reports opens soon. (Beta)",outside:"You're outside Busan, so we're showing the nearest area.",src:m=>`Busan City open data · ${m}`}
+  sp:{seomyeon:"Seomyeon Stn.",station:"Busan Stn.",haeundae:"Haeundae",gwangalli:"Gwangalli",nampo:"Nampo Stn."},letter:"Sample",ty:["Public toilet","Open toilet (in a building)","Portable toilet","Mobile toilet"],h24:"Open 24h",acc:"Accessible",dia:"Baby changing",needGps:"Turn on your location to report. Please allow location access.",sentR:"Reported! It shows as unverified until two people tap Found it.",failR:"Couldn't send. Please try again in a moment.",limitR:"You've reported plenty today. Thanks, see you tomorrow!",outR:"Reports only work inside Busan.",gps:"My location",gpsWait:"Finding you…",gpsFail:"Couldn't get your location. Pick an area below.",soon:"Still collecting. Spot one? Please report it!",soonS:"Coming soon",sentB:"Thank you! Saving reports opens soon. (Beta)",outside:"You're outside Busan, so we're showing the nearest area.",src:m=>`Busan City open data · ${m}`}
 };
 const WB=window.WB||{},AREAS={"haeundae": {"c": [35.1587, 129.1604], "n": {"en": "Haeundae Beach", "zh-TW": "海雲台海水浴場", "ja": "海雲台海水浴場", "ko": "해운대해수욕장"}}, "gwangalli": {"c": [35.1532, 129.1186], "n": {"en": "Gwangalli Beach", "zh-TW": "廣安里海水浴場", "ja": "広安里海水浴場", "ko": "광안리해수욕장"}}, "seomyeon": {"c": [35.1578, 129.06], "n": {"en": "Seomyeon Station", "zh-TW": "西面站", "ja": "西面駅", "ko": "서면역"}}, "busan-station": {"c": [35.1151, 129.0422], "n": {"en": "Busan Station", "zh-TW": "釜山站", "ja": "釜山駅", "ko": "부산역"}}, "nampo": {"c": [35.098, 129.03], "n": {"en": "Nampo-dong & BIFF Square", "zh-TW": "南浦洞・BIFF廣場", "ja": "南浦洞・BIFF広場", "ko": "남포동·BIFF광장"}}, "jagalchi": {"c": [35.0966, 129.0306], "n": {"en": "Jagalchi Market", "zh-TW": "札嘎其市場", "ja": "チャガルチ市場", "ko": "자갈치시장"}}, "gamcheon": {"c": [35.0975, 129.0106], "n": {"en": "Gamcheon Culture Village", "zh-TW": "甘川洞文化村", "ja": "甘川洞文化村", "ko": "감천문화마을"}}, "huinnyeoul": {"c": [35.0782, 129.045], "n": {"en": "Huinnyeoul Culture Village", "zh-TW": "白淺灘文化村", "ja": "白瀬文化村", "ko": "흰여울문화마을"}}, "songdo": {"c": [35.0758, 129.017], "n": {"en": "Songdo Beach", "zh-TW": "松島海水浴場", "ja": "松島海水浴場", "ko": "송도해수욕장"}}, "taejongdae": {"c": [35.0566, 129.0835], "n": {"en": "Taejongdae", "zh-TW": "太宗台", "ja": "太宗台", "ko": "태종대"}}, "centum": {"c": [35.169, 129.13], "n": {"en": "Centum City", "zh-TW": "Centum City 新世界百貨", "ja": "センタムシティ", "ko": "센텀시티"}}, "songjeong": {"c": [35.1786, 129.1997], "n": {"en": "Songjeong Beach", "zh-TW": "松亭海水浴場", "ja": "松亭海水浴場", "ko": "송정해수욕장"}}, "haedong-yonggungsa": {"c": [35.1883, 129.2233], "n": {"en": "Haedong Yonggungsa Temple", "zh-TW": "海東龍宮寺", "ja": "海東龍宮寺", "ko": "해동용궁사"}}, "gimhae-airport": {"c": [35.1795, 128.9382], "n": {"en": "Gimhae International Airport", "zh-TW": "金海國際機場", "ja": "金海国際空港", "ko": "김해국제공항"}}},SLUG={ko:"ko","zh-TW":"zh-tw",ja:"ja",en:"en"};
 const SPOTS={seomyeon:[35.1578,129.0600],station:[35.1151,129.0422],haeundae:[35.1587,129.1604],gwangalli:[35.1532,129.1186],nampo:[35.0979,129.0346]};
 if(WB.area&&!SPOTS[WB.area])SPOTS[WB.area]=AREAS[WB.area].c;
 const spName=(k,lg)=>(T[lg].sp&&T[lg].sp[k])||(AREAS[k]&&AREAS[k].n[lg])||k;
 const OFF={toilet:[[.0011,.0004,1,0],[-.0018,.0021,1,3],[.0026,-.0019,0,9]],bin:[[-.0006,-.0009,1,1],[.0014,.0016,0,5],[-.0024,.0008,1,2]],food:[[.0009,-.0013,1,0],[-.0013,-.0022,1,4],[.0021,.0027,0,12]]};
-let TOI=[],me=null,map=null,mapReady=false,meMk=null,pinMk=null;
+let TOI=[],REP=[],photoFile=null,me=null,map=null,mapReady=false,meMk=null,pinMk=null;
 const FOODTAG=[["menu","card","solo"],["card","solo"],["menu"]];
 let lang="en",spot=WB.area||"gps",cat="toilet",skip=new Set(),extra=[],repType=null,photo=false,chosen=false;
 try{if(WB.lang){lang=WB.lang;chosen=true;throw 0}const s=localStorage.getItem("wb-lang");if(s&&T[s]){lang=s;chosen=true}else{const n=(navigator.language||"").toLowerCase();lang=n.startsWith("zh")?"zh-TW":n.startsWith("ja")?"ja":n.startsWith("ko")?"ko":"en"}}catch(e){}
@@ -265,6 +265,8 @@ function places(c){
       const tags=[];if(r[4])tags.push(r[4]==="24"?tt.h24:r[4]);if(r[5])tags.push(tt.acc);if(r[6])tags.push(tt.dia);
       base.push({id:"t"+i,lat:r[0],lng:r[1],ok:true,real:true,upd:r[7],tags,name:tt.ty[r[3]],local:r[2]});});
   }else base=[];
+  REP.forEach(r=>{if(r.type!==c||Math.abs(r.lat-la)>.02||Math.abs(r.lng-lo)>.025)return;
+    base.push({id:"r"+r.id,rid:r.id,lat:r.lat,lng:r.lng,ok:r.yes>=2,days:Math.floor((Date.now()-r.created)/864e5),tags:[],name:tt[c],local:tt.chk(Math.floor((Date.now()-r.created)/864e5))})});
   return base.filter(p=>!skip.has(p.id)).map(p=>({...p,m:dist(la,lo,p.lat,p.lng)})).sort((a,b)=>a.m-b.m);
 }
 const nearN=c=>places(c).filter(p=>p.m<=500).length;
@@ -273,7 +275,7 @@ function render(){
   $("status").textContent=tt.status;$("sampleNote").textContent=tt.sample;$("catT").textContent=tt.catT;
   $("seg").innerHTML=Object.keys(T).map(k=>`<button data-lang="${k}" class="${k===lang?"on":""}" lang="${k}">${T[k].short}</button>`).join("");
   $("here").innerHTML=`<span>${esc(tt.here)}</span><button data-spot="gps" class="gps ${spot==="gps"?"on":""}">◎ ${esc(spot==="gps"&&!me?tt.gpsWait:tt.gps)}</button>`+Object.keys(SPOTS).sort((x,y)=>(y===WB.area)-(x===WB.area)).map(k=>`<button data-spot="${k}" class="${k===spot?"on":""}">${esc(spName(k,lang))}${lang!=="ko"?` <small>${esc(spName(k,"ko"))}</small>`:""}</button>`).join("");
-  $("cats").innerHTML=["toilet","bin","food","transit"].map(k=>`<button class="cat ${k===cat?"on":""}" data-cat="${k}"><span class="ico"><img src="${EMO[k]}" alt=""></span><b>${esc(tt[k])}</b><small>${k==="transit"?esc(tt.guide):esc(k==="toilet"?tt.near(nearN(k)):tt.soonS)}</small></button>`).join("");
+  $("cats").innerHTML=["toilet","bin","food","transit"].map(k=>`<button class="cat ${k===cat?"on":""}" data-cat="${k}"><span class="ico"><img src="${EMO[k]}" alt=""></span><b>${esc(tt[k])}</b><small>${k==="transit"?esc(tt.guide):esc(k==="toilet"||nearN(k)?tt.near(nearN(k)):tt.soonS)}</small></button>`).join("");
   $("fabIco").src=EMO.pin;$("fabTxt").textContent=tt.report;
   renderRes();
 }
@@ -341,8 +343,8 @@ document.addEventListener("click",e=>{
   const q=s=>e.target.closest(s),tt=t();let el;
   if(el=q("[data-spot]")){spot=el.dataset.spot;skip.clear();if(spot==="gps")locate();render();return}
   if(el=q("[data-cat]")){cat=el.dataset.cat;render();return}
-  if(q("[data-found]")){donate();return}
-  if(el=q("[data-nf]")){skip.add(el.dataset.nf);toast(tt.gone);render();return}
+  if(el=q("[data-found]")){vote(el.dataset.found,1);donate();return}
+  if(el=q("[data-nf]")){vote(el.dataset.nf,-1);skip.add(el.dataset.nf);toast(tt.gone);render();return}
   if(el=q("[data-pick]")){const ps=places(cat),i=ps.findIndex(p=>p.id===el.dataset.pick);ps.slice(0,i).forEach(p=>skip.add(p.id));render();window.scrollTo({top:0,behavior:"smooth"});return}
   if(el=q("[data-lang]")){lang=el.dataset.lang;if(WB.lang){try{localStorage.setItem("wb-lang",lang)}catch(x){}location.href=`/${SLUG[lang]}/${WB.area?WB.area+"/":""}`;return}try{localStorage.setItem("wb-lang",lang)}catch(x){}$("hello").classList.remove("open");render();return}
   if(q("#fab")){openReport();return}
@@ -350,7 +352,8 @@ document.addEventListener("click",e=>{
   if(q("#repGo")){const m=$("repMsg");
     if(!repType){m.className="msg bad";m.textContent=tt.needType;return}
     if(!photo){m.className="msg bad";m.textContent=tt.needPhoto;return}
-    m.className="msg ok";m.textContent=tt.sentB;return}
+    if(!(spot==="gps"&&me)){m.className="msg bad";m.textContent=tt.needGps;spot="gps";locate();return}
+    sendReport(repType,me,m);return}
   if(el=q("[data-close]")){el.closest(".sheet").classList.remove("open");return}
   if(e.target.classList.contains("sheet"))e.target.classList.remove("open");
 });
@@ -360,8 +363,18 @@ function locate(){
     if(c[0]<34.85||c[0]>35.45||c[1]<128.7||c[1]>129.35){spot="seomyeon";me=null;toast(t().outside)}else me=c;render()},
    ()=>{if(spot==="gps"){spot="seomyeon";toast(t().gpsFail);render()}},{enableHighAccuracy:true,timeout:9000,maximumAge:60000});
 }
-$("photoIn").addEventListener("change",e=>{photo=!!e.target.files.length;$("photoTxt").textContent=photo?t().photoOk:t().photo});
-fetch("/toilets.json").then(r=>r.json()).then(d=>{TOI=d;if(mapReady)map.getSource("toi").setData(toiGeo());render()});
+function vote(id,v){if(!/^r\d+$/.test(id))return;fetch("/api/vote",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:+id.slice(1),v})}).catch(()=>{})}
+function loadRep(){fetch("/api/spots").then(r=>r.ok?r.json():[]).then(d=>{if(Array.isArray(d)){REP=d;render()}}).catch(()=>{})}
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1024/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),"image/jpeg",.7)};im.onerror=no;im.src=u})}
+async function sendReport(type,pos,m){const tt=t();$("repGo").disabled=true;
+  try{const fd=new FormData();fd.append("type",type);fd.append("lat",pos[0]);fd.append("lng",pos[1]);fd.append("photo",await shrink(photoFile),"p.jpg");
+    const r=await fetch("/api/spots",{method:"POST",body:fd});const d=await r.json().catch(()=>({}));
+    if(r.ok){m.className="msg ok";m.textContent=tt.sentR;loadRep()}
+    else{m.className="msg bad";m.textContent=d.error==="limit"?tt.limitR:d.error==="outside"?tt.outR:tt.failR}}
+  catch(e){m.className="msg bad";m.textContent=tt.failR}
+  $("repGo").disabled=false}
+$("photoIn").addEventListener("change",e=>{photoFile=e.target.files[0]||null;photo=!!e.target.files.length;$("photoTxt").textContent=photo?t().photoOk:t().photo});
+loadRep();fetch("/toilets.json").then(r=>r.json()).then(d=>{TOI=d;if(mapReady)map.getSource("toi").setData(toiGeo());render()});
 render();if(!WB.area)locate();
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
 if(!chosen){$("helloOpts").innerHTML=["zh-TW","ja","en","ko"].map(k=>`<button data-lang="${k}" lang="${k}">${T[k].name}${k===lang?"<small>✓</small>":""}</button>`).join("");$("hello").classList.add("open")}
