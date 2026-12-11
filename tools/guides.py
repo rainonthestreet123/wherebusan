@@ -75,7 +75,7 @@ GUIDES = [
               ('관광객용 카드', 'WOWPASS 발급비 5,000원, NAMANE 7,000원(카드에 사진 넣기 가능).'),
               ('버스', '현금 안 받는 버스가 늘고 있으니 타기 전에 교통카드를 준비하세요.')])])}},
   # ------------------------------------------------------------------ taxi
-  {'slug': 'taxi', 'area': 'haeundae', 'src': [S_KAKAO, S_KRIDE], 'aff': ['esim'], 'tx': {
+  {'slug': 'taxi', 'area': 'haeundae', 'src': [S_KAKAO, S_KRIDE], 'aff': ['transfer', 'esim'], 'tx': {
     'en': dict(
       title='How to get a taxi in Busan as a tourist (2026): Kakao T, k.ride, paying by card — Wherebusan',
       desc='Calling a taxi in Busan without a Korean phone number: k.ride for foreigners, Kakao T with a foreign card, or flag one down and pay the driver by card.',

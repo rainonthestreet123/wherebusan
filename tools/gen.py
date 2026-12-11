@@ -233,8 +233,8 @@ def main():
         page(f'{sl}/olive-young', lang, head(lang, ox['title'], ox['desc'], url, 'olive-young/', ld), {'lang': lang}, seo)
         urls.append(url)
 
-    PASSURL = {'ko': 'https://www.klook.com/ko/activity/81576-visit-busan-pass/', 'ja': 'https://www.klook.com/ja/activity/81576-visit-busan-pass/',
-               'en': 'https://www.klook.com/activity/81576-visit-busan-pass/', 'zh-TW': 'https://www.kkday.com/zh-tw/product/138477'}
+    PASSURL = {'ko': 'https://klook.tpx.lt/cR3NOdLu', 'ja': 'https://klook.tpx.lt/WiqhK4WL',
+               'en': 'https://klook.tpx.lt/N9gy1HSR', 'zh-TW': 'https://kkday.tpx.lt/NXOuvXYZ'}
     AFF = {'ko': '일부 링크는 제휴 링크예요. 링크로 구매하면 Wherebusan에 수수료가 들어가고, 가격은 똑같아요.',
            'zh-TW': '部分連結為合作連結。透過連結購買，Wherebusan 會獲得佣金，價格不變。',
            'ja': '一部はアフィリエイトリンクです。リンクから購入すると Wherebusan に手数料が入りますが、価格は変わりません。',
