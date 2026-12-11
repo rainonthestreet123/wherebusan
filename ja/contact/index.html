@@ -499,6 +499,7 @@ function repReady(){$("repGo").disabled=!(repType&&photo)}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".sheet.open,.hello.open").forEach(x=>x.classList.remove("open"))});
 document.addEventListener("click",e=>{
   const q=s=>e.target.closest(s),tt=t();let el;
+  {const sp=e.target.closest('a[rel~="sponsored"]');if(sp){try{navigator.sendBeacon("/api/hit?a="+encodeURIComponent(new URL(sp.href).hostname))}catch(x){}}}
   if(q("#langBtn")){openHello();return}
   if(q("#hclose")){$("hello").classList.remove("open");$("langBtn").focus();return}
   if(e.target.id==="hello"&&chosen){$("hello").classList.remove("open");return}

@@ -1,0 +1,56 @@
+import { tg } from './_tg.js';
+// Weekly summary to the operator's Telegram. Triggered by GitHub Actions every Monday; sends at most once per 6 days.
+const ago = d => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
+
+async function tp(env) {
+  if (!env.TP_TOKEN) return null;
+  const h = { 'X-Access-Token': env.TP_TOKEN.trim() };
+  try {
+    const b = await (await fetch('https://api.travelpayouts.com/finance/v2/get_user_balance', { headers: h })).json();
+    const a = await (await fetch('https://api.travelpayouts.com/finance/v2/get_user_actions_affecting_balance?currency=usd&limit=50', { headers: h })).json();
+    const since = Date.now() - 7 * 864e5;
+    const acts = (a.actions || a.data || []).filter(x => Date.parse(x.date || x.created_at || 0) >= since);
+    const week = acts.reduce((s, x) => s + (+(x.amount || x.usd || 0) || 0), 0);
+    return { bal: b.balance && b.balance.usd, week: week.toFixed(2), n: acts.length };
+  } catch (e) { return { err: String(e).slice(0, 80) }; }
+}
+
+export async function onRequestGet({ env }) {
+  const db = env.DB;
+  await db.prepare('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)').run();
+  const last = await db.prepare("SELECT v FROM kv WHERE k = 'rep_last'").first();
+  if (last && Date.now() - +last.v < 6 * 864e5) return new Response('already sent this week', { status: 200 });
+  await db.prepare('CREATE TABLE IF NOT EXISTS pv (day TEXT NOT NULL, path TEXT NOT NULL, cc TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, path, cc))').run();
+  const d7 = ago(7), d14 = ago(14);
+  const q = (sql, ...b) => db.prepare(sql).bind(...b);
+  const [tot, prev, cc, pages, aff] = await db.batch([
+    q("SELECT COALESCE(SUM(n),0) n FROM pv WHERE day >= ? AND path NOT LIKE 'aff:%'", d7),
+    q("SELECT COALESCE(SUM(n),0) n FROM pv WHERE day >= ? AND day < ? AND path NOT LIKE 'aff:%'", d14, d7),
+    q("SELECT cc, SUM(n) n FROM pv WHERE day >= ? AND path NOT LIKE 'aff:%' GROUP BY cc ORDER BY n DESC LIMIT 4", d7),
+    q("SELECT path, SUM(n) n FROM pv WHERE day >= ? AND path NOT LIKE 'aff:%' GROUP BY path ORDER BY n DESC LIMIT 5", d7),
+    q("SELECT substr(path,5) a, SUM(n) n FROM pv WHERE day >= ? AND path LIKE 'aff:%' GROUP BY path ORDER BY n DESC", d7),
+  ]);
+  const n = tot.results[0].n, p = prev.results[0].n;
+  const one = async (sql, ...b) => { try { return (await q(sql, ...b).first()).c; } catch (e) { return 0; } };
+  const since = Date.now() - 7 * 864e5;
+  const hearts = await one("SELECT COUNT(*) c FROM tags WHERE k = 'heart' AND ts >= ?", since);
+  const rates = await one("SELECT COUNT(*) c FROM tags WHERE k <> 'heart' AND ts >= ?", since);
+  const subs = await one('SELECT COUNT(*) c FROM subs WHERE ts >= ?', since);
+  const subsAll = await one('SELECT COUNT(*) c FROM subs');
+  const affN = aff.results.reduce((s, r) => s + r.n, 0);
+  const t = await tp(env);
+  const pct = x => n ? Math.round(x / n * 100) + '%' : '0%';
+  const lines = [
+    `📊 Wherebusan 주간 리포트 (${d7} ~ 오늘)`,
+    `방문 ${n}회 (지난주 ${p}회)`,
+    cc.results.length ? '국가: ' + cc.results.map(r => `${r.cc} ${pct(r.n)}`).join(', ') : '',
+    pages.results.length ? '많이 본 페이지:\n' + pages.results.map(r => `  ${r.path} ${r.n}`).join('\n') : '',
+    `제휴 클릭 ${affN}회` + (aff.results.length ? ' (' + aff.results.map(r => `${r.a} ${r.n}`).join(', ') + ')' : ''),
+    `하트 ${hearts} · 평가 ${rates} · 알림 신청 ${subs} (누적 ${subsAll})`,
+    t ? (t.err ? `Travelpayouts 조회 실패: ${t.err}` : `Travelpayouts 잔고 $${t.bal} · 이번 주 +$${t.week} (${t.n}건)`) : 'Travelpayouts: 토큰 미등록',
+    '서치콘솔: https://search.google.com/search-console?resource_id=https://wherebusan.pages.dev/',
+  ].filter(Boolean);
+  await tg(env, lines.join('\n'));
+  await db.prepare("INSERT OR REPLACE INTO kv (k, v) VALUES ('rep_last', ?)").bind(String(Date.now())).run();
+  return new Response('sent', { status: 200 });
+}
