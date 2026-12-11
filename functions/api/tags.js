@@ -2,7 +2,7 @@ import { json, who } from './_lib.js';
 
 // One-tap facts about a place: toilet paper / bidet / cleanliness (1-5) for toilets, recycling for bins.
 // One answer per visitor per place per key (changing your mind overwrites it).
-const KEYS = { paper: [0, 1], bidet: [0, 1], sep: [0, 1], clean: [1, 5], good: [0, 1], kind: [0, 1], hyg: [0, 1], fmenu: [0, 1] };
+const KEYS = { paper: [0, 1], bidet: [0, 1], sep: [0, 1], clean: [1, 5], good: [0, 1], kind: [0, 1], hyg: [0, 1], fmenu: [0, 1], heart: [1, 1] };
 const PID = /^[a-z0-9_.-]{2,40}$/;
 
 async function ensureTags(db) {
