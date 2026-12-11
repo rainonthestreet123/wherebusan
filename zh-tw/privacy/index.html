@@ -175,7 +175,7 @@ html:lang(ja) body,html:lang(zh-Hant) body{word-break:normal;line-break:strict}
 .guide .rt small{display:block;font-size:14px;margin-top:2px;line-height:1.5}
 </style>
 <section id="res" aria-live="polite"></section>
-<div class="list"><div class="sh"><h1 class="h1">隱私權</h1></div><div class="rows guide"><div class="row"><span class="rt"><b>你的位置</b><small>找附近廁所的計算在你的手機上完成。只有在你回報地點時，才會把該地點的座標傳給我們。</small></span></div><div class="row"><span class="rt"><b>回報</b><small>回報會儲存地點種類、座標、你拍的照片和時間。照片只用來確認回報，不會公開顯示。</small></span></div><div class="row"><span class="rt"><b>防止濫用</b><small>為了防止垃圾訊息，我們只保存由 IP 位址產生、無法還原的代碼，不保存 IP 本身。</small></span></div><div class="row"><span class="rt"><b>訊息</b><small>聯絡訊息會和你自願留下的回覆方式一起儲存，只用來回覆你。</small></span></div><div class="row"><span class="rt"><b>不用註冊</b><small>不需要註冊。語言設定只存在你的瀏覽器裡。地圖由 OpenFreeMap 載入。訂購連結（Klook、KKday）會經過合作夥伴 Travelpayouts，讓商家知道你是從本站過去的。</small></span></div><div class="row"><span class="rt"><b>通知登記</b><small>登記通知時只會儲存你的 email 和語言，只用來寄送那則通知。</small></span></div><div class="row"><span class="rt"><b>保存期間</b><small>回報照片 90 天後自動刪除，照片中的位置與裝置資訊（EXIF）會在上傳前於手機端移除。詢問與通知登記在用途完成後刪除。</small></span></div><div class="row"><span class="rt"><b>境外傳輸</b><small>網站與資料存放在 Cloudflare（美國公司）的伺服器。個資相關問題請透過聯絡我們詢問，由營運者回覆。</small></span></div><div class="row"><span class="rt"><b>刪除</b><small>想刪除資料嗎？請從聯絡頁面告訴我們。</small></span></div></div><p class="note">2026-12-11</p></div><p class="note foot"><a href="/zh-tw/contact/">聯絡我們</a> · <a href="/zh-tw/privacy/">隱私權</a><br>廁所資料：釜山市公開資料（data.go.kr）。地圖 © OpenStreetMap 貢獻者、OpenMapTiles、OpenFreeMap。</p>
+<div class="list"><div class="sh"><h1 class="h1">隱私權</h1></div><div class="rows guide"><div class="row"><span class="rt"><b>你的位置</b><small>找附近廁所的計算在你的手機上完成。只有在你回報地點時，才會把該地點的座標傳給我們。</small></span></div><div class="row"><span class="rt"><b>回報</b><small>回報會儲存地點種類、座標、你拍的照片和時間。照片只用來確認回報，不會公開顯示。</small></span></div><div class="row"><span class="rt"><b>防止濫用</b><small>為了防止垃圾訊息，我們只保存由 IP 位址產生、無法還原的代碼，不保存 IP 本身。</small></span></div><div class="row"><span class="rt"><b>訊息</b><small>聯絡訊息會和你自願留下的回覆方式一起儲存，只用來回覆你。</small></span></div><div class="row"><span class="rt"><b>不用註冊</b><small>不需要註冊。語言設定只存在你的瀏覽器裡。地圖由 OpenFreeMap 載入。訂購連結（Klook、KKday）會經過合作夥伴 Travelpayouts，讓商家知道你是從本站過去的。</small></span></div><div class="row"><span class="rt"><b>通知登記</b><small>登記通知時只會儲存你的 email 和語言，只用來寄送那則通知。</small></span></div><div class="row"><span class="rt"><b>保存期間</b><small>回報照片 90 天後自動刪除，照片中的位置與裝置資訊（EXIF）會在上傳前於手機端移除。詢問與通知登記在用途完成後刪除。</small></span></div><div class="row"><span class="rt"><b>境外傳輸</b><small>網站與資料存放在 Cloudflare（美國公司）的伺服器。個資相關問題請透過聯絡我們詢問，由營運者回覆。</small></span></div><div class="row"><span class="rt"><b>刪除</b><small>想刪除資料嗎？請從聯絡頁面告訴我們。</small></span></div></div><p class="note">2026-12-11</p></div><p class="note foot"><a href="/zh-tw/contact/">聯絡我們</a> · <a href="/zh-tw/privacy/">隱私權</a> · <a href="https://ko-fi.com/wherebusan" target="_blank" rel="noopener">☕ Ko-fi</a><br>廁所資料：釜山市公開資料（data.go.kr）。地圖 © OpenStreetMap 貢獻者、OpenMapTiles、OpenFreeMap。</p>
 </main>
 
 <style>
@@ -464,13 +464,13 @@ function drawMap(ps){
 }
 function toast(m){const e=$("toast");e.classList.remove("ux");toast.undo&&(vote(toast.undo,-1),toast.undo=null);clearTimeout(toast.v);e.textContent=m;e.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("show"),(/[\u3000-\uffff]/.test(m)?m.length*2.2:m.length)>30?4200:2200)}
 function openS(id){const el=$(id);el.classList.add("open");setTimeout(()=>{const b=el.querySelector(".panel button,.panel a,.panel input");b&&b.focus()},60)}
-const DONATE_ON=false;
+const DONATE_ON=true;
 function donate(){
   if(!DONATE_ON){toast(t().thanks);return}
   const tt=t(),d=new Date(),k=`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
   try{if(localStorage.getItem("wb-don")===k)return toast(tt.thanks);localStorage.setItem("wb-don",k)}catch(e){}
   $("donT").textContent=tt.donT;$("donS").textContent=tt.donS;$("donLater").textContent=tt.later;
-  $("donOpts").innerHTML=`<button disabled><img src="${EMO.coffee}" alt="">${esc(tt.kofi)}</button>`+(lang==="ko"?`<button disabled><img src="${EMO.coffee}" alt="">${esc(tt.toss)}</button>`:"");
+  $("donOpts").innerHTML=`<a class="pbtn" href="https://ko-fi.com/wherebusan" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none"><img src="${EMO.coffee}" alt="" style="width:22px;height:22px">${esc(tt.kofi)}</a>`;
   openS("donSheet");
 }
 let qType=null,qPos=null;

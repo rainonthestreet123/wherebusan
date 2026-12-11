@@ -148,7 +148,7 @@ def main():
             cta = f'/{SLUG[lang]}/{wb["near"]}/' if wb.get('near') else f'/{SLUG[lang]}/'
             doc = (f'<a class="back" href="/{SLUG[lang]}/">← Wherebusan</a>' + doc
                    + f'<a class="cta" href="{cta}"><img src="/icons/fe/toilet.svg" alt="">{e(CTA[lang])}</a>')
-        seo = seo + (f'<p class="note foot"><a href="/{SLUG[fl]}/contact/">{e(c)}</a> · <a href="/{SLUG[fl]}/privacy/">{e(pv)}</a><br>{e(cr)}</p>')
+        seo = seo + (f'<p class="note foot"><a href="/{SLUG[fl]}/contact/">{e(c)}</a> · <a href="/{SLUG[fl]}/privacy/">{e(pv)}</a> · <a href="https://ko-fi.com/wherebusan" target="_blank" rel="noopener">☕ Ko-fi</a><br>{e(cr)}</p>')
         out = (base.replace('__HTMLLANG__', HREFLANG.get(lang, 'en')).replace('__HEAD__', headhtml)
                .replace('__WB__', json.dumps(wb, ensure_ascii=False)).replace('__SEO__', seo).replace('__DOC__', doc))
         p = ROOT / path / fname
