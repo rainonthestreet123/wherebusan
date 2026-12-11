@@ -102,6 +102,7 @@ def head(lang, title, desc, url, path_tail, ld=None):
     return '\n'.join(h)
 
 
+CTA = {'ko': '근처 화장실·역 바로 찾기', 'zh-TW': '馬上找附近的廁所和車站', 'ja': '近くのトイレと駅をすぐ探す', 'en': 'Find the nearest toilet and station'}
 GL_H = {'ko': '여행 가이드', 'zh-TW': '旅遊指南', 'ja': '旅行ガイド', 'en': 'Travel guides'}
 MORE = {'ko': '더 보기', 'zh-TW': '查看更多', 'ja': 'もっと見る', 'en': 'Show more'}
 
@@ -134,15 +135,17 @@ def main():
     base = src.replace('__SETS__', json.dumps(icons)).replace('__AREAS__', areas_js)
     urls = []
 
-    def page(path, lang, headhtml, wb, seo, fname='index.html'):
+    def page(path, lang, headhtml, wb, seo, fname='index.html', top=''):
         fl = lang if lang in px.FOOT else 'en'
         c, pv, cr = px.FOOT[fl]
-        doc = ''
+        doc = top
         if wb.get('doc'):
             al = area_links(lang)
             assert seo.endswith(al), path
             doc, seo = seo[:-len(al)], al
-            doc = f'<a class="back" href="/{SLUG[lang]}/">← Wherebusan</a>' + doc
+            cta = f'/{SLUG[lang]}/{wb["near"]}/' if wb.get('near') else f'/{SLUG[lang]}/'
+            doc = (f'<a class="back" href="/{SLUG[lang]}/">← Wherebusan</a>' + doc
+                   + f'<a class="cta" href="{cta}"><img src="/icons/fe/toilet.svg" alt="">{e(CTA[lang])}</a>')
         seo = seo + (f'<p class="note foot"><a href="/{SLUG[fl]}/contact/">{e(c)}</a> · <a href="/{SLUG[fl]}/privacy/">{e(pv)}</a><br>{e(cr)}</p>')
         out = (base.replace('__HTMLLANG__', HREFLANG.get(lang, 'en')).replace('__HEAD__', headhtml)
                .replace('__WB__', json.dumps(wb, ensure_ascii=False)).replace('__SEO__', seo).replace('__DOC__', doc))
@@ -152,16 +155,16 @@ def main():
 
     # root: language picker + auto-detect, english SEO copy
     tx = TX['en']
-    page('', 'en', head('en', tx['home_title'], tx['home_desc'], BASE + '/', ''), {},
-         f'<div class="list"><div class="sh"><h1 class="h1">{e(tx["home_h1"])}</h1></div></div>' + area_links('en'))
+    page('', 'en', head('en', tx['home_title'], tx['home_desc'], BASE + '/', ''), {}, area_links('en'),
+         top=f'<h1 class="sr">{e(tx["home_h1"])}</h1>')
     urls.append(BASE + '/')
 
     for lang in LANGS:
         tx, sl = TX[lang], SLUG[lang]
         url = f'{BASE}/{sl}/'
         ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Wherebusan', 'url': url, 'inLanguage': HREFLANG[lang]}
-        page(sl, lang, head(lang, tx['home_title'], tx['home_desc'], url, '', ld), {'lang': lang},
-             f'<div class="list"><div class="sh"><h1 class="h1">{e(tx["home_h1"])}</h1></div></div>' + area_links(lang))
+        page(sl, lang, head(lang, tx['home_title'], tx['home_desc'], url, '', ld), {'lang': lang}, area_links(lang),
+             top=f'<h1 class="sr">{e(tx["home_h1"])}</h1>')
         urls.append(url)
         for k, (c, names) in AREAS.items():
             a = names[lang]
