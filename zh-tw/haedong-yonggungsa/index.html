@@ -121,6 +121,7 @@ html:lang(ja) body,html:lang(zh-Hant) body{word-break:normal;line-break:strict}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
 .chip{font-size:12.5px;font-weight:700;border:1px solid var(--rule);background:var(--shelf);color:var(--sub);border-radius:8px;padding:2px 8px}
 .chip.ok{background:var(--gs);border-color:transparent;color:var(--g)}
+.chip.base{background:var(--ink);color:var(--tag);border-color:var(--ink)}
 .chip.t{background:var(--ps);border-color:transparent;color:light-dark(#2559d6,#8fb0ff)}
 .chip.w{background:light-dark(#fdecea,#3a1c1c);border-color:transparent;color:light-dark(#c62828,#ef8a8a)}
 .act .km{display:flex;align-items:center;justify-content:center;border:1px solid var(--rule);background:var(--tag);border-radius:24px;padding:10px;font-weight:700;font-size:15px;min-height:46px;color:var(--ink);text-decoration:none}
@@ -352,6 +353,7 @@ function openSt(h){if(!h)return 0;if(h==="24"||h==="00:00-24:00")return 1;const 
 const KIND=[[/은행/,["은행","銀行","銀行","Bank"]],[/역(\(|$|\s|\d|앞)/,["역","車站","駅","Station"]],[/파출소|지구대|경찰/,["파출소","派出所","交番","Police box"]],[/행정복지센터|주민센터|구청|동사무소|시청/,["관공서","公所","役所","Public office"]],[/공원/,["공원","公園","公園","Park"]],[/시장/,["시장","市場","市場","Market"]],[/해수욕장|해변/,["해수욕장","海水浴場","海水浴場","Beach"]],[/병원|의원|보건소/,["병원","醫院","病院","Hospital"]],[/교회|성당|사찰/,["종교시설","宗教設施","宗教施設","Place of worship"]],[/우체국/,["우체국","郵局","郵便局","Post office"]],[/주유소/,["주유소","加油站","ガソリンスタンド","Gas station"]],[/마트|백화점|쇼핑/,["쇼핑","商場","ショッピング","Shopping"]],[/주차장/,["주차장","停車場","駐車場","Parking lot"]],[/도서관/,["도서관","圖書館","図書館","Library"]],[/학교/,["학교","學校","学校","School"]],[/터미널/,["터미널","客運站","ターミナル","Bus terminal"]],[/공항/,["공항","機場","空港","Airport"]]];
 function kindOf(n){const li={ko:0,"zh-TW":1,ja:2,en:3}[lang];for(const[re,v]of KIND)if(re.test(n||""))return v[li];return ""}
 const AIRT=[35.1734,128.9468];
+function baseLbl(){const k=spot==="gps"?"seomyeon":spot,a=spName(k,lang);if(spot==="gps")return({ko:"위치 찾는 중",'zh-TW':"正在定位",ja:"現在地を取得中",en:"Finding you…"})[lang];return({ko:`${a} 기준`,"zh-TW":`以${a}為準`,ja:`${a}から`,en:`From ${a}`})[lang]}
 function places(c){
   const [la,lo]=here(),tt=t();
   let base;
@@ -403,9 +405,9 @@ function renderRes(){
   const b=ps[0],url=`https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}&travelmode=transit`;
   r.innerHTML=`${b.m>1000&&cat==="toilet"?`<p class="note far">${esc(({ko:"가까운 공중화장실 데이터가 없어요. 근처 역·카페·쇼핑몰 화장실을 써 보세요.","zh-TW":"附近沒有公共廁所資料。可以借用附近車站、咖啡廳或商場的廁所。",ja:"近くに公衆トイレのデータがありません。駅やカフェ、商業施設のトイレを使ってください。",en:"No public toilet data close by. Try a nearby station, café or mall."})[lang])}</p>`:""}<div class="sh"><h2>${esc(tt.nearest)}</h2></div>
    <article class="tagc"><div class="tagrow"><div class="tagl">
-     <div class="chips"><span class="chip">${esc(b.typ||tt[cat])}</span>${b.real||b.kto||b.fixed?"":`<span class="chip ${b.ok?"ok":""}">${b.ok?"✓ "+esc(tt.ok):esc(tt.unok)}</span>`}${tagChips(b).map(([c,g])=>`<span class="chip ${c}">${esc(g)}</span>`).join("")}${b.tags.map(g=>`<span class="chip t">${esc(g)}</span>`).join("")}</div>
+     <div class="chips">${spot==="gps"&&me?"":`<span class="chip base">${esc(baseLbl())}</span>`}<span class="chip">${esc(b.typ||tt[cat])}</span>${b.real||b.kto||b.fixed?"":`<span class="chip ${b.ok?"ok":""}">${b.ok?"✓ "+esc(tt.ok):esc(tt.unok)}</span>`}${tagChips(b).map(([c,g])=>`<span class="chip ${c}">${esc(g)}</span>`).join("")}${b.tags.map(g=>`<span class="chip t">${esc(g)}</span>`).join("")}</div>
      <h3${b.real||(b.fixed&&lang==="ko")?' lang="ko"':""}>${esc(b.name)}</h3><div class="s ms">${[b.kind?`<b class="kd">${esc(b.kind)}</b>`:"",b.real||b.fixed?"":esc(b.local),b.fixed?"":esc(b.kto?tt.kto:b.real?tt.src(b.upd):tt.chk(b.days))].filter(Boolean).map(x=>`<span class="mi">${x}</span>`).join("")}</div></div>
-     <div class="tagr">${b.fixed&&b.m<300?`<span class="k">&nbsp;</span><span class="big num" style="font-size:24px">${esc(({ko:"터미널 안","zh-TW":"航廈內",ja:"ターミナル内",en:"Inside"})[lang])}</span>`:`<span class="k">${b.m<1500?esc(tt.walkL):"&nbsp;"}</span><span class="big num">${b.m>=1500?fm(b.m):mins(b.m)}<small>${esc(tt.minU)}</small></span><span class="m">${fm(b.m)}</span>`}</div></div>
+     <div class="tagr">${b.fixed&&b.m<300?`<span class="k">&nbsp;</span><span class="big num" style="font-size:24px">${esc(({ko:"터미널 안","zh-TW":"航廈內",ja:"ターミナル内",en:"Inside"})[lang])}</span>`:`<span class="k">${b.m<1500?esc(tt.walkL):"&nbsp;"}</span><span class="big num">${spot==="gps"&&!me?"…":b.m>=1500?fm(b.m):mins(b.m)}<small>${spot==="gps"&&!me?"":esc(tt.minU)}</small></span><span class="m">${spot==="gps"&&!me?"&nbsp;":fm(b.m)}</span>`}</div></div>
      <div class="act two"><a class="go" href="${url}" target="_blank" rel="noopener"><img src="${EMO.pin}" alt="">${esc(tt.go)}</a><a class="km" href="https://map.naver.com/p/search/${encodeURIComponent(/[가-힣]/.test(b.local||"")?b.local:b.name)}" data-nmap="${b.lat},${b.lng}" data-nn="${esc(/[가-힣]/.test(b.local||"")?b.local:b.name)}" target="_blank" rel="noopener">${({ko:"네이버지도","zh-TW":"NAVER地圖",ja:"NAVERマップ",en:"NAVER Map"})[lang]} ↗</a>
      <div class="r2"><button data-found="${b.id}">✓ ${esc(tt.found)}</button><button data-nf="${b.id}">✕ ${esc(tt.nf)}</button></div>${cat==="food"?`<a class="gr" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.name+" "+b.local)}" target="_blank" rel="noopener">${esc(tt.R.gr)} ↗</a>`:""}</div></article>
    <div class="fig" id="fig"></div>
