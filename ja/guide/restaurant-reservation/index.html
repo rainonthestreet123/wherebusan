@@ -55,7 +55,7 @@ button,input{font:inherit;color:inherit}
 .back{display:inline-flex;align-items:center;min-height:44px;color:light-dark(#2559d6,#8fb0ff);font-weight:800;text-decoration:none;margin-top:10px}
 .wm{font-size:22px;letter-spacing:-.3px;line-height:1}
 .wm b{font-weight:400;color:#7aa7ff}
-.status{margin-left:auto;font-size:12.5px;color:var(--railsub);font-weight:600;white-space:nowrap}
+.lbtn{margin-left:auto;border:1px solid #2b3038;background:transparent;color:#fff;font-weight:800;font-size:14px;border-radius:22px;padding:8px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
 .lseg{max-width:520px;margin:0 auto;padding:0 16px 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .lseg button{border:1px solid #2b3038;background:transparent;color:var(--railsub);padding:8px 2px;font-weight:800;font-size:14px;cursor:pointer;min-height:44px}
 .lseg button:first-child{border-radius:12px 0 0 12px}.lseg button:last-child{border-radius:0 12px 12px 0}
@@ -66,9 +66,8 @@ button,input{font:inherit;color:inherit}
   <div class="railin">
     <a class="home" id="home" href="/" aria-label="Wherebusan home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#2f6bef"/><circle cx="32" cy="50" r="15" fill="none" stroke="#fff" stroke-width="13"/><circle cx="32" cy="50" r="4" fill="#14161a"/><path d="M80 35.5H64Q57.5 35.5 57.5 42V58Q57.5 64.5 64 64.5H80" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span class="wm">Where<b>busan</b></span></a>
-    <div class="status" id="status"></div>
+    <button class="lbtn" id="langBtn" aria-haspopup="dialog"></button>
   </div>
-  <div class="lseg" id="seg" role="group" aria-label="Language"></div>
 </header>
 
 <style>
@@ -161,6 +160,12 @@ html:lang(ja) body,html:lang(zh-Hant) body{word-break:normal;line-break:strict}
 .row .rn .num{font-size:20px;line-height:1.1}
 .row .chev{width:9px;height:9px;border-right:2px solid var(--sub);border-top:2px solid var(--sub);transform:rotate(45deg);flex:none;margin-left:2px}
 .guide .row{cursor:default}
+.hw{display:block}
+.hw summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;min-height:34px}
+.hw summary::-webkit-details-marker{display:none}
+.hw>small{display:block;font-size:14px;color:var(--sub);line-height:1.5;margin-top:6px}
+.chev.dn{margin-left:auto;transform:rotate(135deg)}
+.hw[open] .chev.dn{transform:rotate(-45deg)}
 .guide .rt small{display:block;font-size:14px;margin-top:2px;line-height:1.5}
 </style>
 <section id="res" aria-live="polite"></section>
@@ -196,11 +201,16 @@ body.doc .bar,body.nofab .bar,body.acton .bar{display:none}
 .dlist{display:grid;gap:8px}
 .dlist button{display:flex;align-items:center;gap:10px;border:1px solid var(--rule);background:var(--tag);border-radius:16px;padding:13px 14px;font-weight:800;font-size:15px;color:var(--sub);min-height:52px}
 .dlist img{width:24px;height:24px}
-.toast{position:fixed;left:50%;top:124px;transform:translateX(-50%);background:var(--ink);color:var(--shelf);font-weight:700;font-size:14.5px;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90%}
+.toast{position:fixed;left:50%;top:78px;transform:translateX(-50%);background:var(--ink);color:var(--shelf);font-weight:700;font-size:14.5px;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90%}
 .toast.show{opacity:1}
 .toast.ux{pointer-events:auto}
 .toast #undo{border:0;background:none;color:light-dark(#8fb0ff,#2559d6);font-weight:800;font-size:14.5px;padding:8px 4px;min-height:44px;cursor:pointer}
-.act .km{grid-column:1/-1}
+.act.two{grid-template-columns:1fr auto}
+.act.two .go{grid-column:auto}
+.act.two .km{grid-column:auto;padding:10px 16px;min-height:50px;font-weight:800}
+.act.two .r2{grid-column:1/-1;display:flex;gap:8px}
+.act.two .r2 button{flex:1;min-height:44px;padding:8px 6px;font-size:14px;font-weight:700;background:none;color:var(--sub)}
+.act.two .gr{border:0;background:none;color:light-dark(#2559d6,#8fb0ff);min-height:44px;padding:6px}
 .hello{position:fixed;inset:0;background:var(--rail);color:#fff;z-index:60;display:none;flex-direction:column;justify-content:center;padding:24px max(24px,calc(50% - 240px))}
 .hello.open{display:flex}
 .hello .mark{width:48px;height:48px;margin-bottom:18px}
@@ -338,10 +348,9 @@ function places(c){
 const nearN=c=>places(c).filter(p=>p.m<=500).length;
 function render(){$("home").href=`/${SLUG[lang]}/`;document.body.classList.toggle("cat-tr",cat==="transit");document.body.classList.toggle("nofab",cat==="transit"||cat==="shop");document.body.classList.toggle("doc",!!WB.doc);
   const tt=t();document.documentElement.lang=lang;
-  $("status").textContent=tt.status;$("sampleNote").textContent=tt.sample;$("catT").textContent=tt.catT;
-  $("seg").innerHTML=Object.keys(T).map(k=>`<button data-lang="${k}" class="${k===lang?"on":""}" lang="${k}">${T[k].short}</button>`).join("");
-  $("here").innerHTML=`<span>${esc(tt.here)}</span><button data-spot="gps" class="gps ${spot==="gps"?"on":""}">◎ ${esc(spot==="gps"&&!me?tt.gpsWait:tt.gps)}</button>`+Object.keys(SPOTS).sort((x,y)=>(y===WB.area)-(x===WB.area)).map(k=>`<button data-spot="${k}" class="${k===spot?"on":""}">${esc(spName(k,lang))}${lang!=="ko"?` <small>${esc(spName(k,"ko"))}</small>`:""}</button>`).join("");
-  $("cats").innerHTML=["toilet","bin","food","transit","shop"].map(k=>`<button class="cat ${k===cat?"on":""}" data-cat="${k}" aria-pressed="${k===cat}"><span class="ico"><img src="${CI[k]}" alt=""></span><b>${esc(tt[k])}</b><small>${k==="transit"?esc(tt.guide):k==="shop"?esc(tt.shopS):esc(k==="toilet"||nearN(k)?tt.near(nearN(k)):tt.soonS)}</small></button>`).join("");
+  $("langBtn").textContent=T[lang].short+" ▾";$("langBtn").setAttribute("aria-label","Language: "+T[lang].name);{let seen=false;try{seen=!!localStorage.getItem("wb-seen");localStorage.setItem("wb-seen","1")}catch(x){}if(seen&&!render.first)$("sampleNote").style.display="none";render.first=true}$("sampleNote").textContent=tt.sample;$("catT").textContent=tt.catT;
+  $("here").innerHTML=`<span>${esc(tt.here)}</span><button data-spot="gps" class="gps ${spot==="gps"?"on":""}">◎ ${esc(spot==="gps"&&!me?tt.gpsWait:tt.gps)}</button>`+Object.keys(SPOTS).sort((x,y)=>((y===spot)*2+(y===WB.area))-((x===spot)*2+(x===WB.area))).map(k=>`<button data-spot="${k}" class="${k===spot?"on":""}">${esc(spName(k,lang))}${lang!=="ko"?` <small>${esc(spName(k,"ko"))}</small>`:""}</button>`).join("");
+  $("cats").innerHTML=["toilet","bin","food","transit","shop"].map(k=>`<button class="cat ${k===cat?"on":""}" data-cat="${k}" aria-pressed="${k===cat}"><span class="ico"><img src="${CI[k]}" alt=""></span><b>${esc(tt[k])}</b><small>${k==="transit"?esc(tt.guide):k==="shop"?esc(tt.shopS):esc(k==="toilet"&&!nearN(k)&&places(k)[0]?mins(places(k)[0].m)+tt.minU:k==="toilet"||nearN(k)?tt.near(nearN(k)):tt.soonS)}</small></button>`).join("");
   const gen=cat==="transit"||cat==="shop";$("fabIco").src=gen?EMO.pin:EMO.camera;$("fabTxt").textContent=gen?tt.report:tt.quick[cat];
   const h=$("here");if(h){const u=()=>h.classList.toggle("end",h.scrollLeft+h.clientWidth>=h.scrollWidth-4);u();if(!h.dataset.w){h.dataset.w=1;h.addEventListener("scroll",u,{passive:true});
     h.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&h.scrollWidth>h.clientWidth){h.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
@@ -352,10 +361,10 @@ function render(){$("home").href=`/${SLUG[lang]}/`;document.body.classList.toggl
 }
 function renderRes(){
   const tt=t(),r=$("res");
-  if(cat==="transit"){const sts=stations(),gd=`<div class="list"><div class="sh"><h2>${esc(tt.guide)}</h2></div><div class="rows guide">${tt.tr.map(x=>x[2]?`<a class="row" href="${x[2]}" target="_blank" rel="noopener sponsored"><span class="ri"><img src="${EMO.transit}" alt=""></span><span class="rt"><b>${esc(x[0])}</b><small>${esc(x[1])} <b style="color:var(--p)">${esc(tt.buy)} →</b></small></span><span class="chev"></span></a>`:`<div class="row"><span class="ri"><img src="${EMO.transit}" alt=""></span><span class="rt"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span></div>`).join("")}</div><p class="note">${esc(tt.aff)}</p></div><div class="list"><div class="rows">${[...tt.gds].sort((a,b)=>tt.gch[1].findIndex(y=>y[0]===a[0])-tt.gch[1].findIndex(y=>y[0]===b[0])).map(x=>`<a class="row" href="/${SLUG[lang]}/guide/${x[0]}/"><span class="ri"><img src="${CI.transit}" alt=""></span><span class="rt"><b>${esc(x[1])}</b></span><span class="chev"></span></a>`).join("")}</div></div>`;
+  if(cat==="transit"){const sts=stations(),gd=`<div class="list"><div class="sh"><h2>${esc(tt.guide)}</h2></div><div class="rows guide">${tt.tr.map(x=>x[2]?`<a class="row" href="${x[2]}" target="_blank" rel="noopener sponsored"><span class="ri"><img src="${EMO.transit}" alt=""></span><span class="rt"><b>${esc(x[0])}</b><small>${esc(x[1])} <b style="color:var(--p)">${esc(tt.buy)} →</b></small></span><span class="chev"></span></a>`:`<details class="row hw"><summary><span class="rt"><b>${esc(x[0])}</b></span><span class="chev dn"></span></summary><small>${esc(x[1])}</small></details>`).join("")}</div><p class="note">${esc(tt.aff)}</p></div><div class="list"><div class="rows">${[...tt.gds].sort((a,b)=>tt.gch[1].findIndex(y=>y[0]===a[0])-tt.gch[1].findIndex(y=>y[0]===b[0])).map(x=>`<a class="row" href="/${SLUG[lang]}/guide/${x[0]}/"><span class="ri"><img src="${CI.transit}" alt=""></span><span class="rt"><b>${esc(x[1])}</b></span><span class="chev"></span></a>`).join("")}</div></div>`;
     const b=sts[0];
     r.innerHTML=(b?`<div class="sh"><h2>${esc(tt.stN)}</h2></div><article class="tagc"><div class="tagrow"><div class="tagl"><div class="chips"><span class="chip">${esc(tt.stC)}</span></div><h3>${esc(b.name)}</h3><div class="s">${esc(b.local)}</div></div><div class="tagr"><span class="k">${esc(tt.walkL)}</span><span class="big num">${mins(b.m)}<small>${esc(tt.minU)}</small></span><span class="m">${fm(b.m)}</span></div></div><div class="act"><a class="go" href="https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}&travelmode=transit" target="_blank" rel="noopener"><img src="${EMO.pin}" alt="">${esc(tt.go)}</a></div></article>`:`<div class="sh"><h2>${esc(tt.stN)}</h2></div>${mapFail?"":`<p class="note">${esc(tt.stLoad)}</p>`}`)
-      +`<div class="fig" id="fig"></div>`+(sts.length>1?`<div class="list"><div class="sh"><h2>${esc(tt.next)}</h2></div><div class="rows">${sts.slice(1,4).map(p=>`<a class="row" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=transit" target="_blank" rel="noopener"><span class="ri"><img src="${EMO.transit}" alt=""></span><span class="rt"><b>${esc(p.name)}</b><small>${esc(p.local)}</small></span><span class="rn"><small>${esc(tt.walkL)}</small><span class="num">${mins(p.m)}${esc(tt.minU)}</span></span><span class="chev"></span></a>`).join("")}</div></div>`:"")+gd;
+      +`<div class="fig" id="fig"></div>`+(sts.length>1?`<div class="list"><div class="sh"><h2>${esc(tt.next)}</h2></div><div class="rows">${sts.slice(1,4).map(p=>`<a class="row" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=transit" target="_blank" rel="noopener"><span class="ri"><img src="${EMO.transit}" alt=""></span><span class="rt"><b>${esc(p.name)}</b><small>${esc(p.local)}</small></span><span class="rn"><small>${esc(tt.walkL)}</small><span class="num">${p.m<3000?mins(p.m)+esc(tt.minU):fm(p.m)}</span></span><span class="chev"></span></a>`).join("")}</div></div>`:"")+gd;
     drawMap(sts);return}
   if(cat==="shop"){const [la,lo]=here(),tk=lang+"|"+la.toFixed(3)+"|"+lo.toFixed(3);
     if(!SHOP[tk]){SHOP[tk]=[];fetch(`/api/places?lang=${encodeURIComponent(lang)}&type=shop&lat=${la}&lng=${lo}`).then(r=>r.ok?r.json():[]).then(d=>{if(Array.isArray(d)&&d.length){SHOP[tk]=d;if(cat==="shop")renderRes()}}).catch(()=>{})}
@@ -373,9 +382,10 @@ function renderRes(){
      <div class="chips"><span class="chip">${esc(b.typ||tt[cat])}</span>${b.real||b.kto?"":`<span class="chip ${b.ok?"ok":""}">${b.ok?"✓ "+esc(tt.ok):esc(tt.unok)}</span>`}${tagChips(b).map(([c,g])=>`<span class="chip ${c}">${esc(g)}</span>`).join("")}${b.tags.map(g=>`<span class="chip t">${esc(g)}</span>`).join("")}</div>
      <h3>${esc(b.name)}</h3><div class="s">${b.real?"":esc(b.local)+" · "}${esc(b.kto?tt.kto:b.real?tt.src(b.upd):tt.chk(b.days))}</div></div>
      <div class="tagr"><span class="k">${esc(tt.walkL)}</span><span class="big num">${mins(b.m)}<small>${esc(tt.minU)}</small></span><span class="m">${fm(b.m)}</span></div></div>
-     <div class="act"><a class="go" href="${url}" target="_blank" rel="noopener"><img src="${EMO.pin}" alt="">${esc(tt.go)}</a><button data-found="${b.id}">${esc(tt.found)}</button><button data-nf="${b.id}">${esc(tt.nf)}</button><a class="km" href="https://map.naver.com/p/search/${encodeURIComponent(/[가-힣]/.test(b.local||"")?b.local:b.name)}" data-nmap="${b.lat},${b.lng}" data-nn="${esc(/[가-힣]/.test(b.local||"")?b.local:b.name)}" target="_blank" rel="noopener">${({ko:"네이버지도","zh-TW":"NAVER地圖",ja:"NAVERマップ",en:"NAVER Map"})[lang]} ↗</a>${cat==="food"?`<a class="gr" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.name+" "+b.local)}" target="_blank" rel="noopener">${esc(tt.R.gr)} ↗</a>`:""}${tt.R.btn[cat]&&(b.real||b.kto||/^r\d+$/.test(b.id))?`<button data-rate="${pidOf(b)}" style="grid-column:1/-1">${esc(tt.R.btn[cat])}</button>`:""}</div></article>
+     <div class="act two"><a class="go" href="${url}" target="_blank" rel="noopener"><img src="${EMO.pin}" alt="">${esc(tt.go)}</a><a class="km" href="https://map.naver.com/p/search/${encodeURIComponent(/[가-힣]/.test(b.local||"")?b.local:b.name)}" data-nmap="${b.lat},${b.lng}" data-nn="${esc(/[가-힣]/.test(b.local||"")?b.local:b.name)}" target="_blank" rel="noopener">NAVER ↗</a>
+     <div class="r2"><button data-found="${b.id}">✓ ${esc(tt.found)}</button><button data-nf="${b.id}">✕ ${esc(tt.nf)}</button></div>${cat==="food"?`<a class="gr" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.name+" "+b.local)}" target="_blank" rel="noopener">${esc(tt.R.gr)} ↗</a>`:""}</div></article>
    <div class="fig" id="fig"></div>
-   ${ps.length>1?`<div class="list"><div class="sh"><h2>${esc(tt.next)}</h2></div><div class="rows">${ps.slice(1,4).map(p=>`<button class="row" data-pick="${p.id}"><span class="ri"><img src="${CI[cat]}" alt=""></span><span class="rt"><b>${esc(p.name)}</b><small>${tagChips(p).map(x=>esc(x[1])).concat([p.real?esc(p.typ):p.kto?esc(p.local):p.ok?"✓ "+esc(tt.ok):esc(tt.unok)]).join(" · ")}</small></span><span class="rn"><small>${esc(tt.walkL)}</small><span class="num">${mins(p.m)}${esc(tt.minU)}</span></span><span class="chev"></span></button>`).join("")}</div></div>`:""}`;
+   ${ps.length>1?`<div class="list"><div class="sh"><h2>${esc(tt.next)}</h2></div><div class="rows">${ps.slice(1,4).map(p=>`<button class="row" data-pick="${p.id}"><span class="ri"><img src="${CI[cat]}" alt=""></span><span class="rt"><b>${esc(p.name)}</b><small>${tagChips(p).map(x=>esc(x[1])).concat([p.real?esc(p.typ):p.kto?esc(p.local):p.ok?"✓ "+esc(tt.ok):esc(tt.unok)]).join(" · ")}</small></span><span class="rn"><small>${esc(tt.walkL)}</small><span class="num">${p.m<3000?mins(p.m)+esc(tt.minU):fm(p.m)}</span></span><span class="chev"></span></button>`).join("")}</div></div>`:""}`;
   drawMap(ps);loadTags(ps);watchAct();
 }
 const NAMEKEY={ko:["name:ko","name"],"zh-TW":["name:zh-Hant","name:zh","name_int","name"],ja:["name:ja","name_int","name"],en:["name:en","name_en","name_int","name"]};
@@ -457,9 +467,11 @@ function openReport(){
   $("repOpts").innerHTML=["toilet","bin","food"].map(k=>`<button data-rt="${k}" class="${k===repType?"on":""}"><img src="${EMO[k]}" alt="">${esc(tt[k])}</button>`).join("");
   openS("repSheet");
 }
-document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".sheet.open").forEach(x=>x.classList.remove("open"))});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".sheet.open,.hello.open").forEach(x=>x.classList.remove("open"))});
 document.addEventListener("click",e=>{
   const q=s=>e.target.closest(s),tt=t();let el;
+  if(q("#langBtn")){openHello();return}
+  if(e.target.id==="hello"&&chosen){$("hello").classList.remove("open");return}
   if((el=q("[data-nmap]"))&&/Android|iPhone|iPad/i.test(navigator.userAgent)){e.preventDefault();const[la,lo]=el.dataset.nmap.split(","),
     qs=`route/walk?dlat=${la}&dlng=${lo}&dname=${encodeURIComponent(el.dataset.nn)}&appname=wherebusan.pages.dev`;
     if(/Android/i.test(navigator.userAgent)){location.href=`intent://${qs}#Intent;scheme=nmap;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.nhn.android.nmap;S.browser_fallback_url=${encodeURIComponent(el.href)};end`;return}
@@ -510,6 +522,7 @@ $("photoIn").addEventListener("change",e=>{photoFile=e.target.files[0]||null;pho
 loadRep();fetch("/toilets.json").then(r=>r.json()).then(d=>{TOI=d;if(mapReady)map.getSource("toi").setData(toiGeo());render()});
 render();if(!WB.area&&!WB.doc)locate();
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+function openHello(){$("helloOpts").innerHTML=["zh-TW","ja","en","ko"].map(k=>`<button data-lang="${k}" lang="${k}">${T[k].name}${k===lang?"<small>✓</small>":""}</button>`).join("");$("hello").classList.add("open")}
 if(!chosen){$("helloOpts").innerHTML=["zh-TW","ja","en","ko"].map(k=>`<button data-lang="${k}" lang="${k}">${T[k].name}${k===lang?"<small>✓</small>":""}</button>`).join("");$("hello").classList.add("open")}
 }
 </script>
