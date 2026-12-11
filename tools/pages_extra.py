@@ -1,0 +1,58 @@
+"""Contact and privacy page copy, footer links (checked 2026-12-11)."""
+
+FOOT = {
+    'en': ('Contact', 'Privacy', 'Toilet data: Busan City open data (data.go.kr). Map © OpenStreetMap contributors, OpenMapTiles, OpenFreeMap.'),
+    'zh-TW': ('聯絡我們', '隱私權', '廁所資料：釜山市公開資料（data.go.kr）。地圖 © OpenStreetMap 貢獻者、OpenMapTiles、OpenFreeMap。'),
+    'ja': ('お問い合わせ', 'プライバシー', 'トイレのデータ：釜山市公開データ（data.go.kr）。地図 © OpenStreetMap 貢献者、OpenMapTiles、OpenFreeMap。'),
+    'ko': ('문의하기', '개인정보 안내', '화장실 데이터: 부산시 공공데이터(data.go.kr). 지도 © OpenStreetMap 기여자, OpenMapTiles, OpenFreeMap.'),
+}
+
+CONTACT = {
+    'en': dict(title='Contact Wherebusan', desc='Send a question, a wrong place or an idea to Wherebusan.', h1='Contact us',
+               lead='A toilet that is closed, a place that is wrong, or an idea for the site: tell us here. We read every message.',
+               msg='Your message', reply='Email or LINE ID if you want an answer (optional)', send='Send',
+               ok='Thank you! Your message has been sent.', short='Please write a little more.', limit='You have sent several messages today. Please try again tomorrow.', fail="Couldn't send. Please try again in a moment."),
+    'zh-TW': dict(title='聯絡 Wherebusan', desc='向 Wherebusan 提問、回報錯誤地點或提供建議。', h1='聯絡我們',
+               lead='廁所沒開、地點有錯，或對網站有想法，都可以在這裡告訴我們。每則訊息我們都會看。',
+               msg='你的訊息', reply='想收到回覆的話，留下 Email 或 LINE ID（可不填）', send='送出',
+               ok='謝謝！訊息已送出。', short='請再多寫一點。', limit='今天已經送出好幾則訊息了，請明天再試。', fail='傳送失敗，請稍後再試。'),
+    'ja': dict(title='Wherebusan へのお問い合わせ', desc='Wherebusan への質問、場所の間違い、アイデアはこちらから。', h1='お問い合わせ',
+               lead='トイレが閉まっていた、場所が違う、サイトへのアイデアなど、ここから送ってください。すべて読んでいます。',
+               msg='メッセージ', reply='返信がほしい場合はメールか LINE ID（任意）', send='送信',
+               ok='ありがとうございます！送信しました。', short='もう少し詳しく書いてください。', limit='今日はたくさん送っていただきました。また明日お願いします。', fail='送信できませんでした。少ししてからもう一度お試しください。'),
+    'ko': dict(title='Wherebusan 문의하기', desc='Wherebusan에 질문, 잘못된 장소, 아이디어를 보내 주세요.', h1='문의하기',
+               lead='화장실이 닫혀 있었거나, 위치가 틀렸거나, 사이트에 바라는 점이 있으면 여기로 보내 주세요. 모두 읽어요.',
+               msg='문의 내용', reply='답장을 받고 싶으면 이메일이나 카카오톡·LINE ID (선택)', send='보내기',
+               ok='고마워요! 문의가 전송됐어요.', short='조금만 더 자세히 적어 주세요.', limit='오늘은 문의를 여러 번 보내셨어요. 내일 다시 부탁해요.', fail='전송에 실패했어요. 잠시 후 다시 해 주세요.'),
+}
+
+PRIVACY = {
+    'en': ('Privacy', [
+        ('Your location', 'Finding toilets near you happens on your phone. Your location is only sent to us when you report a place, and then only that spot\'s coordinates.'),
+        ('Reports', 'A report stores the place type, its coordinates, the photo you took and the time. Photos are used only to check reports and are not shown publicly.'),
+        ('Abuse limits', 'To stop spam we keep a one-way scrambled code made from your IP address, not the address itself.'),
+        ('Messages', 'Contact messages are stored with the reply address you choose to give, and used only to answer you.'),
+        ('No accounts, no ads tracking', 'There is no sign-up. Your language choice is kept in your own browser. The map loads from OpenFreeMap.'),
+        ('Delete', 'Want something removed? Send us a message from the contact page.')]),
+    'zh-TW': ('隱私權', [
+        ('你的位置', '找附近廁所的計算在你的手機上完成。只有在你回報地點時，才會把該地點的座標傳給我們。'),
+        ('回報', '回報會儲存地點種類、座標、你拍的照片和時間。照片只用來確認回報，不會公開顯示。'),
+        ('防止濫用', '為了防止垃圾訊息，我們只保存由 IP 位址產生、無法還原的代碼，不保存 IP 本身。'),
+        ('訊息', '聯絡訊息會和你自願留下的回覆方式一起儲存，只用來回覆你。'),
+        ('不用註冊、沒有廣告追蹤', '不需要註冊。語言設定只存在你的瀏覽器裡。地圖由 OpenFreeMap 載入。'),
+        ('刪除', '想刪除資料嗎？請從聯絡頁面告訴我們。')]),
+    'ja': ('プライバシー', [
+        ('現在地', '近くのトイレを探す計算はスマホの中で行います。現在地が送られるのは、場所を報告したときのその地点の座標だけです。'),
+        ('報告', '報告では、種類・座標・撮った写真・時刻を保存します。写真は報告の確認だけに使い、公開しません。'),
+        ('不正防止', 'スパム対策として、IP アドレスから作った元に戻せないコードだけを保存し、IP アドレス自体は保存しません。'),
+        ('お問い合わせ', 'お問い合わせは、任意で書いていただいた返信先と一緒に保存し、返信のためだけに使います。'),
+        ('登録なし・広告追跡なし', '登録は不要です。言語の設定はお使いのブラウザにだけ保存します。地図は OpenFreeMap から読み込みます。'),
+        ('削除', '削除してほしいものがあれば、お問い合わせページから連絡してください。')]),
+    'ko': ('개인정보 안내', [
+        ('내 위치', '주변 화장실 계산은 내 폰 안에서 해요. 위치가 우리에게 오는 건 제보할 때 그 장소의 좌표뿐이에요.'),
+        ('제보', '제보에는 장소 종류, 좌표, 찍은 사진, 시간이 저장돼요. 사진은 제보 확인에만 쓰고 공개하지 않아요.'),
+        ('도배 방지', '스팸을 막으려고 IP 주소로 만든, 되돌릴 수 없는 코드만 저장해요. IP 주소 자체는 저장하지 않아요.'),
+        ('문의', '문의는 직접 적어 주신 답장 주소와 함께 저장하고, 답장할 때만 써요.'),
+        ('가입 없음, 광고 추적 없음', '가입이 필요 없어요. 언어 설정은 내 브라우저에만 저장돼요. 지도는 OpenFreeMap에서 불러와요.'),
+        ('삭제 요청', '지우고 싶은 게 있으면 문의하기로 알려 주세요.')]),
+}

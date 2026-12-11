@@ -6,7 +6,7 @@ Reads tools/index.src.html, tools/icons.json, toilets.json. Writes index.html,
 """
 import html, json, math, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import shopping
+import shopping, pages_extra as px
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = 'https://wherebusan.pages.dev'
@@ -94,7 +94,8 @@ def head(lang, title, desc, url, path_tail, ld=None):
          '<meta name="theme-color" content="#14161a">', f'<link rel="canonical" href="{url}">',
          alternates(path_tail), f'<meta property="og:title" content="{e(title)}">',
          f'<meta property="og:description" content="{e(desc)}">', f'<meta property="og:url" content="{url}">',
-         '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Wherebusan">']
+         '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Wherebusan">',
+         f'<meta property="og:image" content="{BASE}/icons/icon-512.png">', '<meta name="twitter:card" content="summary">']
     if ld:
         h.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>')
     return '\n'.join(h)
@@ -116,10 +117,13 @@ def main():
     base = src.replace('__SETS__', json.dumps(icons)).replace('__AREAS__', areas_js)
     urls = []
 
-    def page(path, lang, headhtml, wb, seo):
+    def page(path, lang, headhtml, wb, seo, fname='index.html'):
+        fl = lang if lang in px.FOOT else 'en'
+        c, pv, cr = px.FOOT[fl]
+        seo = seo + (f'<p class="note foot"><a href="/{SLUG[fl]}/contact/">{e(c)}</a> · <a href="/{SLUG[fl]}/privacy/">{e(pv)}</a><br>{e(cr)}</p>')
         out = (base.replace('__HTMLLANG__', HREFLANG.get(lang, 'en')).replace('__HEAD__', headhtml)
                .replace('__WB__', json.dumps(wb, ensure_ascii=False)).replace('__SEO__', seo))
-        p = ROOT / path / 'index.html'
+        p = ROOT / path / fname
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(out, encoding='utf-8')
 
@@ -190,6 +194,33 @@ def main():
         ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': sx['h1'], 'inLanguage': HREFLANG[lang], 'dateModified': '2026-12-11'}
         page(f'{sl}/shopping', lang, head(lang, sx['title'], sx['desc'], url, 'shopping/', ld), {'lang': lang}, seo)
         urls.append(url)
+
+    for lang in LANGS:
+        sl, cx = SLUG[lang], px.CONTACT[lang]
+        url = f'{BASE}/{sl}/contact/'
+        form = (f'<div class="list"><div class="sh"><h1 class="h1">{e(cx["h1"])}</h1></div><p class="note">{e(cx["lead"])}</p>'
+                f'<form class="tagc" id="cform" style="padding:16px"><label class="k">{e(cx["msg"])}<textarea class="field" name="msg" rows="6" maxlength="2000" required></textarea></label>'
+                f'<label class="k" style="display:block;margin-top:12px">{e(cx["reply"])}<input class="field" name="reply" maxlength="200" autocomplete="email"></label>'
+                f'<input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">'
+                f'<button class="pbtn" type="submit">{e(cx["send"])}</button><div class="msg" id="cmsg"></div></form></div>'
+                '<script>document.getElementById("cform").addEventListener("submit",async ev=>{ev.preventDefault();const f=ev.target,m=document.getElementById("cmsg"),b=f.querySelector("button");'
+                f'const T={json.dumps({k: cx[k] for k in ("ok","short","limit","fail")}, ensure_ascii=False)};b.disabled=true;'
+                'try{const r=await fetch("/api/contact",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({msg:f.msg.value,reply:f.reply.value,website:f.website.value,lang:document.documentElement.lang,page:document.referrer})});'
+                'const d=await r.json().catch(()=>({}));if(r.ok){m.className="msg ok";m.textContent=T.ok;f.reset()}else{m.className="msg bad";m.textContent=d.error==="short"?T.short:d.error==="limit"?T.limit:T.fail}}'
+                'catch(x){m.className="msg bad";m.textContent=T.fail}b.disabled=false});</script>')
+        page(f'{sl}/contact', lang, head(lang, cx['title'], cx['desc'], url, 'contact/'), {'lang': lang}, form)
+        urls.append(url)
+        ptitle, items = px.PRIVACY[lang]
+        rows = ''.join(f'<div class="row"><span class="rt"><b>{e(a)}</b><small>{e(b)}</small></span></div>' for a, b in items)
+        url = f'{BASE}/{sl}/privacy/'
+        page(f'{sl}/privacy', lang, head(lang, f'{ptitle} — Wherebusan', items[0][1], url, 'privacy/'), {'lang': lang},
+             f'<div class="list"><div class="sh"><h1 class="h1">{e(ptitle)}</h1></div><div class="rows guide">{rows}</div><p class="note">2026-12-11</p></div>')
+        urls.append(url)
+
+    # 404: the English home, marked noindex
+    tx = TX['en']
+    page('', 'en', head('en', 'Page not found — Wherebusan', tx['home_desc'], BASE + '/', '') + '\n<meta name="robots" content="noindex">', {},
+         f'<div class="list"><div class="sh"><h1 class="h1">Page not found · 找不到頁面 · ページが見つかりません · 페이지를 찾을 수 없어요</h1></div></div>' + area_links('en'), '404.html')
 
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f'<url><loc>{u}</loc></url>' for u in urls]
