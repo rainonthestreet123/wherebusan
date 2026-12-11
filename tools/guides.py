@@ -73,7 +73,7 @@ GUIDES = [
               ('관광객용 카드', 'WOWPASS 발급비 5,000원, NAMANE 7,000원(카드에 사진 넣기 가능).'),
               ('버스', '현금 안 받는 버스가 늘고 있으니 타기 전에 교통카드를 준비하세요.')])])}},
   # ------------------------------------------------------------------ taxi
-  {'slug': 'taxi', 'area': 'haeundae', 'src': [S_KAKAO, S_KRIDE], 'tx': {
+  {'slug': 'taxi', 'area': 'haeundae', 'src': [S_KAKAO, S_KRIDE], 'aff': ['esim'], 'tx': {
     'en': dict(
       title='How to get a taxi in Busan as a tourist (2026): Kakao T, k.ride, paying by card — Wherebusan',
       desc='Calling a taxi in Busan without a Korean phone number: k.ride for foreigners, Kakao T with a foreign card, or flag one down and pay the driver by card.',
@@ -119,7 +119,7 @@ GUIDES = [
               ('길에서 잡기', '부산은 길에서 택시를 잡을 수 있어요. 목적지 한글 이름이나 주소를 폰으로 보여주세요.'),
               ('내릴 때 결제', '도착하면 택시 안 카드 단말기로 결제해요. 통행료는 미터 요금에 더해져요.')])])}},
   # ------------------------------------------------------------------ luggage
-  {'slug': 'luggage-storage', 'area': 'busan-station', 'src': [S_LUG], 'tx': {
+  {'slug': 'luggage-storage', 'area': 'busan-station', 'src': [S_LUG], 'aff': ['storage'], 'tx': {
     'en': dict(
       title='Luggage storage in Busan (2026): Busan Station, Gimhae Airport, metro lockers and prices — Wherebusan',
       desc='Where to leave your bags in Busan: Zim Carry at Busan Station and Gimhae Airport, metro station lockers from ₩2,000, and other storage spots.',
@@ -181,7 +181,7 @@ GUIDES = [
               ('3·4호선', '소 2,000 · 대 3,000 · 특대 5,000원.'),
               ('자정 넘으면', '자정부터 하루치 요금이 더 붙어요. 23:50에 소형을 쓰면 24시 이후 2,000원 추가예요.')])])}},
   # ------------------------------------------------------------------ payment
-  {'slug': 'paying-by-card', 'area': 'nampo', 'src': [S_METRO, S_PAY, S_KAKAO], 'tx': {
+  {'slug': 'paying-by-card', 'area': 'nampo', 'src': [S_METRO, S_PAY, S_KAKAO], 'aff': ['esim'], 'tx': {
     'en': dict(
       title='Paying in Busan with a foreign card or Apple Pay (2026): what works, what needs cash — Wherebusan',
       desc='Where your Visa, Mastercard, JCB or Apple Pay works in Busan and where you still need cash: metro, buses, taxis, shops and traditional markets.',
@@ -286,3 +286,16 @@ PASS = {'en': ('Visit Busan Pass', 'Transport and attractions in one pass, sold 
         'ja': ('Visit Busan Pass', '交通と観光地がセットのパス。Klook で買えます。'),
         'ko': ('비짓부산패스', '교통과 관광지를 묶은 패스. Klook에서 살 수 있어요.')}
 NEAR = {'en': 'Toilets near {a}', 'zh-TW': '{a}附近的廁所', 'ja': '{a}周辺のトイレ', 'ko': '{a} 근처 화장실'}
+
+AFFS = {
+  'storage': ('https://radicalstorage.tpx.lt/nn2f1WvT', {
+     'en': ('Book a storage spot online (Radical Storage)', 'Shops and hotels around Busan that keep bags by the day. Book ahead when lockers are full.'),
+     'zh-TW': ('線上預約寄放點（Radical Storage）', '釜山各地按天寄放行李的商店與飯店。置物櫃滿了可以先預約。'),
+     'ja': ('預け先をネットで予約（Radical Storage）', '釜山各地のお店やホテルで1日単位で荷物を預かってくれます。ロッカーが満杯のときに。'),
+     'ko': ('보관 장소 온라인 예약 (Radical Storage)', '부산 곳곳의 가게·호텔이 하루 단위로 짐을 맡아줘요. 보관함이 꽉 찼을 때 미리 예약하세요.')}),
+  'esim': ('https://airalo.tpx.lt/AEWnvfuB', {
+     'en': ('Mobile data before you land (Airalo eSIM)', 'Taxi apps, maps and translation need data. A South Korea eSIM installs on your phone before you fly.'),
+     'zh-TW': ('落地前先準備網路（Airalo eSIM）', '叫車 App、地圖、翻譯都需要網路。韓國 eSIM 可以出發前先裝好。'),
+     'ja': ('着く前にデータ通信を（Airalo eSIM）', 'タクシーアプリ・地図・翻訳にはデータが必要です。韓国用 eSIM は出発前にスマホに入れておけます。'),
+     'ko': ('도착 전에 데이터 준비 (Airalo eSIM)', '택시 앱·지도·번역은 데이터가 필요해요. 한국 eSIM은 출국 전에 폰에 깔아둘 수 있어요.')}),
+}
