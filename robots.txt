@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wherebusan.pages.dev/sitemap.xml

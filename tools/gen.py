@@ -1,0 +1,176 @@
+"""Build the Wherebusan static site: language homes, area pages, sitemap.
+
+Run from the repo root:  python3 tools/gen.py
+Reads tools/index.src.html, tools/icons.json, toilets.json. Writes index.html,
+<lang>/index.html, <lang>/<area>/index.html, sitemap.xml, robots.txt.
+"""
+import html, json, math, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+BASE = 'https://wherebusan.pages.dev'
+LANGS = ['en', 'zh-TW', 'ja', 'ko']
+SLUG = {'en': 'en', 'zh-TW': 'zh-tw', 'ja': 'ja', 'ko': 'ko'}
+HREFLANG = {'en': 'en', 'zh-TW': 'zh-Hant', 'ja': 'ja', 'ko': 'ko'}
+
+AREAS = {
+    'haeundae': ([35.1587, 129.1604], {'en': 'Haeundae Beach', 'zh-TW': '海雲台海水浴場', 'ja': '海雲台海水浴場', 'ko': '해운대해수욕장'}),
+    'gwangalli': ([35.1532, 129.1186], {'en': 'Gwangalli Beach', 'zh-TW': '廣安里海水浴場', 'ja': '広安里海水浴場', 'ko': '광안리해수욕장'}),
+    'seomyeon': ([35.1578, 129.0600], {'en': 'Seomyeon Station', 'zh-TW': '西面站', 'ja': '西面駅', 'ko': '서면역'}),
+    'busan-station': ([35.1151, 129.0422], {'en': 'Busan Station', 'zh-TW': '釜山站', 'ja': '釜山駅', 'ko': '부산역'}),
+    'nampo': ([35.0980, 129.0300], {'en': 'Nampo-dong & BIFF Square', 'zh-TW': '南浦洞・BIFF廣場', 'ja': '南浦洞・BIFF広場', 'ko': '남포동·BIFF광장'}),
+    'jagalchi': ([35.0966, 129.0306], {'en': 'Jagalchi Market', 'zh-TW': '札嘎其市場', 'ja': 'チャガルチ市場', 'ko': '자갈치시장'}),
+    'gamcheon': ([35.0975, 129.0106], {'en': 'Gamcheon Culture Village', 'zh-TW': '甘川洞文化村', 'ja': '甘川洞文化村', 'ko': '감천문화마을'}),
+    'huinnyeoul': ([35.0782, 129.0450], {'en': 'Huinnyeoul Culture Village', 'zh-TW': '白淺灘文化村', 'ja': '白瀬文化村', 'ko': '흰여울문화마을'}),
+    'songdo': ([35.0758, 129.0170], {'en': 'Songdo Beach', 'zh-TW': '松島海水浴場', 'ja': '松島海水浴場', 'ko': '송도해수욕장'}),
+    'taejongdae': ([35.0566, 129.0835], {'en': 'Taejongdae', 'zh-TW': '太宗台', 'ja': '太宗台', 'ko': '태종대'}),
+    'centum': ([35.1690, 129.1300], {'en': 'Centum City', 'zh-TW': '센텀城 Centum City', 'ja': 'センタムシティ', 'ko': '센텀시티'}),
+    'songjeong': ([35.1786, 129.1997], {'en': 'Songjeong Beach', 'zh-TW': '松亭海水浴場', 'ja': '松亭海水浴場', 'ko': '송정해수욕장'}),
+    'haedong-yonggungsa': ([35.1883, 129.2233], {'en': 'Haedong Yonggungsa Temple', 'zh-TW': '海東龍宮寺', 'ja': '海東龍宮寺', 'ko': '해동용궁사'}),
+    'gimhae-airport': ([35.1795, 128.9382], {'en': 'Gimhae International Airport', 'zh-TW': '金海國際機場', 'ja': '金海国際空港', 'ko': '김해국제공항'}),
+}
+AREAS['centum'][1]['zh-TW'] = 'Centum City 新世界百貨'
+
+TY = {'en': ['Public toilet', 'Open toilet (in a building)', 'Portable toilet', 'Mobile toilet'],
+      'zh-TW': ['公共廁所', '開放廁所', '簡易廁所', '移動廁所'],
+      'ja': ['公衆トイレ', '開放トイレ', '簡易トイレ', '移動式トイレ'],
+      'ko': ['공중화장실', '개방화장실', '간이화장실', '이동화장실']}
+
+TX = {
+    'en': dict(
+        home_title='Wherebusan — Find a toilet near you in Busan',
+        home_desc='Find the nearest public toilet in Busan in seconds: map, walking time, opening hours and accessible stalls. 2,400+ toilets from Busan City open data.',
+        title='Public toilets near {a}, Busan — Wherebusan',
+        desc='The nearest public toilets around {a}, Busan, with a map, walking time, opening hours and accessible stalls. {n} toilets within 1 km, from Busan City open data.',
+        h1='Public toilets near {a}', intro='{n} public toilets within 1 km of {a}. The closest is about {m} on foot.',
+        list='Closest toilets', areas='Popular areas in Busan', h24='Open 24h', acc='Accessible', walk='{m} min walk',
+        home_h1='Find a toilet near you in Busan'),
+    'zh-TW': dict(
+        home_title='Wherebusan — 釜山找廁所，離你最近的公共廁所',
+        home_desc='幾秒找到釜山離你最近的公共廁所：地圖、步行時間、開放時間、無障礙廁所。收錄釜山市公開資料 2,400 多間廁所。',
+        title='{a}附近的公共廁所｜釜山 Wherebusan',
+        desc='釜山{a}周邊最近的公共廁所，附地圖、步行時間、開放時間與無障礙資訊。1 公里內共 {n} 間，資料來自釜山市公開資料。',
+        h1='{a}附近的公共廁所', intro='{a} 1 公里內有 {n} 間公共廁所，最近的步行約 {m}。',
+        list='最近的廁所', areas='釜山熱門地區', h24='24小時', acc='無障礙', walk='步行 {m} 分鐘',
+        home_h1='在釜山找離你最近的廁所'),
+    'ja': dict(
+        home_title='Wherebusan — 釜山で近くのトイレを探す',
+        home_desc='釜山でいちばん近い公衆トイレを数秒で。地図・徒歩時間・利用時間・多目的トイレ。釜山市の公開データから約2,400か所。',
+        title='{a}近くの公衆トイレ｜釜山 Wherebusan',
+        desc='釜山・{a}周辺のいちばん近い公衆トイレを地図・徒歩時間・利用時間つきで。1km以内に{n}か所、釜山市の公開データより。',
+        h1='{a}近くの公衆トイレ', intro='{a}から1km以内に公衆トイレが{n}か所。いちばん近いのは徒歩約{m}です。',
+        list='近くのトイレ', areas='釜山の人気エリア', h24='24時間', acc='多目的トイレ', walk='徒歩{m}分',
+        home_h1='釜山で近くのトイレを探す'),
+    'ko': dict(
+        home_title='Wherebusan — 부산 내 주변 화장실 찾기',
+        home_desc='부산에서 가장 가까운 공중화장실을 몇 초 만에. 지도, 걸어서 몇 분, 운영시간, 장애인 화장실까지. 부산시 공공데이터 화장실 2,400여 곳.',
+        title='{a} 근처 공중화장실 | 부산 Wherebusan',
+        desc='부산 {a} 주변에서 가장 가까운 공중화장실을 지도·도보 시간·운영시간과 함께. 1km 안에 {n}곳, 부산시 공공데이터 기준.',
+        h1='{a} 근처 공중화장실', intro='{a}에서 1km 안에 공중화장실이 {n}곳 있어요. 가장 가까운 곳은 걸어서 약 {m}이에요.',
+        list='가까운 화장실', areas='부산 인기 지역', h24='24시간', acc='장애인 화장실', walk='걸어서 {m}분',
+        home_h1='부산에서 내 주변 화장실 찾기'),
+}
+MINWORD = {'en': '{m} min', 'zh-TW': '{m} 分鐘', 'ja': '{m}分', 'ko': '{m}분'}
+
+e = html.escape
+
+
+def dist(a, b, c, d):
+    r = math.pi / 180
+    x = (d - b) * r * math.cos((a + c) / 2 * r)
+    y = (c - a) * r
+    return math.hypot(x, y) * 6371e3
+
+
+def alternates(path_tail):
+    out = [f'<link rel="alternate" hreflang="{HREFLANG[l]}" href="{BASE}/{SLUG[l]}/{path_tail}">' for l in LANGS]
+    out.append(f'<link rel="alternate" hreflang="x-default" href="{BASE}/{path_tail and "en/" + path_tail or ""}">')
+    return '\n'.join(out)
+
+
+def head(lang, title, desc, url, path_tail, ld=None):
+    h = [f'<title>{e(title)}</title>', f'<meta name="description" content="{e(desc)}">',
+         '<meta name="theme-color" content="#14161a">', f'<link rel="canonical" href="{url}">',
+         alternates(path_tail), f'<meta property="og:title" content="{e(title)}">',
+         f'<meta property="og:description" content="{e(desc)}">', f'<meta property="og:url" content="{url}">',
+         '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Wherebusan">']
+    if ld:
+        h.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>')
+    return '\n'.join(h)
+
+
+def area_links(lang):
+    tx = TX[lang]
+    rows = ''.join(f'<a class="row" href="/{SLUG[lang]}/{k}/"><span class="rt"><b>{e(n[lang])}</b></span><span class="chev"></span></a>'
+                   for k, (c, n) in AREAS.items())
+    return f'<div class="list"><div class="sh"><h2>{e(tx["areas"])}</h2></div><nav class="rows">{rows}</nav></div>'
+
+
+def main():
+    src = (ROOT / 'tools/index.src.html').read_text(encoding='utf-8')
+    icons = json.loads((ROOT / 'tools/icons.json').read_text())
+    toi = json.loads((ROOT / 'toilets.json').read_text(encoding='utf-8'))
+    areas_js = json.dumps({k: {'c': c, 'n': n} for k, (c, n) in AREAS.items()}, ensure_ascii=False)
+    base = src.replace('__SETS__', json.dumps(icons)).replace('__AREAS__', areas_js)
+    urls = []
+
+    def page(path, lang, headhtml, wb, seo):
+        out = (base.replace('__HTMLLANG__', HREFLANG.get(lang, 'en')).replace('__HEAD__', headhtml)
+               .replace('__WB__', json.dumps(wb, ensure_ascii=False)).replace('__SEO__', seo))
+        p = ROOT / path / 'index.html'
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(out, encoding='utf-8')
+
+    # root: language picker + auto-detect, english SEO copy
+    tx = TX['en']
+    page('', 'en', head('en', tx['home_title'], tx['home_desc'], BASE + '/', ''), {},
+         f'<div class="list"><div class="sh"><h1 class="h1">{e(tx["home_h1"])}</h1></div></div>' + area_links('en'))
+    urls.append(BASE + '/')
+
+    for lang in LANGS:
+        tx, sl = TX[lang], SLUG[lang]
+        url = f'{BASE}/{sl}/'
+        ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Wherebusan', 'url': url, 'inLanguage': HREFLANG[lang]}
+        page(sl, lang, head(lang, tx['home_title'], tx['home_desc'], url, '', ld), {'lang': lang},
+             f'<div class="list"><div class="sh"><h1 class="h1">{e(tx["home_h1"])}</h1></div></div>' + area_links(lang))
+        urls.append(url)
+        for k, (c, names) in AREAS.items():
+            a = names[lang]
+            near = sorted(((dist(c[0], c[1], r[0], r[1]), r) for r in toi), key=lambda x: x[0])
+            within = [x for x in near if x[0] <= 1000]
+            n = len(within)
+            m = MINWORD[lang].format(m=max(1, round(near[0][0] / 80)))
+            url = f'{BASE}/{sl}/{k}/'
+            title = tx['title'].format(a=a)
+            desc = tx['desc'].format(a=a, n=n)
+            rows = []
+            places = []
+            for d, r in near[:15]:
+                tags = []
+                if r[4]:
+                    tags.append(tx['h24'] if r[4] == '24' else r[4])
+                if r[5]:
+                    tags.append(tx['acc'])
+                gm = f'https://www.google.com/maps/dir/?api=1&destination={r[0]},{r[1]}&travelmode=walking'
+                small = e(r[2]) + (' · ' + e(' · '.join(tags)) if tags else '')
+                rows.append(f'<a class="row" href="{gm}" target="_blank" rel="noopener"><span class="rt"><b>{e(TY[lang][r[3]])}</b><small>{small}</small></span>'
+                            f'<span class="rn"><span class="num">{max(1, round(d / 80))}</span><small>{e(MINWORD[lang].format(m="").strip())}</small></span><span class="chev"></span></a>')
+                places.append({'@type': 'PublicToilet', 'name': f'{r[2]} ({TY["en"][r[3]]})',
+                               'geo': {'@type': 'GeoCoordinates', 'latitude': r[0], 'longitude': r[1]}})
+            ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': title,
+                  'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': p} for i, p in enumerate(places)]}
+            seo = (f'<div class="list"><div class="sh"><h1 class="h1">{e(tx["h1"].format(a=a))}</h1></div>'
+                   f'<p class="note">{e(tx["intro"].format(a=a, n=n, m=m))}</p>'
+                   f'<div class="sh"><h2>{e(tx["list"])}</h2></div><div class="rows">{"".join(rows)}</div></div>' + area_links(lang))
+            page(f'{sl}/{k}', lang, head(lang, title, desc, url, f'{k}/', ld), {'lang': lang, 'area': k}, seo)
+            urls.append(url)
+
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sm += [f'<url><loc>{u}</loc></url>' for u in urls]
+    sm.append('</urlset>')
+    (ROOT / 'sitemap.xml').write_text('\n'.join(sm) + '\n')
+    (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
+    print(len(urls), 'pages')
+
+
+if __name__ == '__main__':
+    main()
