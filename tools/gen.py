@@ -6,7 +6,7 @@ Reads tools/index.src.html, tools/icons.json, toilets.json. Writes index.html,
 """
 import html, json, math, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import shopping, oliveyoung, pages_extra as px
+import shopping, oliveyoung, guides, pages_extra as px
 from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -106,7 +106,8 @@ def area_links(lang):
     tx = TX[lang]
     rows = ''.join(f'<a class="row" href="/{SLUG[lang]}/{k}/"><span class="rt"><b>{e(n[lang])}</b></span><span class="chev"></span></a>'
                    for k, (c, n) in AREAS.items())
-    shop = (f'<a class="row" href="/{SLUG[lang]}/shopping/"><span class="rt"><b>{e(shopping.SHOP_LINK[lang])}</b></span><span class="chev"></span></a>'
+    gl = ''.join(f'<a class="row" href="/{SLUG[lang]}/guide/{g["slug"]}/"><span class="rt"><b>{e(guides.NAMES[g["slug"]][lang])}</b></span><span class="chev"></span></a>' for g in guides.GUIDES)
+    shop = (gl + f'<a class="row" href="/{SLUG[lang]}/shopping/"><span class="rt"><b>{e(shopping.SHOP_LINK[lang])}</b></span><span class="chev"></span></a>'
             f'<a class="row" href="/{SLUG[lang]}/olive-young/"><span class="rt"><b>{e(oliveyoung.OY_LINK[lang])}</b></span><span class="chev"></span></a>')
     return f'<div class="list"><div class="sh"><h2>{e(tx["areas"])}</h2></div><nav class="rows">{shop}{rows}</nav></div>'
 
@@ -229,6 +230,34 @@ def main():
               'about': items}
         page(f'{sl}/olive-young', lang, head(lang, ox['title'], ox['desc'], url, 'olive-young/', ld), {'lang': lang}, seo)
         urls.append(url)
+
+    PASSURL = {'ko': 'https://www.klook.com/ko/activity/81576-visit-busan-pass/', 'ja': 'https://www.klook.com/ja/activity/81576-visit-busan-pass/',
+               'en': 'https://www.klook.com/activity/81576-visit-busan-pass/', 'zh-TW': 'https://www.kkday.com/zh-tw/product/138477'}
+    AFF = {'ko': '일부 링크는 제휴 링크예요. 링크로 구매하면 Wherebusan에 수수료가 들어가고, 가격은 똑같아요.',
+           'zh-TW': '部分連結為合作連結。透過連結購買，Wherebusan 會獲得佣金，價格不變。',
+           'ja': '一部はアフィリエイトリンクです。リンクから購入すると Wherebusan に手数料が入りますが、価格は変わりません。',
+           'en': 'Some links are affiliate links. If you buy through them, Wherebusan earns a commission at no extra cost to you.'}
+    for g in guides.GUIDES:
+        for lang in LANGS:
+            gx, sl = g['tx'][lang], SLUG[lang]
+            url = f'{BASE}/{sl}/guide/{g["slug"]}/'
+            body = f'<div class="list"><div class="sh"><h1 class="h1">{e(gx["h1"])}</h1></div><p class="note">{e(gx["lead"])}</p></div>'
+            for h2, rows in gx['secs']:
+                body += (f'<div class="list"><div class="sh"><h2>{e(h2)}</h2></div><div class="rows guide">'
+                         + ''.join(f'<div class="row"><span class="rt"><b>{e(a)}</b><small>{e(b)}</small></span></div>' for a, b in rows) + '</div></div>')
+            extra = ''
+            if g.get('pass'):
+                pn, pd = guides.PASS[lang]
+                extra += (f'<a class="row" href="{PASSURL[lang]}" target="_blank" rel="noopener sponsored"><span class="rt"><b>{e(pn)}</b><small>{e(pd)}</small></span><span class="chev"></span></a>')
+            an = AREAS[g['area']][1][lang]
+            extra += f'<a class="row" href="/{sl}/{g["area"]}/"><span class="rt"><b>{e(guides.NEAR[lang].format(a=an))}</b></span><span class="chev"></span></a>'
+            body += f'<div class="list"><div class="rows">{extra}</div>' + (f'<p class="note">{e(AFF[lang])}</p>' if g.get('pass') else '') + '</div>'
+            src = ' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in g['src'])
+            body += f'<p class="note">{e(guides.UPD[lang])}<br>{e(guides.SRC[lang])}: {src}</p>' + area_links(lang)
+            ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': gx['h1'], 'inLanguage': HREFLANG[lang], 'dateModified': '2026-12-11',
+                  'description': gx['desc']}
+            page(f'{sl}/guide/{g["slug"]}', lang, head(lang, gx['title'], gx['desc'], url, f'guide/{g["slug"]}/', ld), {'lang': lang}, body)
+            urls.append(url)
 
     for lang in LANGS:
         sl, cx = SLUG[lang], px.CONTACT[lang]
