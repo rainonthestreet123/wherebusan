@@ -8,6 +8,8 @@ S_PAY = ('Cities Insider: Busan payment methods (2026)', 'https://citiesinsider.
 S_KAKAO = ('Seoul Start: Kakao T in English', 'https://seoulstart.com/guides/kakao-t-guide')
 S_KRIDE = ('Korea Times: Kakao Mobility launches k.ride for foreigners', 'https://www.koreatimes.co.kr/business/companies/20240604/kakao-mobility-unveils-taxi-hailing-app-tailored-for-foreigners-in-south-korea')
 S_LUG = ('Busan City: luggage storage in Busan', 'https://www.busan.go.kr/intobusan-BTS-BOF-en/checkroom')
+S_LIMO = ('Busan City: airport limousine routes and fares from 2026-01-05', 'https://www.busan.go.kr/eng/bsnews01/1714674')
+S_BGL = ('Creatrip: Gimhae Airport guide 2026', 'https://creatrip.com/en/blog/1435')
 S_CT = ('VisitKorea: CATCHTABLE GLOBAL', 'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1590988')
 
 LINK = {'en': 'Guides for getting around Busan', 'zh-TW': '釜山旅遊實用攻略', 'ja': '釜山旅行お役立ちガイド', 'ko': '부산 여행 실용 가이드'}
@@ -272,6 +274,64 @@ GUIDES = [
               ('가입', '구글·애플·이메일 로그인. 한국 휴대폰 번호 필요 없어요.'),
               ('예약금', '예약금을 받는 식당도 있는데 해외 발급 카드로 낼 수 있어요.'),
               ('웨이팅', '현장이나 원격으로 줄을 걸어둘 수 있어서 계속 서 있지 않아도 돼요.')])])}},
+  # ------------------------------------------------------------------ airport arrival
+  {'slug': 'gimhae-airport-to-city', 'area': 'gimhae-airport', 'src': [S_LIMO, S_BGL, S_LUG], 'aff': ['transfer', 'esim'], 'tx': {
+    'en': dict(
+      title='Gimhae Airport to Busan city (2026): light rail, airport limousine to Haeundae and Seomyeon, transfers — Wherebusan',
+      desc='How to get from Gimhae Airport (PUS) to Seomyeon, Haeundae and Busan Station: light rail from ₩1,600, limousine buses ₩6,000–9,500 (no cash), private transfers.',
+      h1='Gimhae Airport to the city',
+      lead='Short answer: staying in Seomyeon, take the light rail. Staying in Haeundae with big bags, take Airport Limousine 1 or a private transfer.',
+      secs=[('Light rail + metro', [
+              ('Cheapest', 'Take the Busan–Gimhae Light Rail from the airport station and change to Metro Line 2 at Sasang or Line 3 at Daejeo. The base fare from the airport is ₩1,600.'),
+              ('Best for Seomyeon', 'One change gets you to Seomyeon. Haeundae takes more changes, and Sasang Station has long walks and stairs with a big suitcase.')]),
+            ('Airport limousine buses', [
+              ('Limousine 2: Seomyeon · Bujeon', '₩6,000, about 50 minutes. Stops at Jurye Station, Dong-Eui University Station, Seomyeon Station (Lotte Department Store), Bujeon Market and Bujeon Station. From the airport 07:20 to 21:30.'),
+              ('Limousine 1: Haeundae · Gijang', '₩9,500. Stops include Shinsegae Centum City, BEXCO, Hanwha Resort, Haeundae Beach and Jangsan Station. Last bus from the airport 21:40.'),
+              ('Paying', 'No cash. Pay by card or transport card if seats are left, buy at the kiosk on the airport 1st floor by Gate 4, or book in the Bustago app.')]),
+            ('Bags', [
+              ('Send your suitcase to the hotel', 'Zim Carry at the airport (domestic terminal 2nd floor, international terminal 3rd floor) stores bags and delivers them. Tel 1544-8215.')])]),
+    'zh-TW': dict(
+      title='金海機場到釜山市區（2026）：輕軌、機場巴士到海雲台與西面、包車接送｜Wherebusan',
+      desc='從金海機場（PUS）到西面、海雲台、釜山站怎麼走：輕軌 1,600 韓元起、機場巴士 6,000~9,500 韓元（不收現金）、包車接送。',
+      h1='金海機場到市區',
+      lead='先說結論：住西面就搭輕軌；住海雲台又帶大行李，就搭機場巴士 1 號或包車。',
+      secs=[('輕軌 + 地鐵', [
+              ('最便宜', '在機場站搭釜山金海輕軌，到沙上站轉地鐵 2 號線，或到大渚站轉 3 號線。從機場出發的基本票價 1,600 韓元。'),
+              ('最適合西面', '轉一次車就到西面。去海雲台要轉比較多次，而且沙上站轉乘要走很遠、有樓梯，拖大行李箱很辛苦。')]),
+            ('機場巴士', [
+              ('2 號：西面・釜田', '6,000 韓元，約 50 分鐘。停靠周禮站、東義大站、西面站（樂天百貨）、釜田市場、釜田站。機場發車 07:20~21:30。'),
+              ('1 號：海雲台・機張', '9,500 韓元。停靠新世界 Centum City、BEXCO、韓華度假村、海雲台海水浴場、萇山站等。機場末班 21:40。'),
+              ('付款', '不收現金。有空位時可刷信用卡或交通卡，也可以在機場 1 樓 4 號門旁的售票機購買，或用 Bustago App 預約。')]),
+            ('行李', [
+              ('行李直送飯店', '機場的 Zim Carry（國內線航廈 2 樓、國際線航廈 3 樓）可以寄放也可以配送。電話 1544-8215。')])]),
+    'ja': dict(
+      title='金海空港から釜山市内へ（2026）：軽電鉄、海雲台・西面行きリムジン、送迎｜Wherebusan',
+      desc='金海空港（PUS）から西面・海雲台・釜山駅への行き方：軽電鉄 1,600ウォンから、リムジンバス 6,000〜9,500ウォン（現金不可）、送迎サービス。',
+      h1='金海空港から市内へ',
+      lead='結論：西面泊なら軽電鉄。海雲台泊で大きな荷物があるならリムジンバス1番か送迎が楽です。',
+      secs=[('軽電鉄＋地下鉄', [
+              ('いちばん安い', '空港駅から釜山金海軽電鉄に乗り、沙上駅で地下鉄2号線、大渚駅で3号線に乗り換えます。空港からの基本運賃は 1,600ウォンです。'),
+              ('西面ならこれ', '乗り換え1回で西面に着きます。海雲台は乗り換えが多く、沙上駅の乗り換えは歩く距離と階段が多いので大きなスーツケースだと大変です。')]),
+            ('空港リムジンバス', [
+              ('2番：西面・釜田', '6,000ウォン、約50分。周礼駅、東義大駅、西面駅（ロッテ百貨店）、釜田市場、釜田駅に停まります。空港発 07:20〜21:30。'),
+              ('1番：海雲台・機張', '9,500ウォン。新世界センタムシティ、BEXCO、ハンファリゾート、海雲台海水浴場、萇山駅などに停まります。空港発の最終 21:40。'),
+              ('支払い', '現金は使えません。空席があればカードか交通カードで払えるほか、空港1階4番ゲート横のキオスクで買うか、Bustago アプリで予約できます。')]),
+            ('荷物', [
+              ('スーツケースをホテルへ送る', '空港の Zim Carry（国内線ターミナル2階、国際線ターミナル3階）で預かり・配送ができます。電話 1544-8215。')])]),
+    'ko': dict(
+      title='김해공항에서 부산 시내 가는 법 (2026): 경전철, 해운대·서면 공항리무진, 픽업 | Wherebusan',
+      desc='김해공항(PUS)에서 서면·해운대·부산역 가는 법: 경전철 1,600원부터, 공항리무진 6,000~9,500원(현금 불가), 공항 픽업.',
+      h1='김해공항에서 시내로',
+      lead='결론부터: 서면 숙소면 경전철, 해운대 숙소에 짐이 크면 공항리무진 1번이나 픽업이 편해요.',
+      secs=[('경전철 + 지하철', [
+              ('제일 싸요', '공항역에서 부산김해경전철을 타고 사상역에서 2호선, 대저역에서 3호선으로 갈아타요. 공항 출발 기본요금은 1,600원이에요.'),
+              ('서면이면 이거', '한 번만 갈아타면 서면이에요. 해운대는 환승이 많고, 사상역 환승은 걷는 거리와 계단이 많아 큰 캐리어로는 힘들어요.')]),
+            ('공항리무진', [
+              ('2번: 서면·부전', '6,000원, 약 50분. 주례역, 동의대역, 서면역(롯데백화점), 부전시장, 부전역 정차. 공항 출발 07:20~21:30.'),
+              ('1번: 해운대·기장', '9,500원. 신세계 센텀시티, 벡스코, 한화리조트, 해운대해수욕장, 장산역 등 정차. 공항 출발 막차 21:40.'),
+              ('결제', '현금은 안 돼요. 빈자리가 있으면 카드나 교통카드로 내거나, 공항 1층 4번 게이트 옆 키오스크에서 사거나, 버스타고 앱으로 예약해요.')]),
+            ('짐', [
+              ('캐리어는 호텔로 보내기', '공항 짐캐리(국내선 청사 2층, 국제선 청사 3층)에서 보관·배송을 해요. 1544-8215.')])])}},
 ]
 
 NAMES = {  # short link labels for the hub list
@@ -279,6 +339,7 @@ NAMES = {  # short link labels for the hub list
   'taxi': {'en': 'Taxis: k.ride, Kakao T, paying by card', 'zh-TW': '計程車：k.ride、Kakao T、刷卡', 'ja': 'タクシー：k.ride・Kakao T・カード払い', 'ko': '택시: k.ride·카카오T·카드 결제'},
   'luggage-storage': {'en': 'Luggage storage & lockers', 'zh-TW': '寄放行李與置物櫃', 'ja': '荷物預け・コインロッカー', 'ko': '짐보관·물품보관함'},
   'paying-by-card': {'en': 'Paying with a foreign card or Apple Pay', 'zh-TW': '海外信用卡・Apple Pay 付款', 'ja': '海外カード・Apple Pay で払う', 'ko': '해외카드·애플페이 결제'},
+  'gimhae-airport-to-city': {'en': 'Gimhae Airport to the city', 'zh-TW': '金海機場到市區', 'ja': '金海空港から市内へ', 'ko': '김해공항에서 시내 가는 법'},
   'restaurant-reservation': {'en': 'Restaurant bookings without a Korean number', 'zh-TW': '沒有韓國門號也能訂餐廳', 'ja': '韓国の番号なしでお店を予約', 'ko': '한국 번호 없이 맛집 예약'},
 }
 PASS = {'en': ('Visit Busan Pass', 'Transport and attractions in one pass, sold on Klook.'),
@@ -288,6 +349,11 @@ PASS = {'en': ('Visit Busan Pass', 'Transport and attractions in one pass, sold 
 NEAR = {'en': 'Toilets near {a}', 'zh-TW': '{a}附近的廁所', 'ja': '{a}周辺のトイレ', 'ko': '{a} 근처 화장실'}
 
 AFFS = {
+  'transfer': ('https://klook.tpx.lt/H1Y0fSYj', {
+     'en': ('Private airport transfer (Klook)', 'A driver meets you at arrivals and takes you to your hotel. Easiest with big bags or a late flight.'),
+     'zh-TW': ('機場包車接送（Klook）', '司機在入境大廳接你，直接送到飯店。行李多或深夜抵達時最方便。'),
+     'ja': ('空港送迎（Klook）', 'ドライバーが到着ロビーで出迎え、ホテルまで送ってくれます。荷物が多いときや遅い便に便利です。'),
+     'ko': ('공항 픽업 (Klook)', '기사가 입국장에서 기다렸다가 호텔까지 데려다줘요. 짐이 많거나 늦은 비행기일 때 편해요.')}),
   'storage': ('https://radicalstorage.tpx.lt/nn2f1WvT', {
      'en': ('Book a storage spot online (Radical Storage)', 'Shops and hotels around Busan that keep bags by the day. Book ahead when lockers are full.'),
      'zh-TW': ('線上預約寄放點（Radical Storage）', '釜山各地按天寄放行李的商店與飯店。置物櫃滿了可以先預約。'),
