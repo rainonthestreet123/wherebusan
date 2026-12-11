@@ -145,6 +145,7 @@ def main():
             doc, seo = seo[:-len(al)], al
             seo = re.sub(r'<a class="row" href="/' + re.escape(path) + r'/">.*?</a>', '', seo)
             cta = f'/{SLUG[lang]}/{wb["near"]}/' if wb.get('near') else f'/{SLUG[lang]}/'
+            if wb.get('near') == 'gimhae-airport': cta += '?cat=transit'
             doc = (f'<a class="back" href="/{SLUG[lang]}/">← Wherebusan</a>' + doc
                    + f'<a class="cta" href="{cta}"><img src="/icons/fe/toilet.svg" alt="">{e(CTA[lang])}</a>')
         seo = seo + (f'<p class="note foot"><a href="/{SLUG[fl]}/contact/">{e(c)}</a> · <a href="/{SLUG[fl]}/privacy/">{e(pv)}</a><br>{e(cr)}</p>')
