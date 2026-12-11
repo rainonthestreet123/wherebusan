@@ -142,6 +142,7 @@ def main():
             al = area_links(lang)
             assert seo.endswith(al), path
             doc, seo = seo[:-len(al)], al
+            doc = f'<a class="back" href="/{SLUG[lang]}/">← Wherebusan</a>' + doc
         seo = seo + (f'<p class="note foot"><a href="/{SLUG[fl]}/contact/">{e(c)}</a> · <a href="/{SLUG[fl]}/privacy/">{e(pv)}</a><br>{e(cr)}</p>')
         out = (base.replace('__HTMLLANG__', HREFLANG.get(lang, 'en')).replace('__HEAD__', headhtml)
                .replace('__WB__', json.dumps(wb, ensure_ascii=False)).replace('__SEO__', seo).replace('__DOC__', doc))

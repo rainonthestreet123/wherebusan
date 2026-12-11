@@ -50,19 +50,22 @@ button,input{font:inherit;color:inherit}
 .rail{background:var(--rail);color:#fff;position:sticky;top:0;z-index:30}
 .railin{max-width:520px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:9px}
 .mark{width:32px;height:32px;flex:none}
+.home{display:flex;align-items:center;gap:9px;color:inherit;text-decoration:none;min-height:44px}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--p);font-weight:800;text-decoration:none;margin-top:10px}
 .wm{font-size:22px;letter-spacing:-.3px;line-height:1}
 .wm b{font-weight:400;color:#7aa7ff}
 .status{margin-left:auto;font-size:12.5px;color:var(--railsub);font-weight:600;white-space:nowrap}
 .lseg{max-width:520px;margin:0 auto;padding:0 16px 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.lseg button{border:1px solid #2b3038;background:transparent;color:var(--railsub);padding:8px 2px;font-weight:800;font-size:14px;cursor:pointer;min-height:42px}
+.lseg button{border:1px solid #2b3038;background:transparent;color:var(--railsub);padding:8px 2px;font-weight:800;font-size:14px;cursor:pointer;min-height:44px}
 .lseg button:first-child{border-radius:12px 0 0 12px}.lseg button:last-child{border-radius:0 12px 12px 0}
 .lseg button+button{border-left:0}
 .lseg button.on{background:#fff;color:var(--rail);border-color:#fff}
 </style>
 <header class="rail">
   <div class="railin">
-    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#2f6bef"/><circle cx="32" cy="50" r="15" fill="none" stroke="#fff" stroke-width="13"/><circle cx="32" cy="50" r="4" fill="#14161a"/><path d="M80 35.5H64Q57.5 35.5 57.5 42V58Q57.5 64.5 64 64.5H80" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <div class="wm">Where<b>busan</b></div>
+    <a class="home" id="home" href="/" aria-label="Wherebusan home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#2f6bef"/><circle cx="32" cy="50" r="15" fill="none" stroke="#fff" stroke-width="13"/><circle cx="32" cy="50" r="4" fill="#14161a"/><path d="M80 35.5H64Q57.5 35.5 57.5 42V58Q57.5 64.5 64 64.5H80" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="wm">Where<b>busan</b></span></a>
     <div class="status" id="status"></div>
   </div>
   <div class="lseg" id="seg" role="group" aria-label="Language"></div>
@@ -78,7 +81,7 @@ button,input{font:inherit;color:inherit}
 .subf{display:flex;gap:8px;margin-top:4px}.subf input{flex:1;min-width:0;border:1px solid var(--rule);border-radius:24px;padding:12px 16px;font-size:16px;background:var(--tag);color:var(--ink)}
 .subf button{border:0;background:var(--rail);color:#fff;border-radius:24px;padding:0 18px;font-weight:800;font-size:15px;min-height:48px;cursor:pointer}
 .here span{flex:none;font-size:13px;color:var(--sub);font-weight:700;align-self:center;margin-right:2px}
-.here button{flex:none;border:1px solid var(--rule);background:var(--tag);border-radius:22px;padding:7px 13px;font-size:14px;font-weight:700;cursor:pointer;min-height:38px}
+.here button{flex:none;border:1px solid var(--rule);background:var(--tag);border-radius:22px;padding:7px 13px;font-size:14px;font-weight:700;cursor:pointer;min-height:44px}
 .here button small{color:var(--sub);font-weight:600}
 .here button.on{background:var(--ink);color:var(--shelf);border-color:var(--ink)}
 .here button.on small{color:inherit;opacity:.7}
@@ -90,7 +93,7 @@ a.row .rt{flex:1}
 .field{display:block;width:100%;border:1px solid var(--rule);background:var(--tag);border-radius:16px;padding:12px 14px;font-size:16px;margin-top:6px;resize:vertical}
 form .k{font-size:14px;font-weight:700}
 .note.foot{border:0;text-align:center;margin-top:28px}
-.note.foot a{color:var(--sub);font-weight:700}
+.note.foot a{color:var(--sub);font-weight:700;display:inline-block;padding:12px 6px}
 .act button.go{background:var(--rail);color:#fff;border:0}
 html:lang(ja) body,html:lang(zh-Hant) body{word-break:normal;line-break:strict}
 .rows.guide .rt small a{color:var(--p);font-weight:700;text-decoration:none;white-space:nowrap}
@@ -104,7 +107,7 @@ html:lang(ja) body,html:lang(zh-Hant) body{word-break:normal;line-break:strict}
 .cat.on .ico{border:2px solid var(--ink);background:var(--ps)}
 </style>
 <main class="wrap">
-<div class="list"><div class="sh"><h1 class="h1">在釜山用海外信用卡付款</h1></div><p class="note">先說結論：幾乎到處都能刷卡，現在連地鐵售票機也可以。傳統市場和交通卡儲值還是要準備一些現金。</p></div><div class="list"><div class="sh"><h2>可以刷卡</h2></div><div class="rows guide"><div class="row"><span class="rt"><b>地鐵車票</b><small>2026 年 10 月 21 日起，釜山地鐵售票機可用海外 Visa、Mastercard、JCB、Apple Pay、微信支付、支付寶買單程票（部分區間 12 月開通）。</small></span></div><div class="row"><span class="rt"><b>計程車</b><small>下車時用車上的刷卡機付款。Kakao T 一般計程車也接受海外 Visa、Mastercard、JCB、AMEX。</small></span></div><div class="row"><span class="rt"><b>商店與餐廳</b><small>幾乎到處都能刷卡。</small></span></div></div></div><div class="list"><div class="sh"><h2>需要現金</h2></div><div class="rows guide"><div class="row"><span class="rt"><b>傳統市場</b><small>很多攤位還是只收現金。</small></span></div><div class="row"><span class="rt"><b>交通卡儲值</b><small>T-money、Cashbee、ezL 實體卡用現金儲值。</small></span></div></div></div><div class="list"><div class="rows"><a class="row" href="https://airalo.tpx.lt/AEWnvfuB" target="_blank" rel="noopener sponsored"><span class="rt"><b>落地前先準備網路（Airalo eSIM）</b><small>叫車 App、地圖、翻譯都需要網路。韓國 eSIM 可以出發前先裝好。</small></span><span class="chev"></span></a><a class="row" href="/zh-tw/nampo/"><span class="rt"><b>南浦洞・BIFF廣場附近的廁所</b></span><span class="chev"></span></a></div><p class="note">部分連結為合作連結。透過連結購買，Wherebusan 會獲得佣金，價格不變。</p></div><p class="note">2026 年 12 月確認。規定與價格可能變動，請以現場標示為準。<br>資料來源: <a href="https://www.busan.go.kr/eng/bsnews01/1764153" target="_blank" rel="noopener">Busan City: card payments at Busan Metro ticket machines (2026-11-18)</a> · <a href="https://citiesinsider.com/country/south-korea/busan/payment-methods/ko" target="_blank" rel="noopener">Cities Insider: Busan payment methods (2026)</a> · <a href="https://seoulstart.com/guides/kakao-t-guide" target="_blank" rel="noopener">Seoul Start: Kakao T in English</a></p>
+<a class="back" href="/zh-tw/">← Wherebusan</a><div class="list"><div class="sh"><h1 class="h1">在釜山用海外信用卡付款</h1></div><p class="note">先說結論：幾乎到處都能刷卡，現在連地鐵售票機也可以。傳統市場和交通卡儲值還是要準備一些現金。</p></div><div class="list"><div class="sh"><h2>可以刷卡</h2></div><div class="rows guide"><div class="row"><span class="rt"><b>地鐵車票</b><small>2026 年 10 月 21 日起，釜山地鐵售票機可用海外 Visa、Mastercard、JCB、Apple Pay、微信支付、支付寶買單程票（部分區間 12 月開通）。</small></span></div><div class="row"><span class="rt"><b>計程車</b><small>下車時用車上的刷卡機付款。Kakao T 一般計程車也接受海外 Visa、Mastercard、JCB、AMEX。</small></span></div><div class="row"><span class="rt"><b>商店與餐廳</b><small>幾乎到處都能刷卡。</small></span></div></div></div><div class="list"><div class="sh"><h2>需要現金</h2></div><div class="rows guide"><div class="row"><span class="rt"><b>傳統市場</b><small>很多攤位還是只收現金。</small></span></div><div class="row"><span class="rt"><b>交通卡儲值</b><small>T-money、Cashbee、ezL 實體卡用現金儲值。</small></span></div></div></div><div class="list"><div class="rows"><a class="row" href="https://airalo.tpx.lt/AEWnvfuB" target="_blank" rel="noopener sponsored"><span class="rt"><b>落地前先準備網路（Airalo eSIM）</b><small>叫車 App、地圖、翻譯都需要網路。韓國 eSIM 可以出發前先裝好。</small></span><span class="chev"></span></a><a class="row" href="/zh-tw/nampo/"><span class="rt"><b>南浦洞・BIFF廣場附近的廁所</b></span><span class="chev"></span></a></div><p class="note">部分連結為合作連結。透過連結購買，Wherebusan 會獲得佣金，價格不變。</p></div><p class="note">2026 年 12 月確認。規定與價格可能變動，請以現場標示為準。<br>資料來源: <a href="https://www.busan.go.kr/eng/bsnews01/1764153" target="_blank" rel="noopener">Busan City: card payments at Busan Metro ticket machines (2026-11-18)</a> · <a href="https://citiesinsider.com/country/south-korea/busan/payment-methods/ko" target="_blank" rel="noopener">Cities Insider: Busan payment methods (2026)</a> · <a href="https://seoulstart.com/guides/kakao-t-guide" target="_blank" rel="noopener">Seoul Start: Kakao T in English</a></p>
 <p class="note" id="sampleNote"></p>
 <nav class="here" id="here" aria-label="location"></nav>
 <div class="sh"><h2 id="catT"></h2></div>
@@ -117,7 +120,7 @@ html:lang(ja) body,html:lang(zh-Hant) body{word-break:normal;line-break:strict}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
 .chip{font-size:12.5px;font-weight:700;border:1px solid var(--rule);background:var(--shelf);color:var(--sub);border-radius:8px;padding:2px 8px}
 .chip.ok{background:var(--gs);border-color:transparent;color:var(--g)}
-.chip.t{background:var(--ps);border-color:transparent;color:var(--p)}
+.chip.t{background:var(--ps);border-color:transparent;color:light-dark(#2559d6,#8fb0ff)}
 .chip.w{background:light-dark(#fdecea,#3a1c1c);border-color:transparent;color:light-dark(#c62828,#ef8a8a)}
 .act .km{display:flex;align-items:center;justify-content:center;border:1px solid var(--rule);background:var(--tag);border-radius:24px;padding:10px;font-weight:700;font-size:15px;min-height:46px;color:var(--ink);text-decoration:none}
 .act .gr{display:flex;align-items:center;justify-content:center;grid-column:1/-1;border:1px solid var(--rule);background:var(--tag);border-radius:24px;padding:10px;font-weight:700;font-size:15px;min-height:46px;color:var(--ink);text-decoration:none}
@@ -165,7 +168,7 @@ html:lang(ja) body,html:lang(zh-Hant) body{word-break:normal;line-break:strict}
 .bar{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:20}
 .bar button{display:flex;align-items:center;gap:6px;border:0;background:var(--rail);color:#fff;font-weight:800;font-size:14px;border-radius:24px;padding:10px 16px;cursor:pointer;min-height:44px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .bar img{width:20px;height:20px}
-body.doc .bar{display:none}
+body.doc .bar,body.nofab .bar,body.acton .bar{display:none}
 .cat-tr #gl{display:none}
 .more summary{list-style:none;cursor:pointer;color:var(--p)}
 .more summary::-webkit-details-marker{display:none}
@@ -327,7 +330,7 @@ function places(c){
   return base.filter(p=>!skip.has(p.id)).map(p=>({...p,m:dist(la,lo,p.lat,p.lng),bad:isBad(p)})).sort((a,b)=>a.bad-b.bad||(a.shut||0)-(b.shut||0)||a.m-b.m);
 }
 const nearN=c=>places(c).filter(p=>p.m<=500).length;
-function render(){document.body.classList.toggle("cat-tr",cat==="transit");document.body.classList.toggle("doc",!!WB.doc);
+function render(){$("home").href=`/${SLUG[lang]}/`;document.body.classList.toggle("cat-tr",cat==="transit");document.body.classList.toggle("nofab",cat==="transit"||cat==="shop");document.body.classList.toggle("doc",!!WB.doc);
   const tt=t();document.documentElement.lang=lang;
   $("status").textContent=tt.status;$("sampleNote").textContent=tt.sample;$("catT").textContent=tt.catT;
   $("seg").innerHTML=Object.keys(T).map(k=>`<button data-lang="${k}" class="${k===lang?"on":""}" lang="${k}">${T[k].short}</button>`).join("");
@@ -345,7 +348,7 @@ function renderRes(){
   const tt=t(),r=$("res");
   if(cat==="transit"){const sts=stations(),gd=`<div class="list"><div class="sh"><h2>${esc(tt.guide)}</h2></div><div class="rows guide">${tt.tr.map(x=>x[2]?`<a class="row" href="${x[2]}" target="_blank" rel="noopener sponsored"><span class="ri"><img src="${EMO.transit}" alt=""></span><span class="rt"><b>${esc(x[0])}</b><small>${esc(x[1])} <b style="color:var(--p)">${esc(tt.buy)} →</b></small></span><span class="chev"></span></a>`:`<div class="row"><span class="ri"><img src="${EMO.transit}" alt=""></span><span class="rt"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span></div>`).join("")}</div><p class="note">${esc(tt.aff)}</p></div><div class="list"><div class="rows">${[...tt.gds].sort((a,b)=>tt.gch[1].findIndex(y=>y[0]===a[0])-tt.gch[1].findIndex(y=>y[0]===b[0])).map(x=>`<a class="row" href="/${SLUG[lang]}/guide/${x[0]}/"><span class="ri"><img src="${CI.transit}" alt=""></span><span class="rt"><b>${esc(x[1])}</b></span><span class="chev"></span></a>`).join("")}</div></div>`;
     const b=sts[0];
-    r.innerHTML=(b?`<div class="sh"><h2>${esc(tt.stN)}</h2></div><article class="tagc"><div class="tagrow"><div class="tagl"><div class="chips"><span class="chip">${esc(tt.stC)}</span></div><h3>${esc(b.name)}</h3><div class="s">${esc(b.local)}</div></div><div class="tagr"><span class="k">${esc(tt.walkL)}</span><span class="big num">${mins(b.m)}<small>${esc(tt.minU)}</small></span><span class="m">${fm(b.m)}</span></div></div><div class="act"><a class="go" href="https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}&travelmode=transit" target="_blank" rel="noopener"><img src="${EMO.pin}" alt="">${esc(tt.go)}</a></div></article>`:`<div class="sh"><h2>${esc(tt.stN)}</h2></div><p class="note">${esc(tt.stLoad)}</p>`)
+    r.innerHTML=(b?`<div class="sh"><h2>${esc(tt.stN)}</h2></div><article class="tagc"><div class="tagrow"><div class="tagl"><div class="chips"><span class="chip">${esc(tt.stC)}</span></div><h3>${esc(b.name)}</h3><div class="s">${esc(b.local)}</div></div><div class="tagr"><span class="k">${esc(tt.walkL)}</span><span class="big num">${mins(b.m)}<small>${esc(tt.minU)}</small></span><span class="m">${fm(b.m)}</span></div></div><div class="act"><a class="go" href="https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}&travelmode=transit" target="_blank" rel="noopener"><img src="${EMO.pin}" alt="">${esc(tt.go)}</a></div></article>`:`<div class="sh"><h2>${esc(tt.stN)}</h2></div>${mapFail?"":`<p class="note">${esc(tt.stLoad)}</p>`}`)
       +`<div class="fig" id="fig"></div>`+(sts.length>1?`<div class="list"><div class="sh"><h2>${esc(tt.next)}</h2></div><div class="rows">${sts.slice(1,4).map(p=>`<a class="row" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=transit" target="_blank" rel="noopener"><span class="ri"><img src="${EMO.transit}" alt=""></span><span class="rt"><b>${esc(p.name)}</b><small>${esc(p.local)}</small></span><span class="rn"><small>${esc(tt.walkL)}</small><span class="num">${mins(p.m)}${esc(tt.minU)}</span></span><span class="chev"></span></a>`).join("")}</div></div>`:"")+gd;
     drawMap(sts);return}
   if(cat==="shop"){const [la,lo]=here(),tk=lang+"|"+la.toFixed(3)+"|"+lo.toFixed(3);
@@ -367,13 +370,18 @@ function renderRes(){
      <div class="act"><a class="go" href="${url}" target="_blank" rel="noopener"><img src="${EMO.pin}" alt="">${esc(tt.go)}</a><button data-found="${b.id}">${esc(tt.found)}</button><button data-nf="${b.id}">${esc(tt.nf)}</button><a class="km" href="https://map.naver.com/p/search/${encodeURIComponent(/[가-힣]/.test(b.local||"")?b.local:b.name)}" data-nmap="${b.lat},${b.lng}" data-nn="${esc(/[가-힣]/.test(b.local||"")?b.local:b.name)}" target="_blank" rel="noopener">${({ko:"네이버지도","zh-TW":"NAVER地圖",ja:"NAVERマップ",en:"NAVER Map"})[lang]} ↗</a>${cat==="food"?`<a class="gr" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.name+" "+b.local)}" target="_blank" rel="noopener">${esc(tt.R.gr)} ↗</a>`:""}${tt.R.btn[cat]&&(b.real||b.kto||/^r\d+$/.test(b.id))?`<button data-rate="${pidOf(b)}" style="grid-column:1/-1">${esc(tt.R.btn[cat])}</button>`:""}</div></article>
    <div class="fig" id="fig"></div>
    ${ps.length>1?`<div class="list"><div class="sh"><h2>${esc(tt.next)}</h2></div><div class="rows">${ps.slice(1,4).map(p=>`<button class="row" data-pick="${p.id}"><span class="ri"><img src="${CI[cat]}" alt=""></span><span class="rt"><b>${esc(p.name)}</b><small>${tagChips(p).map(x=>esc(x[1])).concat([p.real||p.kto?esc(p.local):p.ok?"✓ "+esc(tt.ok):esc(tt.unok)]).join(" · ")}</small></span><span class="rn"><small>${esc(tt.walkL)}</small><span class="num">${mins(p.m)}${esc(tt.minU)}</span></span><span class="chev"></span></button>`).join("")}</div></div>`:""}`;
-  drawMap(ps);loadTags(ps);
+  drawMap(ps);loadTags(ps);watchAct();
 }
 const NAMEKEY={ko:["name:ko","name"],"zh-TW":["name:zh-Hant","name:zh","name_int","name"],ja:["name:ja","name_int","name"],en:["name:en","name_en","name_int","name"]};
 function labelLang(){if(!mapReady)return;const ex=["coalesce",...NAMEKEY[lang].map(k=>["get",k])];
   map.getStyle().layers.forEach(l=>{if(l.type==="symbol"&&l.layout&&l.layout["text-field"]&&l.source!=="toi")try{map.setLayoutProperty(l.id,"text-field",ex)}catch(e){}})}
 function toiGeo(){return{type:"FeatureCollection",features:TOI.map((r,i)=>({type:"Feature",properties:{id:"t"+i},geometry:{type:"Point",coordinates:[r[1],r[0]]}}))}}
-let stKey="";
+let stKey="",actIO=null,mapFail=false;
+const MF={ko:["지도를 불러오지 못했어요.","다시 시도"],"zh-TW":["地圖載入失敗。","重試"],ja:["地図を読み込めませんでした。","再試行"],en:["Couldn't load the map.","Try again"]};
+function failHTML(){const m=MF[lang]||MF.en;return `<div class="note" style="text-align:center">${esc(m[0])}<br><button class="back" onclick="location.reload()" style="border:0;background:none;cursor:pointer">${esc(m[1])} ↻</button></div>`}
+function watchAct(){if(!("IntersectionObserver" in window))return;if(actIO)actIO.disconnect();const vis=new Set();
+  actIO=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));document.body.classList.toggle("acton",vis.size>0)});
+  document.querySelectorAll("#res .act").forEach(a=>actIO.observe(a))}
 function stations(){if(!mapReady)return[];const [la,lo]=here(),seen={},out=[];
   let fs=[];try{fs=map.querySourceFeatures("openmaptiles",{sourceLayer:"poi"})}catch(e){}
   fs.forEach(f=>{const p=f.properties;if(p.class!=="railway"||!f.geometry||f.geometry.type!=="Point")return;
@@ -381,13 +389,15 @@ function stations(){if(!mapReady)return[];const [la,lo]=here(),seen={},out=[];
     const [x,y]=f.geometry.coordinates;out.push({id:"s"+nm,lat:y,lng:x,name:nm,local:ko===nm?"":ko,m:dist(la,lo,y,x)})});
   return out.sort((a,b)=>a.m-b.m).slice(0,6)}
 function drawMap(ps){
-  const f=$("fig");if(!f||typeof maplibregl==="undefined")return;
+  const f=$("fig");if(!f)return;if(mapFail||typeof maplibregl==="undefined"){f.style.height="auto";f.style.border="0";f.innerHTML=failHTML();return}
   const [la,lo]=here(),b=ps[0];
   if(map){f.appendChild(map.getContainer());map.resize()}
   if(!map){
     const c=document.createElement("div");f.appendChild(c);
     map=new maplibregl.Map({container:c,style:"https://tiles.openfreemap.org/styles/liberty",center:[lo,la],zoom:16,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false});
     map.touchZoomRotate.disableRotation();
+    const fail=()=>{if(mapReady||mapFail)return;mapFail=true;renderRes()};setTimeout(fail,8000);
+    map.on("error",e=>{if(!mapReady&&/style|fetch/i.test(String(e&&e.error&&e.error.message)))fail()});
     map.on("idle",()=>{if(cat!=="transit")return;const k=stations().map(x=>x.name).join("|");if(k!==stKey){stKey=k;renderRes()}});
     map.on("load",()=>{mapReady=true;labelLang();
       map.addSource("toi",{type:"geojson",data:toiGeo()});
