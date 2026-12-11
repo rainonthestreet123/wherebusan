@@ -318,9 +318,6 @@ function here(){return spot==="gps"&&me?me:SPOTS[spot==="gps"?"seomyeon":spot]}
 function openSt(h){if(!h)return 0;if(h==="24"||h==="00:00-24:00")return 1;const m=/^(\d\d):(\d\d)-(\d\d):(\d\d)$/.exec(h);if(!m)return 0;
   const k=new Date(Date.now()+9*36e5),now=k.getUTCHours()*60+k.getUTCMinutes(),a=+m[1]*60+ +m[2],b=+m[3]*60+ +m[4];
   return (b>a?(now>=a&&now<b):(now>=a||now<b))?1:-1}
-function roman(h){const I=["g","kk","n","d","tt","r","m","b","pp","s","ss","","j","jj","ch","k","t","p","h"],V=["a","ae","ya","yae","eo","e","yeo","ye","o","wa","wae","oe","yo","u","wo","we","wi","yu","eu","ui","i"],F=["","k","k","k","n","n","n","t","l","k","m","l","l","l","p","l","m","p","p","t","t","ng","t","t","k","t","p","t"];
-  let o="",st=true;for(const ch of h){const c=ch.charCodeAt(0)-44032;if(c<0||c>11171){o+=ch;st=/\s/.test(ch);continue}const i=Math.floor(c/588),v=Math.floor(c%588/28),f=c%28;o+=(st&&i===5?"r":I[i])+V[v]+F[f];st=false}
-  return o.replace(/(^|\s)([a-z])/g,(m,a,b)=>a+b.toUpperCase())}
 function places(c){
   const [la,lo]=here(),tt=t();
   let base;
@@ -328,7 +325,7 @@ function places(c){
     base=[];
     TOI.forEach((r,i)=>{if(Math.abs(r[0]-la)>.02||Math.abs(r[1]-lo)>.025)return;
       const os=openSt(r[4]),tags=[];if(r[4])tags.push(r[4]==="24"||r[4]==="00:00-24:00"?tt.h24:(os<0?tt.closedT+" · ":"")+r[4]);if(r[5])tags.push(tt.acc);if(r[6])tags.push(tt.dia);
-      base.push({id:"t"+i,lat:r[0],lng:r[1],ok:true,real:true,upd:r[7],tags,shut:os<0?1:0,name:r[2]||tt.ty[r[3]],typ:tt.ty[r[3]],local:lang!=="ko"&&r[2]?roman(r[2]):""});});
+      base.push({id:"t"+i,lat:r[0],lng:r[1],ok:true,real:true,upd:r[7],tags,shut:os<0?1:0,name:r[2]||tt.ty[r[3]],typ:tt.ty[r[3]],local:""});});
   }else base=[];
   if(c==="food"){const tk=lang+"|"+la.toFixed(3)+"|"+lo.toFixed(3);
     if(!TOUR[tk]){TOUR[tk]=[];fetch(`/api/places?lang=${encodeURIComponent(lang)}&type=food&lat=${la}&lng=${lo}`).then(r=>r.ok?r.json():[]).then(d=>{if(Array.isArray(d)&&d.length){TOUR[tk]=d;render()}}).catch(()=>{})}
@@ -373,11 +370,11 @@ function renderRes(){
   r.innerHTML=`<div class="sh"><h2>${esc(tt.nearest)}</h2></div>
    <article class="tagc"><div class="tagrow"><div class="tagl">
      <div class="chips"><span class="chip">${esc(b.typ||tt[cat])}</span>${b.real||b.kto?"":`<span class="chip ${b.ok?"ok":""}">${b.ok?"✓ "+esc(tt.ok):esc(tt.unok)}</span>`}${tagChips(b).map(([c,g])=>`<span class="chip ${c}">${esc(g)}</span>`).join("")}${b.tags.map(g=>`<span class="chip t">${esc(g)}</span>`).join("")}</div>
-     <h3>${esc(b.name)}</h3>${b.real&&b.local?`<div class="s rom">${esc(b.local)}</div>`:""}<div class="s">${b.real?"":esc(b.local)+" · "}${esc(b.kto?tt.kto:b.real?tt.src(b.upd):tt.chk(b.days))}</div></div>
+     <h3>${esc(b.name)}</h3><div class="s">${b.real?"":esc(b.local)+" · "}${esc(b.kto?tt.kto:b.real?tt.src(b.upd):tt.chk(b.days))}</div></div>
      <div class="tagr"><span class="k">${esc(tt.walkL)}</span><span class="big num">${mins(b.m)}<small>${esc(tt.minU)}</small></span><span class="m">${fm(b.m)}</span></div></div>
      <div class="act"><a class="go" href="${url}" target="_blank" rel="noopener"><img src="${EMO.pin}" alt="">${esc(tt.go)}</a><button data-found="${b.id}">${esc(tt.found)}</button><button data-nf="${b.id}">${esc(tt.nf)}</button><a class="km" href="https://map.naver.com/p/search/${encodeURIComponent(/[가-힣]/.test(b.local||"")?b.local:b.name)}" data-nmap="${b.lat},${b.lng}" data-nn="${esc(/[가-힣]/.test(b.local||"")?b.local:b.name)}" target="_blank" rel="noopener">${({ko:"네이버지도","zh-TW":"NAVER地圖",ja:"NAVERマップ",en:"NAVER Map"})[lang]} ↗</a>${cat==="food"?`<a class="gr" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.name+" "+b.local)}" target="_blank" rel="noopener">${esc(tt.R.gr)} ↗</a>`:""}${tt.R.btn[cat]&&(b.real||b.kto||/^r\d+$/.test(b.id))?`<button data-rate="${pidOf(b)}" style="grid-column:1/-1">${esc(tt.R.btn[cat])}</button>`:""}</div></article>
    <div class="fig" id="fig"></div>
-   ${ps.length>1?`<div class="list"><div class="sh"><h2>${esc(tt.next)}</h2></div><div class="rows">${ps.slice(1,4).map(p=>`<button class="row" data-pick="${p.id}"><span class="ri"><img src="${CI[cat]}" alt=""></span><span class="rt"><b>${esc(p.name)}</b><small>${tagChips(p).map(x=>esc(x[1])).concat([p.real?esc(p.typ)+(p.local?" · "+esc(p.local):""):p.kto?esc(p.local):p.ok?"✓ "+esc(tt.ok):esc(tt.unok)]).join(" · ")}</small></span><span class="rn"><small>${esc(tt.walkL)}</small><span class="num">${mins(p.m)}${esc(tt.minU)}</span></span><span class="chev"></span></button>`).join("")}</div></div>`:""}`;
+   ${ps.length>1?`<div class="list"><div class="sh"><h2>${esc(tt.next)}</h2></div><div class="rows">${ps.slice(1,4).map(p=>`<button class="row" data-pick="${p.id}"><span class="ri"><img src="${CI[cat]}" alt=""></span><span class="rt"><b>${esc(p.name)}</b><small>${tagChips(p).map(x=>esc(x[1])).concat([p.real?esc(p.typ):p.kto?esc(p.local):p.ok?"✓ "+esc(tt.ok):esc(tt.unok)]).join(" · ")}</small></span><span class="rn"><small>${esc(tt.walkL)}</small><span class="num">${mins(p.m)}${esc(tt.minU)}</span></span><span class="chev"></span></button>`).join("")}</div></div>`:""}`;
   drawMap(ps);loadTags(ps);watchAct();
 }
 const NAMEKEY={ko:["name:ko","name"],"zh-TW":["name:zh-Hant","name:zh","name_int","name"],ja:["name:ja","name_int","name"],en:["name:en","name_en","name_int","name"]};
@@ -390,7 +387,11 @@ function failHTML(){const m=MF[lang]||MF.en;return `<div class="note" style="tex
 function watchAct(){if(!("IntersectionObserver" in window))return;if(actIO)actIO.disconnect();const vis=new Set();
   actIO=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));document.body.classList.toggle("acton",vis.size>0)});
   document.querySelectorAll("#res .act").forEach(a=>actIO.observe(a))}
-function stations(){if(!mapReady)return[];const [la,lo]=here(),seen={},out=[];
+let STN=null,stnReq=false;
+function loadStn(){if(stnReq)return;stnReq=true;fetch("/api/stations").then(r=>r.ok?r.json():[]).then(d=>{STN=d.length?d:null;if(STN&&cat==="transit")renderRes()}).catch(()=>{})}
+function stations(){loadStn();const [la,lo]=here();
+  if(STN){const li={ko:2,en:3,ja:4,"zh-TW":5}[lang],seen={};return STN.map(s=>{const nm=s[li]||s[3]||s[2];return{id:"s"+s[2],lat:s[0],lng:s[1],name:nm,local:nm===s[2]?"":s[2],m:dist(la,lo,s[0],s[1])}}).filter(x=>!seen[x.name]&&(seen[x.name]=1)).sort((a,b)=>a.m-b.m).slice(0,6)}
+  if(!mapReady)return[];const seen={},out=[];
   let fs=[];try{fs=map.querySourceFeatures("openmaptiles",{sourceLayer:"poi"})}catch(e){}
   fs.forEach(f=>{const p=f.properties;if(p.class!=="railway"||!f.geometry||f.geometry.type!=="Point")return;
     const nm=NAMEKEY[lang].map(k=>p[k]).find(Boolean)||p.name,ko=p["name:ko"]||p.name||"";if(!nm||seen[nm])return;seen[nm]=1;
