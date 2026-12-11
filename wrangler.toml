@@ -1,0 +1,8 @@
+name = "wherebusan"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "wherebusan"
+database_id = "2a849d9a-54f8-452e-8551-4968c2cfa94a"
