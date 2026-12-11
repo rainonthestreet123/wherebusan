@@ -125,9 +125,14 @@ def main():
     def page(path, lang, headhtml, wb, seo, fname='index.html'):
         fl = lang if lang in px.FOOT else 'en'
         c, pv, cr = px.FOOT[fl]
+        doc = ''
+        if wb.get('doc'):
+            al = area_links(lang)
+            assert seo.endswith(al), path
+            doc, seo = seo[:-len(al)], al
         seo = seo + (f'<p class="note foot"><a href="/{SLUG[fl]}/contact/">{e(c)}</a> · <a href="/{SLUG[fl]}/privacy/">{e(pv)}</a><br>{e(cr)}</p>')
         out = (base.replace('__HTMLLANG__', HREFLANG.get(lang, 'en')).replace('__HEAD__', headhtml)
-               .replace('__WB__', json.dumps(wb, ensure_ascii=False)).replace('__SEO__', seo))
+               .replace('__WB__', json.dumps(wb, ensure_ascii=False)).replace('__SEO__', seo).replace('__DOC__', doc))
         p = ROOT / path / fname
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(out, encoding='utf-8')
@@ -197,7 +202,7 @@ def main():
                f'<div class="list"><div class="sh"><h2>{e(sx["online_h"])}</h2></div><div class="rows guide">{online}</div>'
                f'<p class="note">{e(sx["src"])}</p></div>' + area_links(lang))
         ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': sx['h1'], 'inLanguage': HREFLANG[lang], 'dateModified': '2026-12-11'}
-        page(f'{sl}/shopping', lang, head(lang, sx['title'], sx['desc'], url, 'shopping/', ld), {'lang': lang}, seo)
+        page(f'{sl}/shopping', lang, head(lang, sx['title'], sx['desc'], url, 'shopping/', ld), {'lang': lang, 'doc': 1, 'path': 'shopping/'}, seo)
         urls.append(url)
 
     for lang in LANGS:
@@ -230,7 +235,7 @@ def main():
                'const m=document.getElementById("oyM");m.className=r.ok?"msg ok":"msg bad";m.textContent=r.ok?T.ok:T.bad;if(r.ok)i.value=""}catch(x){}},true);</script>' + area_links(lang))
         ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': ox['h1'], 'inLanguage': HREFLANG[lang], 'dateModified': '2026-12-11',
               'about': items}
-        page(f'{sl}/olive-young', lang, head(lang, ox['title'], ox['desc'], url, 'olive-young/', ld), {'lang': lang}, seo)
+        page(f'{sl}/olive-young', lang, head(lang, ox['title'], ox['desc'], url, 'olive-young/', ld), {'lang': lang, 'doc': 1, 'path': 'olive-young/'}, seo)
         urls.append(url)
 
     PASSURL = {'ko': 'https://klook.tpx.lt/cR3NOdLu', 'ja': 'https://klook.tpx.lt/WiqhK4WL',
@@ -262,7 +267,7 @@ def main():
             body += f'<p class="note">{e(guides.UPD[lang])}<br>{e(guides.SRC[lang])}: {src}</p>' + area_links(lang)
             ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': gx['h1'], 'inLanguage': HREFLANG[lang], 'dateModified': '2026-12-11',
                   'description': gx['desc']}
-            page(f'{sl}/guide/{g["slug"]}', lang, head(lang, gx['title'], gx['desc'], url, f'guide/{g["slug"]}/', ld), {'lang': lang}, body)
+            page(f'{sl}/guide/{g["slug"]}', lang, head(lang, gx['title'], gx['desc'], url, f'guide/{g["slug"]}/', ld), {'lang': lang, 'doc': 1, 'path': f'guide/{g["slug"]}/', 'near': g['area']}, body)
             urls.append(url)
 
     for lang in LANGS:
