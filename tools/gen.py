@@ -6,7 +6,8 @@ Reads tools/index.src.html, tools/icons.json, toilets.json. Writes index.html,
 """
 import html, json, math, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import shopping, pages_extra as px
+import shopping, oliveyoung, pages_extra as px
+from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = 'https://wherebusan.pages.dev'
@@ -105,7 +106,8 @@ def area_links(lang):
     tx = TX[lang]
     rows = ''.join(f'<a class="row" href="/{SLUG[lang]}/{k}/"><span class="rt"><b>{e(n[lang])}</b></span><span class="chev"></span></a>'
                    for k, (c, n) in AREAS.items())
-    shop = f'<a class="row" href="/{SLUG[lang]}/shopping/"><span class="rt"><b>{e(shopping.SHOP_LINK[lang])}</b></span><span class="chev"></span></a>'
+    shop = (f'<a class="row" href="/{SLUG[lang]}/shopping/"><span class="rt"><b>{e(shopping.SHOP_LINK[lang])}</b></span><span class="chev"></span></a>'
+            f'<a class="row" href="/{SLUG[lang]}/olive-young/"><span class="rt"><b>{e(oliveyoung.OY_LINK[lang])}</b></span><span class="chev"></span></a>')
     return f'<div class="list"><div class="sh"><h2>{e(tx["areas"])}</h2></div><nav class="rows">{shop}{rows}</nav></div>'
 
 
@@ -193,6 +195,39 @@ def main():
                f'<p class="note">{e(sx["src"])}</p></div>' + area_links(lang))
         ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': sx['h1'], 'inLanguage': HREFLANG[lang], 'dateModified': '2026-12-11'}
         page(f'{sl}/shopping', lang, head(lang, sx['title'], sx['desc'], url, 'shopping/', ld), {'lang': lang}, seo)
+        urls.append(url)
+
+    for lang in LANGS:
+        ox, sl = oliveyoung.TX[lang], SLUG[lang]
+        url = f'{BASE}/{sl}/olive-young/'
+        stores, items = '', []
+        for area, lst in oliveyoung.STORES:
+            rows = ''
+            for q, names, inst in lst:
+                nm, note = names[lang]
+                tag = f' · <b style="color:var(--g)">{e(ox["instant"])}</b>' if inst else ''
+                rows += (f'<a class="row" href="https://www.google.com/maps/search/?api=1&query={quote(q)}" target="_blank" rel="noopener">'
+                         f'<span class="rt"><b>{e(nm)}</b><small>{e(note)}{tag}</small></span><span class="chev"></span></a>')
+                items.append({'@type': 'Store', 'name': nm, 'brand': 'Olive Young', 'address': {'@type': 'PostalAddress', 'addressLocality': 'Busan', 'addressCountry': 'KR'}})
+            stores += (f'<div class="sh"><h2>{e(oliveyoung.AREA[area][lang])} <small style="font-weight:700;font-size:13px;margin-left:6px"><a style="color:var(--p);text-decoration:none" href="/{sl}/{area}/">{e(ox["toilets"])} →</a></small></h2></div>'
+                       f'<div class="rows" style="margin-bottom:14px">{rows}</div>')
+        buy = ''.join(f'<div class="row"><span class="rt"><b>{e(a)}</b><small>{e(b)}</small></span></div>' for a, b in ox['buy'])
+        tax = ''.join(f'<div class="row"><span class="rt"><b>{e(a)}</b><small>{e(b)}</small></span></div>' for a, b in ox['tax'])
+        seo = (f'<div class="list"><div class="sh"><h1 class="h1">{e(ox["h1"])}</h1></div><p class="note">{e(ox["lead"])}</p></div>'
+               f'<div class="list"><div class="sh"><h2>{e(ox["stores_h"])}</h2></div>{stores}</div>'
+               f'<div class="list"><div class="sh"><h2>{e(ox["buy_h"])}</h2></div><div class="rows guide">{buy}</div></div>'
+               f'<div class="list"><div class="sh"><h2>{e(ox["tax_h"])}</h2></div><div class="rows guide">{tax}'
+               f'<a class="row" href="/{sl}/shopping/"><span class="rt"><b>{e(ox["more"])}</b></span><span class="chev"></span></a></div></div>'
+               f'<div class="list"><div class="sh"><h2>{e(ox["home_h"])}</h2></div><p class="note">{e(ox["home"])}</p><p class="note" style="margin:0 0 8px">{e(ox["sub"])}</p>'
+               f'<form class="subf" id="oyF"><input type="email" id="oyE" required placeholder="{e(ox["ph"])}" autocomplete="email"><button>{e(ox["go"])}</button></form><div class="msg" id="oyM"></div>'
+               f'<p class="note">{e(ox["src"])}</p></div>'
+               '<script>document.getElementById("oyF").addEventListener("submit",async ev=>{ev.preventDefault();ev.stopPropagation();const i=document.getElementById("oyE"),'
+               f'T={json.dumps({"ok": ox["ok"], "bad": ox["bad"]}, ensure_ascii=False)};'
+               'try{const r=await fetch("/api/notify",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:i.value.trim(),lang:(window.WB||{}).lang,topic:"shop"})});'
+               'const m=document.getElementById("oyM");m.className=r.ok?"msg ok":"msg bad";m.textContent=r.ok?T.ok:T.bad;if(r.ok)i.value=""}catch(x){}},true);</script>' + area_links(lang))
+        ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': ox['h1'], 'inLanguage': HREFLANG[lang], 'dateModified': '2026-12-11',
+              'about': items}
+        page(f'{sl}/olive-young', lang, head(lang, ox['title'], ox['desc'], url, 'olive-young/', ld), {'lang': lang}, seo)
         urls.append(url)
 
     for lang in LANGS:
