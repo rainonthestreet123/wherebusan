@@ -23,12 +23,13 @@ export async function onRequestGet({ env }) {
   await db.prepare('CREATE TABLE IF NOT EXISTS pv (day TEXT NOT NULL, path TEXT NOT NULL, cc TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, path, cc))').run();
   const d7 = ago(7), d14 = ago(14);
   const q = (sql, ...b) => db.prepare(sql).bind(...b);
-  const [tot, prev, cc, pages, aff] = await db.batch([
-    q("SELECT COALESCE(SUM(n),0) n FROM pv WHERE day >= ? AND path NOT LIKE 'aff:%'", d7),
-    q("SELECT COALESCE(SUM(n),0) n FROM pv WHERE day >= ? AND day < ? AND path NOT LIKE 'aff:%'", d14, d7),
-    q("SELECT cc, SUM(n) n FROM pv WHERE day >= ? AND path NOT LIKE 'aff:%' GROUP BY cc ORDER BY n DESC LIMIT 4", d7),
-    q("SELECT path, SUM(n) n FROM pv WHERE day >= ? AND path NOT LIKE 'aff:%' GROUP BY path ORDER BY n DESC LIMIT 5", d7),
+  const [tot, prev, cc, pages, aff, bots] = await db.batch([
+    q("SELECT COALESCE(SUM(n),0) n FROM pv WHERE day >= ? AND path NOT LIKE 'aff:%' AND path <> 'bot:'", d7),
+    q("SELECT COALESCE(SUM(n),0) n FROM pv WHERE day >= ? AND day < ? AND path NOT LIKE 'aff:%' AND path <> 'bot:'", d14, d7),
+    q("SELECT cc, SUM(n) n FROM pv WHERE day >= ? AND path NOT LIKE 'aff:%' AND path <> 'bot:' GROUP BY cc ORDER BY n DESC LIMIT 4", d7),
+    q("SELECT path, SUM(n) n FROM pv WHERE day >= ? AND path NOT LIKE 'aff:%' AND path <> 'bot:' GROUP BY path ORDER BY n DESC LIMIT 5", d7),
     q("SELECT substr(path,5) a, SUM(n) n FROM pv WHERE day >= ? AND path LIKE 'aff:%' GROUP BY path ORDER BY n DESC", d7),
+    q("SELECT COALESCE(SUM(n),0) n FROM pv WHERE day >= ? AND path = 'bot:'", d7),
   ]);
   const n = tot.results[0].n, p = prev.results[0].n;
   const one = async (sql, ...b) => { try { return (await q(sql, ...b).first()).c; } catch (e) { return 0; } };
@@ -42,7 +43,7 @@ export async function onRequestGet({ env }) {
   const pct = x => n ? Math.round(x / n * 100) + '%' : '0%';
   const lines = [
     `📊 Wherebusan 주간 리포트 (${d7} ~ 오늘)`,
-    `방문 ${n}회 (지난주 ${p}회)`,
+    `사람 방문 ${n}회 (지난주 ${p}회) · 걸러낸 봇 ${bots.results[0].n}회`,
     cc.results.length ? '국가: ' + cc.results.map(r => `${r.cc} ${pct(r.n)}`).join(', ') : '',
     pages.results.length ? '많이 본 페이지:\n' + pages.results.map(r => `  ${r.path} ${r.n}`).join('\n') : '',
     `제휴 클릭 ${affN}회` + (aff.results.length ? ' (' + aff.results.map(r => `${r.a} ${r.n}`).join(', ') + ')' : ''),

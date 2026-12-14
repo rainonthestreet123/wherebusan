@@ -1,5 +1,17 @@
-// Counts page views (no cookies, no IP stored): day x path x country, in D1. Bots and assets are skipped.
-const BOT = /bot|crawl|spider|slurp|preview|lighthouse|headless|curl|wget|python|monitor/i;
+// Counts page views (no cookies, no IP stored): day x path x country, in D1. Assets are skipped; non-human hits are tallied under 'bot:' only.
+const BOT = /bot|crawl|spider|slurp|preview|lighthouse|headless|curl|wget|python|monitor|scan|fetch|http|java|go-|axios|node|okhttp|scrapy|phantom|selenium|puppeteer|playwright/i;
+// Datacenter / cloud networks: real tourists don't browse from these.
+const DC = /amazon|aws|google|microsoft|azure|digitalocean|ovh|hetzner|linode|akamai|vultr|oracle|alibaba|tencent|contabo|leaseweb|m247|choopa|cloudflare|datacamp|hostinger|scaleway|ionos|colocrossing|psychz|quadranet|servers|hosting|data ?center|vps/i;
+// A real browser navigation sends these; most scripts and scanners don't.
+function human(request) {
+  const h = request.headers, cf = request.cf || {};
+  if (BOT.test(h.get('user-agent') || '')) return false;
+  if (!h.get('accept-language')) return false;
+  if ((h.get('sec-fetch-mode') || 'navigate') !== 'navigate') return false;
+  if (!/text\/html/.test(h.get('accept') || '')) return false;
+  if (DC.test(cf.asOrganization || '')) return false;
+  return true;
+}
 
 async function count(env, path, cc) {
   try {
@@ -14,7 +26,7 @@ export async function onRequest({ request, env, next, waitUntil }) {
   try {
     const u = new URL(request.url), p = u.pathname;
     const page = request.method === 'GET' && !p.startsWith('/api/') && (p.endsWith('/') || p.endsWith('.html'));
-    if (page && res.status === 200 && !BOT.test(request.headers.get('user-agent') || '')) waitUntil(count(env, p, request.cf && request.cf.country));
+    if (page && res.status === 200) waitUntil(count(env, human(request) ? p : 'bot:', request.cf && request.cf.country));
   } catch (e) { /* ignore */ }
   return res;
 }
