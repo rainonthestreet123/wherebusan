@@ -82,12 +82,12 @@ if multi:
 
 # 5. Hours: parseable source detail must not end up empty on the site, site
 #    format must be valid, and a closed window must not become opening hours.
-site_by_name = {}
-for s in site:
-    site_by_name.setdefault(s[2], []).append(s[4])
-for _, _, x in kept:
+# Match by (lat, lng, name): the same name is used by different places
+# (e.g. two '대흥주유소'), so a name-only lookup can compare the wrong row.
+site_by_point = {(s[0], s[1], s[2]): s[4] for s in site}
+for lat, lng, x in kept:
     det = (x['hoursDetail'] or '').strip()
-    shown = site_by_name.get(x['name'], [''])[0]
+    shown = site_by_point.get((lat, lng, x['name']), '')
     parseable = det.startswith('상시') and '불가' not in det or re.search(r'\d{1,2}:\d{2}\s*[~\-∼～〜]\s*\d{1,2}:\d{2}', det)
     if parseable and not shown and '불가' not in det and '미개방' not in det:
         errors.append(f'hours parseable but empty on site: {x["name"]} ({det})')
