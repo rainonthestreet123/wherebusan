@@ -17,6 +17,9 @@ async function tp(env) {
 
 export async function onRequestGet({ env }) {
   const db = env.DB;
+  // No auth: only send on Monday (KST) so an early call by someone else can't block the scheduled one.
+  const kst = new Date(Date.now() + 9 * 36e5);
+  if (kst.getUTCDay() !== 1 || kst.getUTCHours() < 9) return new Response('only on Mondays', { status: 200 });
   await db.prepare('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)').run();
   const last = await db.prepare("SELECT v FROM kv WHERE k = 'rep_last'").first();
   if (last && Date.now() - +last.v < 2 * 864e5) return new Response('already sent this week', { status: 200 });

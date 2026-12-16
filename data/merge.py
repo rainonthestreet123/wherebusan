@@ -28,6 +28,8 @@ def hours(x):
     det = (x['hoursDetail'] or '').strip()
     if x['hours'] == '상시' or '24시간' in det or (det.startswith('상시') and '불가' not in det):
         return '24'
+    if det.startswith('상시'):
+        return ''  # "상시" with a closed window ("토23:00~일05:00 개방불가"): the times are the closure, not the opening
     m = re.search(r'(\d{1,2}):?(\d{2})?\s*[~\-∼～〜]\s*(\d{1,2}):?(\d{2})?', det)
     if m:
         return f"{int(m[1]):02d}:{m[2] or '00'}-{int(m[3]):02d}:{m[4] or '00'}"

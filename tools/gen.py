@@ -41,7 +41,7 @@ TY = {'en': ['Public toilet', 'Open toilet (in a building)', 'Portable toilet', 
 TX = {
     'en': dict(
         home_title='Wherebusan — Busan travel essentials: toilets, transport cards, taxis, luggage',
-        home_desc='Busan travel essentials in one place: the nearest of 2,400+ public toilets, metro tickets and T-money, taxis, luggage storage, paying by card and getting in from Gimhae Airport.',
+        home_desc='Busan travel essentials in one place: the nearest of 2,500+ public toilets, metro tickets and T-money, taxis, luggage storage, paying by card and getting in from Gimhae Airport.',
         title='Public toilets near {a}, Busan — Wherebusan',
         desc='The nearest public toilets around {a}, Busan, with a map, walking time, opening hours and accessible stalls. {n} toilets within 1 km, from Busan City open data.',
         h1='Public toilets near {a}', intro='{n} public toilets within 1 km of {a}. The closest is about {m} on foot.',
@@ -49,7 +49,7 @@ TX = {
         home_h1='Busan travel essentials'),
     'zh-TW': dict(
         home_title='Wherebusan — 釜山自由行實用攻略：廁所、交通卡、叫車、寄放行李',
-        home_desc='釜山自由行實用資訊一次看：2,400 多間公共廁所、地鐵車票與 T-money、叫計程車、寄放行李、刷卡付款、金海機場到市區。',
+        home_desc='釜山自由行實用資訊一次看：2,500 多間公共廁所、地鐵車票與 T-money、叫計程車、寄放行李、刷卡付款、金海機場到市區。',
         title='{a}附近的公共廁所｜釜山 Wherebusan',
         desc='釜山{a}周邊最近的公共廁所，附地圖、步行時間、開放時間與無障礙資訊。1 公里內共 {n} 間，資料來自釜山市公開資料。',
         h1='{a}附近的公共廁所', intro='{a} 1 公里內有 {n} 間公共廁所，最近的步行約 {m}。',
@@ -57,7 +57,7 @@ TX = {
         home_h1='釜山自由行實用攻略'),
     'ja': dict(
         home_title='Wherebusan — 釜山旅行の実用ガイド：トイレ・交通カード・タクシー・荷物預け',
-        home_desc='釜山旅行の困ったをまとめて解決：約2,400か所の公衆トイレ、地下鉄のきっぷとT-money、タクシー、荷物預け、カード払い、金海空港から市内へ。',
+        home_desc='釜山旅行の困ったをまとめて解決：約2,500か所の公衆トイレ、地下鉄のきっぷとT-money、タクシー、荷物預け、カード払い、金海空港から市内へ。',
         title='{a}近くの公衆トイレ｜釜山 Wherebusan',
         desc='釜山・{a}周辺のいちばん近い公衆トイレを地図・徒歩時間・利用時間つきで。1km以内に{n}か所、釜山市の公開データより。',
         h1='{a}近くの公衆トイレ', intro='{a}から1km以内に公衆トイレが{n}か所。いちばん近いのは徒歩約{m}です。',
@@ -65,7 +65,7 @@ TX = {
         home_h1='釜山旅行の実用ガイド'),
     'ko': dict(
         home_title='Wherebusan — 부산 여행 실전 가이드: 화장실, 교통카드, 택시, 짐보관',
-        home_desc='부산 여행 막힐 때 한 번에: 공중화장실 2,400여 곳, 지하철 승차권·티머니, 택시, 짐보관, 카드 결제, 김해공항에서 시내 가는 법.',
+        home_desc='부산 여행 막힐 때 한 번에: 공중화장실 2,500여 곳, 지하철 승차권·티머니, 택시, 짐보관, 카드 결제, 김해공항에서 시내 가는 법.',
         title='{a} 근처 공중화장실 | 부산 Wherebusan',
         desc='부산 {a} 주변에서 가장 가까운 공중화장실을 지도·도보 시간·운영시간과 함께. 1km 안에 {n}곳, 부산시 공공데이터 기준.',
         h1='{a} 근처 공중화장실', intro='{a}에서 1km 안에 공중화장실이 {n}곳 있어요. 가장 가까운 곳은 걸어서 약 {m}이에요.',

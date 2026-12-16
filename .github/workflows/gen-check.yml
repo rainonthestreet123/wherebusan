@@ -1,0 +1,14 @@
+name: Generated pages up to date
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Rebuild toilets.json and pages, fail if anything changes
+        run: |
+          cd data && python3 merge.py && mv toilets_compact.json ../toilets.json && cd ..
+          python3 tools/gen.py
+          git diff --exit-code --stat || (echo "::error::Run data/merge.py and tools/gen.py and commit the result"; exit 1)
