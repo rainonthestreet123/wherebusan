@@ -2,6 +2,14 @@ import json, re, sys
 
 d = json.load(open('busan_toilets_k.json', encoding='utf-8'))
 geo = {r['a']: (r['lat'], r['lng']) for r in json.load(open('geo.json', encoding='utf-8')) if r.get('lat')}
+# Rows the geocoder can't place. Terminal representative points, not exact toilet positions.
+MANUAL = {
+    '202433600000100098': (35.1734, 128.9468),  # 김해공항 국제선
+    '202433600000100158': (35.1734, 128.9468),  # 김해국제공항 국제선청사(확충)
+    '202633600000100018': (35.1734, 128.9468),  # 김해공항 국제선 주차타워
+    '202433600000100178': (35.1795, 128.9384),  # 김해공항 국내선
+    '202633600000100017': (35.1795, 128.9384),  # 김해공항 국내선 주차타워
+}
 TYPE = {'공중화장실': 0, '개방화장실': 1, '간이화장실': 2, '이동화장실': 3}
 
 
@@ -28,7 +36,7 @@ def hours(x):
 
 out, miss, seen = [], 0, set()
 for x in d:
-    g = geo.get(key(x))
+    g = MANUAL.get(x['id']) or geo.get(key(x))
     if not g:
         miss += 1
         continue
