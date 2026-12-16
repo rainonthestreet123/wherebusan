@@ -6,12 +6,14 @@ Break-even sums are plain addition of the listed adult prices; keep them in step
 
 S_VBP = ('Visit Busan Pass official site: pass prices (checked 2026-12-16)', 'https://www.visitbusanpass.com/')
 S_VBPA = ('Visit Busan Pass official site: attraction pages and regular prices (checked 2026-12-16)', 'https://www.visitbusanpass.com/attractions')
+S_BUSAN = ('Busan City: Visit Busan Pass types and validity', 'https://www.busan.go.kr/eng/bsnews01/1610727')
+S_FUP = ('Airalo: unlimited data plans fair use policy (checked 2026-12-16)', 'https://www.airalo.com/ko/m/resources/unlimited-data-plans-fair-use-policy')
 S_AIRALO = ('Airalo: South Korea eSIM plans (checked 2026-12-16)', 'https://www.airalo.com/south-korea-esim')
 S_YESIM = ('Yesim: South Korea eSIM plans (checked 2026-12-16)', 'https://yesim.app/country/south-korea/')
 
 GUIDES = [
   # ------------------------------------------------------------------ Visit Busan Pass
-  {'slug': 'visit-busan-pass', 'area': 'haeundae', 'src': [S_VBP, S_VBPA], 'pass': True, 'mod': '2026-12-16',
+  {'slug': 'visit-busan-pass', 'area': 'haeundae', 'src': [S_VBP, S_VBPA, S_BUSAN], 'pass': True, 'mod': '2026-12-16',
    'see': ['transit-card', 'busan-esim'], 'tx': {
     'en': dict(
       title='Is the Visit Busan Pass worth it? (2026) Prices, break-even math and which pass to pick — Wherebusan',
@@ -22,7 +24,7 @@ GUIDES = [
               ('24H: ₩55,000', 'Free entry to the included attractions for 24 hours, counted from your first attraction.'),
               ('48H: ₩85,000', 'The same, for 48 hours.'),
               ('BIG3: ₩45,000', 'Choose 3 attractions: 1 from the Purple group and 2 from the Blue group.'),
-              ('BIG5: ₩65,000', 'Choose 5 attractions: 2 Purple and 3 Blue.')]),
+              ('BIG5: ₩65,000', 'Choose 5 attractions: 2 Purple and 3 Blue. BIG3 and BIG5 stay valid for 180 days from the first day you use them.')]),
             ('Regular adult prices of popular attractions', [
               ('Lotte World Adventure Busan (Purple)', '₩49,000 for a one-day ticket.'),
               ('Skyline Luge Busan (Purple)', '₩34,000 for 2 luge rides.'),
@@ -48,7 +50,7 @@ GUIDES = [
               ('24H：55,000 韓元', '從第一個景點入場起 24 小時內，合作景點免費入場。'),
               ('48H：85,000 韓元', '同上，48 小時。'),
               ('BIG3：45,000 韓元', '選 3 個景點：紫色組 1 個、藍色組 2 個。'),
-              ('BIG5：65,000 韓元', '選 5 個景點：紫色 2 個、藍色 3 個。')]),
+              ('BIG5：65,000 韓元', '選 5 個景點：紫色 2 個、藍色 3 個。BIG3 和 BIG5 從第一次使用那天起 180 天內有效。')]),
             ('熱門景點的成人原價', [
               ('樂天世界釜山（紫色）', '一日券 49,000 韓元。'),
               ('Skyline Luge 釜山斜坡滑車（紫色）', '滑車 2 次 34,000 韓元。'),
@@ -74,7 +76,7 @@ GUIDES = [
               ('24H：55,000ウォン', '最初のスポットに入った時から24時間、対象スポットに無料で入れます。'),
               ('48H：85,000ウォン', '同じく48時間。'),
               ('BIG3：45,000ウォン', 'スポットを3か所選びます：パープル1か所、ブルー2か所。'),
-              ('BIG5：65,000ウォン', '5か所選びます：パープル2か所、ブルー3か所。')]),
+              ('BIG5：65,000ウォン', '5か所選びます：パープル2か所、ブルー3か所。BIG3・BIG5は初めて使った日から180日間有効です。')]),
             ('人気スポットの大人通常料金', [
               ('ロッテワールド釜山（パープル）', '1日券 49,000ウォン。'),
               ('スカイラインリュージュ釜山（パープル）', 'リュージュ2回 34,000ウォン。'),
@@ -100,7 +102,7 @@ GUIDES = [
               ('24H: 55,000원', '첫 관광지 입장부터 24시간 동안 제휴 관광지 무료 입장.'),
               ('48H: 85,000원', '같은 조건으로 48시간.'),
               ('BIG3: 45,000원', '관광지 3곳 선택: 보라색 1곳, 파란색 2곳.'),
-              ('BIG5: 65,000원', '5곳 선택: 보라색 2곳, 파란색 3곳.')]),
+              ('BIG5: 65,000원', '5곳 선택: 보라색 2곳, 파란색 3곳. BIG3·BIG5는 처음 쓴 날부터 180일 동안 유효해요.')]),
             ('인기 관광지 성인 정가', [
               ('롯데월드 어드벤처 부산 (보라색)', '1일 이용권 49,000원.'),
               ('스카이라인 루지 부산 (보라색)', '루지 2회 34,000원.'),
@@ -119,7 +121,7 @@ GUIDES = [
               ('안 사도 되는 경우', '유료 관광지는 한 곳만 가거나, 해변·감천문화마을처럼 무료인 곳 위주라면.')])]),
   }},
   # ------------------------------------------------------------------ eSIM comparison
-  {'slug': 'busan-esim', 'area': 'gimhae-airport', 'src': [S_AIRALO, S_YESIM], 'aff': ['esim', 'yesim'], 'mod': '2026-12-16',
+  {'slug': 'busan-esim', 'area': 'gimhae-airport', 'src': [S_AIRALO, S_FUP, S_YESIM], 'aff': ['esim', 'yesim'], 'mod': '2026-12-16',
    'see': ['gimhae-airport-to-city', 'taxi'], 'tx': {
     'en': dict(
       title='Busan eSIM (2026): Airalo unlimited vs Yesim by the GB, compared by trip length — Wherebusan',
@@ -127,7 +129,7 @@ GUIDES = [
       h1='Busan eSIM: Airalo vs Yesim',
       lead='Short answer: for a short trip or heavy use, take Airalo unlimited. If you only need maps and messages, a small Yesim plan costs less. Prices are from each site, checked on 16 December 2026. They change, so confirm at checkout.',
       secs=[('How they differ', [
-              ('Airalo', 'Unlimited data, priced by the number of days: 3, 5, 7, 10, 15 or 30.'),
+              ('Airalo', 'Unlimited data, priced by the number of days: 3, 5, 7, 10, 15 or 30. After 3 GB in a day, speed drops to 1 Mbps until the 24-hour allowance resets (counted from activation). Maps, messages and browsing still work; video slows down.'),
               ('Yesim', 'A fixed amount of data (1, 10, 20 or 30 GB). Every plan is valid for 30 days.')]),
             ('Price by trip length', [
               ('3 days', 'Airalo unlimited €10.50 · Yesim 1 GB $2.75 or 10 GB $17.60.'),
@@ -135,7 +137,7 @@ GUIDES = [
               ('7 days', 'Airalo unlimited €21.00 · Yesim 10 GB $17.60 or 20 GB $25.63.'),
               ('Currencies', 'Airalo showed euros and Yesim showed US dollars, so compare both in your own currency at checkout.')]),
             ('Which to pick', [
-              ('Unlimited (Airalo)', 'You watch videos, share your hotspot, or do not want to think about data.'),
+              ('Unlimited (Airalo)', 'You want data that never runs out and use up to about 3 GB a day at full speed.'),
               ('By the GB (Yesim)', 'You mostly use maps, translation and messaging, or you stay more than a week and use little data.'),
               ('Set it up before you fly', 'Both are eSIMs for phones that support them. Install at home on Wi-Fi so data works when you land at Gimhae.')])]),
     'zh-TW': dict(
@@ -144,7 +146,7 @@ GUIDES = [
       h1='釜山 eSIM：Airalo 還是 Yesim',
       lead='先說結論：短天數或用量大，選 Airalo 吃到飽；只用地圖和訊息的話，Yesim 小流量方案比較便宜。價格來自各家網站，2026 年 12 月 16 日確認。價格會變，結帳時請再確認。',
       secs=[('兩者差在哪', [
-              ('Airalo', '吃到飽，依天數計價：3、5、7、10、15、30 天。'),
+              ('Airalo', '吃到飽，依天數計價：3、5、7、10、15、30 天。一天用超過 3GB 後降速到 1Mbps，從啟用時間起每 24 小時重置。地圖、訊息、上網還能用，影片會變慢。'),
               ('Yesim', '固定流量（1、10、20、30 GB），每個方案效期都是 30 天。')]),
             ('依旅行天數比價格', [
               ('3 天', 'Airalo 吃到飽 €10.50 · Yesim 1 GB $2.75 或 10 GB $17.60。'),
@@ -152,7 +154,7 @@ GUIDES = [
               ('7 天', 'Airalo 吃到飽 €21.00 · Yesim 10 GB $17.60 或 20 GB $25.63。'),
               ('幣別', 'Airalo 顯示歐元、Yesim 顯示美元，結帳時請換成自己的幣別再比較。')]),
             ('怎麼選', [
-              ('吃到飽（Airalo）', '會看影片、開熱點分享，或不想管流量。'),
+              ('吃到飽（Airalo）', '想要網路不會用完，每天高速用到約 3GB 就夠。'),
               ('按流量（Yesim）', '主要用地圖、翻譯和訊息，或待超過一週但用量少。'),
               ('出發前先裝好', '兩家都是 eSIM，手機要支援。在家用 Wi-Fi 先裝好，降落金海機場就能上網。')])]),
     'ja': dict(
@@ -161,7 +163,7 @@ GUIDES = [
       h1='釜山のeSIM：AiraloかYesimか',
       lead='結論：短い旅行やたくさん使うならAiraloの無制限。地図とメッセージだけならYesimの小さいプランが安く済みます。料金は各社サイトで2026年12月16日に確認したものです。変わることがあるので購入時に確かめてください。',
       secs=[('違い', [
-              ('Airalo', 'データ無制限で、日数で料金が決まります：3・5・7・10・15・30日。'),
+              ('Airalo', 'データ無制限で、日数で料金が決まります：3・5・7・10・15・30日。1日3GBを超えると、有効化した時刻から数えて24時間ごとのリセットまで1Mbpsに落ちます。地図・メッセージ・ネット検索は使えますが、動画は遅くなります。'),
               ('Yesim', '決まったデータ量（1・10・20・30GB）。どのプランも有効期間30日。')]),
             ('旅行日数で比べる', [
               ('3日', 'Airalo 無制限 €10.50 · Yesim 1GB $2.75 または 10GB $17.60。'),
@@ -169,7 +171,7 @@ GUIDES = [
               ('7日', 'Airalo 無制限 €21.00 · Yesim 10GB $17.60 または 20GB $25.63。'),
               ('通貨', 'Airaloはユーロ、Yesimは米ドルで表示されていたので、購入時に自分の通貨で比べてください。')]),
             ('どちらを選ぶ？', [
-              ('無制限（Airalo）', '動画を見る、テザリングする、データ量を気にしたくない人に。'),
+              ('無制限（Airalo）', 'データが切れる心配をしたくなくて、高速は1日3GBほどで足りる人に。'),
               ('データ量（Yesim）', '地図・翻訳・メッセージが中心の人や、1週間以上でもあまり使わない人に。'),
               ('出発前に設定', 'どちらもeSIM対応のスマホで使えます。自宅のWi-Fiで入れておけば、金海空港に着いてすぐ使えます。')])]),
     'ko': dict(
@@ -178,7 +180,7 @@ GUIDES = [
       h1='부산 eSIM: Airalo vs Yesim',
       lead='결론: 짧은 여행이거나 데이터를 많이 쓰면 Airalo 무제한, 지도·메신저 정도만 쓰면 Yesim 소용량이 더 싸요. 가격은 각 사이트에서 2026년 12월 16일에 확인했어요. 바뀔 수 있으니 결제할 때 다시 확인하세요.',
       secs=[('차이점', [
-              ('Airalo', '데이터 무제한, 일수로 가격이 정해져요: 3·5·7·10·15·30일.'),
+              ('Airalo', '데이터 무제한, 일수로 가격이 정해져요: 3·5·7·10·15·30일. 하루 3GB를 넘기면 1Mbps로 느려지고, 활성화 시점부터 24시간마다 다시 풀려요. 지도·메신저·검색은 되지만 영상은 느려져요.'),
               ('Yesim', '정해진 용량(1·10·20·30GB). 모든 요금제 기간은 30일.')]),
             ('여행 기간별 가격', [
               ('3일', 'Airalo 무제한 €10.50 · Yesim 1GB $2.75 또는 10GB $17.60.'),
@@ -186,7 +188,7 @@ GUIDES = [
               ('7일', 'Airalo 무제한 €21.00 · Yesim 10GB $17.60 또는 20GB $25.63.'),
               ('통화', 'Airalo는 유로, Yesim은 달러로 나와서, 결제할 때 내 통화로 바꿔서 비교하세요.')]),
             ('뭘 고를까', [
-              ('무제한 (Airalo)', '영상 보거나 핫스팟 켜거나, 데이터 신경 쓰기 싫은 사람.'),
+              ('무제한 (Airalo)', '데이터가 끊길 걱정 없이 쓰고 싶고, 고속은 하루 3GB 정도면 되는 사람.'),
               ('용량제 (Yesim)', '지도·번역·메신저 위주거나, 일주일 넘게 있어도 데이터를 적게 쓰는 사람.'),
               ('출국 전에 설치', '둘 다 eSIM 지원 폰에서 써요. 집 와이파이로 미리 깔아두면 김해공항 내리자마자 돼요.')])]),
   }},
