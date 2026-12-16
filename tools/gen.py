@@ -293,12 +293,14 @@ def main():
                 extra += (f'<a class="row" href="{PASSURL[lang]}" target="_blank" rel="noopener sponsored"><span class="rt"><b>{e(pn)} <span class="chip">{e(SPON[lang])}</span></b><small>{e(pd)}</small></span><span class="chev"></span></a>')
             for k in g.get('aff', []):
                 extra += aff_row(lang, k)
+            for sg in g.get('see', []):
+                extra += f'<a class="row" href="/{sl}/guide/{sg}/"><span class="rt"><b>{e(guides.NAMES[sg][lang])}</b><small>{e(guides.SEE_H[lang])}</small></span><span class="chev"></span></a>'
             an = AREAS[g['area']][1][lang]
             extra += f'<a class="row" href="/{sl}/{g["area"]}/"><span class="rt"><b>{e(guides.NEAR[lang].format(a=an))}</b></span><span class="chev"></span></a>'
             body += f'<div class="list"><div class="rows">{extra}</div>' + (f'<p class="note">{e(AFF[lang])}</p>' if g.get('pass') or g.get('aff') else '') + '</div>'
             src = '<br>'.join(f'<a href="{u}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in g['src'])
             body += f'<p class="note">{e(guides.UPD[lang])}<br>{e(guides.SRC[lang])}:<br>{src}</p>' + area_links(lang)
-            ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': gx['h1'], 'inLanguage': HREFLANG[lang], 'dateModified': '2026-12-11',
+            ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': gx['h1'], 'inLanguage': HREFLANG[lang], 'dateModified': g.get('mod', '2026-12-11'),
                   'description': gx['desc']}
             page(f'{sl}/guide/{g["slug"]}', lang, head(lang, gx['title'], gx['desc'], url, f'guide/{g["slug"]}/', ld), {'lang': lang, 'doc': 1, 'path': f'guide/{g["slug"]}/', 'near': g['area']}, body)
             urls.append(url)
