@@ -12,3 +12,5 @@ jobs:
           cd data && python3 merge.py && mv toilets_compact.json ../toilets.json && cd ..
           python3 tools/gen.py
           git diff --exit-code --stat -- . ':!sitemap.xml' || (echo "::error::Run data/merge.py and tools/gen.py and commit the result"; exit 1)
+      - name: Data and site audit
+        run: python3 tools/audit.py
