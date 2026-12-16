@@ -5,15 +5,22 @@ geo = {r['a']: (r['lat'], r['lng']) for r in json.load(open('geo.json', encoding
 TYPE = {'공중화장실': 0, '개방화장실': 1, '간이화장실': 2, '이동화장실': 3}
 
 
+def clean(a):
+    return (a or '').split(',')[0].split('(')[0].strip().replace('부산광역시 ', '')
+
+
 def key(x):
-    a = (x['road'] or x['jibun']).split(',')[0].split('(')[0].strip()
-    return a.replace('부산광역시 ', '')
+    # A road address cut off at the district or street ("연제구", "새벽해안시장길") geocodes to one
+    # shared point for every row, so fall back to the lot address, which always has a number.
+    r = clean(x['road'])
+    return r if re.search(r'\d', r) else clean(x['jibun'])
 
 
 def hours(x):
-    if x['hours'] == '상시' or '24시간' in (x['hoursDetail'] or ''):
+    det = (x['hoursDetail'] or '').strip()
+    if x['hours'] == '상시' or '24시간' in det or (det.startswith('상시') and '불가' not in det):
         return '24'
-    m = re.search(r'(\d{1,2}):?(\d{2})?\s*[~\-]\s*(\d{1,2}):?(\d{2})?', x['hoursDetail'] or '')
+    m = re.search(r'(\d{1,2}):?(\d{2})?\s*[~\-∼～〜]\s*(\d{1,2}):?(\d{2})?', det)
     if m:
         return f"{int(m[1]):02d}:{m[2] or '00'}-{int(m[3]):02d}:{m[4] or '00'}"
     return ''
