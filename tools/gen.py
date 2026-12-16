@@ -128,6 +128,24 @@ def area_links(lang):
             f'<div class="list"><div class="sh"><h2>{e(tx["areas"])}</h2></div><nav class="rows">{_fold(lang, rows)}</nav></div>')
 
 
+AFF = {'ko': '일부 링크는 제휴 링크예요. 링크로 구매하면 Wherebusan에 수수료가 들어가고, 가격은 똑같아요.',
+       'zh-TW': '部分連結為合作連結。透過連結購買，Wherebusan 會獲得佣金，價格不變。',
+       'ja': '一部はアフィリエイトリンクです。リンクから購入すると Wherebusan に手数料が入りますが、価格は変わりません。',
+       'en': 'Some links are affiliate links. If you buy through them, Wherebusan earns a commission at no extra cost to you.'}
+SPON = {'ko': '제휴', 'zh-TW': '合作', 'ja': 'PR', 'en': 'Sponsored'}
+
+def aff_row(lang, k):
+    au, at = guides.AFFS[k]
+    au = au[lang] if isinstance(au, dict) else au
+    n, d = at[lang]
+    return (f'<a class="row" href="{au}" target="_blank" rel="noopener sponsored"><span class="rt"><b>{e(n)} <span class="chip">{e(SPON[lang])}</span></b>'
+            f'<small>{e(d)}</small></span><span class="chev"></span></a>')
+
+
+
+HOTEL_AREAS = {'haeundae', 'seomyeon', 'busan-station', 'nampo', 'gwangalli', 'jagalchi', 'centum'}
+
+
 def main():
     src = (ROOT / 'tools/index.src.html').read_text(encoding='utf-8')
     icons = json.loads((ROOT / 'tools/icons.json').read_text())
@@ -195,7 +213,10 @@ def main():
                   'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': p} for i, p in enumerate(places)]}
             seo = (f'<div class="list"><div class="sh"><h1 class="h1">{e(tx["h1"].format(a=a))}</h1></div>'
                    f'<p class="note">{e(AIRNOTE[lang] if k == "gimhae-airport" else tx["intro"].format(a=a, n=n, m=m))}</p>'
-                   f'<div class="sh"><h2>{e(tx["list"])}</h2></div><div class="rows">{"".join(rows)}</div></div>' + area_links(lang))
+                   f'<div class="sh"><h2>{e(tx["list"])}</h2></div><div class="rows">{"".join(rows)}</div></div>'
+                   # Lodging link sits below the toilet list, never above it.
+                   + (f'<div class="list"><div class="rows">{aff_row(lang, "hotel")}</div><p class="note">{e(AFF[lang])}</p></div>' if k in HOTEL_AREAS else '')
+                   + area_links(lang))
             page(f'{sl}/{k}', lang, head(lang, title, desc, url, f'{k}/', ld), {'lang': lang, 'area': k}, seo)
             urls.append(url)
 
@@ -258,10 +279,6 @@ def main():
 
     PASSURL = {'ko': 'https://klook.tpx.lt/cR3NOdLu', 'ja': 'https://klook.tpx.lt/WiqhK4WL',
                'en': 'https://klook.tpx.lt/N9gy1HSR', 'zh-TW': 'https://kkday.tpx.lt/NXOuvXYZ'}
-    AFF = {'ko': '일부 링크는 제휴 링크예요. 링크로 구매하면 Wherebusan에 수수료가 들어가고, 가격은 똑같아요.',
-           'zh-TW': '部分連結為合作連結。透過連結購買，Wherebusan 會獲得佣金，價格不變。',
-           'ja': '一部はアフィリエイトリンクです。リンクから購入すると Wherebusan に手数料が入りますが、価格は変わりません。',
-           'en': 'Some links are affiliate links. If you buy through them, Wherebusan earns a commission at no extra cost to you.'}
     for g in guides.GUIDES:
         for lang in LANGS:
             gx, sl = g['tx'][lang], SLUG[lang]
@@ -273,11 +290,9 @@ def main():
             extra = ''
             if g.get('pass'):
                 pn, pd = guides.PASS[lang]
-                extra += (f'<a class="row" href="{PASSURL[lang]}" target="_blank" rel="noopener sponsored"><span class="rt"><b>{e(pn)}</b><small>{e(pd)}</small></span><span class="chev"></span></a>')
+                extra += (f'<a class="row" href="{PASSURL[lang]}" target="_blank" rel="noopener sponsored"><span class="rt"><b>{e(pn)} <span class="chip">{e(SPON[lang])}</span></b><small>{e(pd)}</small></span><span class="chev"></span></a>')
             for k in g.get('aff', []):
-                au, at = guides.AFFS[k]
-                n, d = at[lang]
-                extra += f'<a class="row" href="{au}" target="_blank" rel="noopener sponsored"><span class="rt"><b>{e(n)}</b><small>{e(d)}</small></span><span class="chev"></span></a>'
+                extra += aff_row(lang, k)
             an = AREAS[g['area']][1][lang]
             extra += f'<a class="row" href="/{sl}/{g["area"]}/"><span class="rt"><b>{e(guides.NEAR[lang].format(a=an))}</b></span><span class="chev"></span></a>'
             body += f'<div class="list"><div class="rows">{extra}</div>' + (f'<p class="note">{e(AFF[lang])}</p>' if g.get('pass') or g.get('aff') else '') + '</div>'
