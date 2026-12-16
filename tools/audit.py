@@ -1,0 +1,125 @@
+"""Data/site audit checks for CI (see REVIEW.md layer 1).
+
+Run from the repo root:  python3 tools/audit.py
+Exits non-zero when a check fails. Known, accepted issues are warnings.
+"""
+import ast
+import collections
+import csv
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+errors, warnings = [], []
+
+
+def clean(a):
+    return (a or '').split(',')[0].split('(')[0].strip().replace('부산광역시 ', '')
+
+
+def key(x):  # same rule as data/merge.py
+    r = clean(x['road'])
+    return r if re.search(r'\d', r) else clean(x['jibun'])
+
+
+src = json.load(open(ROOT / 'data/busan_toilets_k.json', encoding='utf-8'))
+geo = {r['a']: (r['lat'], r['lng']) for r in json.load(open(ROOT / 'data/geo.json', encoding='utf-8')) if r.get('lat')}
+site = json.load(open(ROOT / 'toilets.json', encoding='utf-8'))
+
+# Manual terminal points live in merge.py; read them without running it.
+manual = {}
+for node in ast.parse(open(ROOT / 'data/merge.py', encoding='utf-8').read()).body:
+    if isinstance(node, ast.Assign) and getattr(node.targets[0], 'id', '') == 'MANUAL':
+        manual = ast.literal_eval(node.value)
+
+kept, dropped, seen = [], [], set()
+for x in src:
+    g = manual.get(x['id']) or geo.get(key(x))
+    if not g:
+        dropped.append(x)
+        continue
+    lat, lng = round(g[0], 5), round(g[1], 5)
+    if (lat, lng, x['name']) in seen:
+        continue
+    seen.add((lat, lng, x['name']))
+    kept.append((lat, lng, x))
+
+# 1. Displayed count matches source minus unresolved minus duplicates.
+if len(site) != len(kept):
+    errors.append(f'toilets.json has {len(site)} rows, source/geo imply {len(kept)}')
+if len(site) < 2500:
+    errors.append(f'only {len(site)} toilets shown but copy claims 2,500+')
+
+# 2. unresolved.csv lists exactly the rows dropped for missing coordinates.
+unres = list(csv.DictReader(open(ROOT / 'data/unresolved.csv', encoding='utf-8-sig')))
+if {r['id'] for r in unres} != {x['id'] for x in dropped}:
+    errors.append(f'unresolved.csv has {len(unres)} rows, actual dropped rows {len(dropped)} (ids differ)')
+
+# 3. No kept row geocoded from an address without a number (district/street
+#    only addresses cluster every row on one shared point).
+coarse = [x['name'] for _, _, x in kept if not re.search(r'\d', key(x))]
+if coarse:
+    errors.append(f'{len(coarse)} rows geocoded from a numberless address: {coarse[:5]}')
+
+# 4. Coordinate clusters: different districts on one point is an error;
+#    different addresses in one district (station/underground mall
+#    representative points) is a known warning.
+groups = collections.defaultdict(list)
+for lat, lng, x in kept:
+    groups[(lat, lng)].append(x)
+multi = 0
+for (lat, lng), rows in groups.items():
+    addrs = {re.sub(r'\s+', '', key(x)) for x in rows}
+    if len(rows) > 1 and len(addrs) > 1:
+        multi += 1
+        districts = {re.sub(r'부산광역\s*시?', '', key(x)).split()[0] for x in rows}
+        if len(districts) > 1:
+            errors.append(f'coord {lat},{lng} mixes districts {districts}: {[x["name"] for x in rows][:5]}')
+if multi:
+    warnings.append(f'{multi} coord groups share a point across different addresses (known: station/mall points)')
+
+# 5. Hours: parseable source detail must not end up empty on the site, site
+#    format must be valid, and a closed window must not become opening hours.
+site_by_name = {}
+for s in site:
+    site_by_name.setdefault(s[2], []).append(s[4])
+for _, _, x in kept:
+    det = (x['hoursDetail'] or '').strip()
+    shown = site_by_name.get(x['name'], [''])[0]
+    parseable = det.startswith('상시') and '불가' not in det or re.search(r'\d{1,2}:\d{2}\s*[~\-∼～〜]\s*\d{1,2}:\d{2}', det)
+    if parseable and not shown and '불가' not in det and '미개방' not in det:
+        errors.append(f'hours parseable but empty on site: {x["name"]} ({det})')
+    if '개방불가' in det and shown and shown != '24':
+        m = re.search(r'(\d{1,2}):(\d{2})\s*[~\-∼～〜]\s*(\d{1,2}):(\d{2})', det)
+        if m and shown == f'{int(m[1]):02d}:{m[2]}-{int(m[3]):02d}:{m[4]}':
+            errors.append(f'closed window shown as opening hours: {x["name"]} ({det} -> {shown})')
+for s in site:
+    if s[4] and s[4] != '24' and not re.fullmatch(r'\d{2}:\d{2}-\d{2}:\d{2}', s[4]):
+        errors.append(f'invalid hours format: {s[2]} ({s[4]})')
+    if not (34.85 < s[0] < 35.45 and 128.7 < s[1] < 129.35):
+        errors.append(f'coord outside Busan: {s[2]} ({s[0]},{s[1]})')
+
+# 6. Internal links and sitemap targets exist.
+for p in ROOT.rglob('*.html'):
+    if '.git' in p.parts or 'tools' in p.parts:
+        continue
+    for href in re.findall(r'href="(/[^"#]*)"', p.read_text(encoding='utf-8', errors='ignore')):
+        if '${' in href:
+            continue
+        f = ROOT / href.split('?')[0].lstrip('/')
+        if href != '/' and not (f.is_file() or (f / 'index.html').is_file()):
+            errors.append(f'broken internal link {href} in {p.relative_to(ROOT)}')
+for url in re.findall(r'<loc>https://wherebusan\.pages\.dev([^<]*)</loc>', open(ROOT / 'sitemap.xml', encoding='utf-8').read()):
+    if url != '/' and not (ROOT / url.lstrip('/') / 'index.html').is_file():
+        errors.append(f'sitemap target missing: {url}')
+
+for w in warnings:
+    print(f'warning: {w}')
+print(f'audit: {len(site)} shown, {len(dropped)} unresolved, {sum(1 for s in site if not s[4])} without hours')
+if errors:
+    for e in errors[:30]:
+        print(f'::error::{e}')
+    sys.exit(1)
+print('audit: all checks passed')
