@@ -1,7 +1,15 @@
 import { count } from '../_middleware.js';
-// Affiliate click beacon: POST /api/hit?a=<host><path>, e.g. klook.tpx.lt/zdn3eHQb. Stored as path "aff:<host><path>".
+import AFF from './_affmap.js';
+// Affiliate click beacon: POST /api/hit?a=<host><path>&p=<page path>.
+// Only links listed in _affmap.js (generated from the site's own affiliate links) are counted, so made-up values can't pad the report.
+// Stored as path "aff:<link>@<page>", e.g. "aff:yesim.tpx.lt/X3bNYSlq@/en/guide/busan-esim/".
+const PAGE = /^\/((en|zh-tw|ja|ko)\/([a-z0-9-]+\/){0,2})?$/;
 export async function onRequestPost({ request, env, waitUntil }) {
-  const a = (new URL(request.url).searchParams.get('a') || '').replace(/[^a-z0-9./_-]/gi, '').slice(0, 80);
-  if (a) waitUntil(count(env, 'aff:' + a, request.cf && request.cf.country));
+  const q = new URL(request.url).searchParams;
+  const a = q.get('a') || '';
+  if (!Object.prototype.hasOwnProperty.call(AFF, a)) return new Response(null, { status: 204 });
+  const raw = (q.get('p') || '').slice(0, 80);
+  const p = PAGE.test(raw) ? raw : '?';
+  waitUntil(count(env, 'aff:' + a + '@' + p, request.cf && request.cf.country));
   return new Response(null, { status: 204 });
 }

@@ -1,4 +1,22 @@
 import AFF from './_affmap.js';
+
+// aff rows: "link@page" (since 12-18), or older "link" / "host" without a page.
+function affLine(rows, total) {
+  if (!total) return '제휴 클릭 0회';
+  const byLink = {}, byPair = [];
+  let old = 0;
+  for (const r of rows) {
+    const [link, page] = r.a.split('@');
+    if (!(link in AFF)) { old += r.n; continue; }  // host-only rows from before 12-17
+    byLink[AFF[link]] = (byLink[AFF[link]] || 0) + r.n;
+    if (page) byPair.push([`${AFF[link]} ← ${page}`, r.n]);
+  }
+  const top = (o, k) => o.sort((x, y) => y[1] - x[1]).slice(0, k).map(([a, n]) => `${a} ${n}`);
+  const out = [`제휴 클릭 ${total}회` + (Object.keys(byLink).length ? ' (' + top(Object.entries(byLink), 6).join(', ') + ')' : '')];
+  if (byPair.length) out.push('  어디서 눌렸나: ' + top(byPair, 5).join(', '));
+  if (old) out.push(`  구 방식(호스트만, 링크 구분 없음) ${old}`);
+  return out.join('\n');
+}
 import { tg } from './_tg.js';
 // Weekly summary to the operator's Telegram. Triggered by GitHub Actions every Monday; sends at most once per 2 days.
 const ago = d => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
@@ -50,7 +68,7 @@ export async function onRequestGet({ env }) {
     `사람 방문 ${n}회 (지난주 ${p}회) · 걸러낸 봇 ${bots.results[0].n}회`,
     cc.results.length ? '국가: ' + cc.results.map(r => `${r.cc} ${pct(r.n)}`).join(', ') : '',
     pages.results.length ? '많이 본 페이지:\n' + pages.results.map(r => `  ${r.path} ${r.n}`).join('\n') : '',
-    `제휴 클릭 ${affN}회` + (aff.results.length ? ' (' + aff.results.map(r => `${AFF[r.a] || r.a} ${r.n}`).join(', ') + ')' : ''),
+    affLine(aff.results, affN),
     `하트 ${hearts} · 평가 ${rates} · 알림 신청 ${subs} (누적 ${subsAll})`,
     t ? (t.err ? `Travelpayouts 조회 실패: ${t.err}` : `Travelpayouts 잔고 $${t.bal} · 이번 주 +$${t.week} (${t.n}건)`) : 'Travelpayouts: 토큰 미등록',
     '서치콘솔: https://search.google.com/search-console?resource_id=https://wherebusan.pages.dev/',
