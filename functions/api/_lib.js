@@ -15,4 +15,12 @@ export async function ensure(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS votes (spot INTEGER NOT NULL, who TEXT NOT NULL, v INTEGER NOT NULL, PRIMARY KEY (spot, who))'),
     db.prepare('CREATE INDEX IF NOT EXISTS spots_who ON spots (who, created)'),
   ]);
+  // ok: 0 = waiting for the operator, 1 = shown, -1 = rejected. Rows from before review existed were already public, so they default to 1.
+  try { await db.prepare('ALTER TABLE spots ADD COLUMN ok INTEGER NOT NULL DEFAULT 1').run(); } catch (e) { /* column exists */ }
+}
+// Signed approve/reject links for the operator's Telegram alert. Key = the bot token (a secret only the server has).
+export async function sig(env, id, a) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode('mod|' + (env.TG_TOKEN || '').trim()), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const b = await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(id + ':' + a));
+  return [...new Uint8Array(b)].slice(0, 16).map(x => x.toString(16).padStart(2, '0')).join('');
 }

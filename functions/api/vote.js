@@ -8,7 +8,7 @@ export async function onRequestPost({ request, env }) {
   const id = Number(b.id), v = b.v === -1 ? -1 : 1;
   if (!Number.isInteger(id)) return json({ error: 'id' }, 400);
   const { h } = await who(request);
-  const s = await env.DB.prepare('SELECT who FROM spots WHERE id = ?').bind(id).first();
+  const s = await env.DB.prepare('SELECT who FROM spots WHERE id = ? AND ok = 1').bind(id).first();
   if (!s) return json({ error: 'missing' }, 404);
   if (s.who === h) return json({ ok: true, own: true });
   const r = await env.DB.prepare('INSERT OR IGNORE INTO votes (spot, who, v) VALUES (?, ?, ?)').bind(id, h, v).run();
