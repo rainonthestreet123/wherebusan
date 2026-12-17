@@ -6,7 +6,7 @@ Break-even sums are plain addition of the listed adult prices; keep them in step
 
 S_VBP = ('Visit Busan Pass official site: pass prices (checked 2026-12-16)', 'https://www.visitbusanpass.com/')
 S_VBPA = ('Visit Busan Pass official site: attraction pages and regular prices (checked 2026-12-16)', 'https://www.visitbusanpass.com/attractions')
-S_BUSAN = ('Busan City: Visit Busan Pass types and validity', 'https://www.busan.go.kr/eng/bsnews01/1610727')
+S_BUSAN = ('Busan City notice (16 Feb 2024): Visit Busan Pass types and BIG3/BIG5 validity', 'https://www.busan.go.kr/eng/bsnews01/1610727')
 S_FUP = ('Airalo: unlimited data plans fair use policy (checked 2026-12-16)', 'https://www.airalo.com/ko/m/resources/unlimited-data-plans-fair-use-policy')
 S_AIRALO = ('Airalo: South Korea eSIM plans (checked 2026-12-16)', 'https://www.airalo.com/south-korea-esim')
 S_YESIM = ('Yesim: South Korea eSIM plans (checked 2026-12-16)', 'https://yesim.app/country/south-korea/')
@@ -24,7 +24,7 @@ GUIDES = [
               ('24H: ₩55,000', 'Free entry to the included attractions for 24 hours, counted from your first attraction.'),
               ('48H: ₩85,000', 'The same, for 48 hours.'),
               ('BIG3: ₩45,000', 'Choose 3 attractions: 1 from the Purple group and 2 from the Blue group.'),
-              ('BIG5: ₩65,000', 'Choose 5 attractions: 2 Purple and 3 Blue. BIG3 and BIG5 stay valid for 180 days from the first day you use them.')]),
+              ('BIG5: ₩65,000', 'Choose 5 attractions: 2 Purple and 3 Blue. Busan City\'s February 2024 notice says BIG3 and BIG5 stay valid for 180 days from the first day you use them; check the current terms when you buy.')]),
             ('Regular adult prices of popular attractions', [
               ('Lotte World Adventure Busan (Purple)', '₩49,000 for a one-day ticket.'),
               ('Skyline Luge Busan (Purple)', '₩34,000 for 2 luge rides.'),
@@ -50,7 +50,7 @@ GUIDES = [
               ('24H：55,000 韓元', '從第一個景點入場起 24 小時內，合作景點免費入場。'),
               ('48H：85,000 韓元', '同上，48 小時。'),
               ('BIG3：45,000 韓元', '選 3 個景點：紫色組 1 個、藍色組 2 個。'),
-              ('BIG5：65,000 韓元', '選 5 個景點：紫色 2 個、藍色 3 個。BIG3 和 BIG5 從第一次使用那天起 180 天內有效。')]),
+              ('BIG5：65,000 韓元', '選 5 個景點：紫色 2 個、藍色 3 個。根據釜山市 2024 年 2 月公告，BIG3 和 BIG5 從第一次使用那天起 180 天內有效；購買時請再確認最新條款。')]),
             ('熱門景點的成人原價', [
               ('樂天世界釜山（紫色）', '一日券 49,000 韓元。'),
               ('Skyline Luge 釜山斜坡滑車（紫色）', '滑車 2 次 34,000 韓元。'),
@@ -76,7 +76,7 @@ GUIDES = [
               ('24H：55,000ウォン', '最初のスポットに入った時から24時間、対象スポットに無料で入れます。'),
               ('48H：85,000ウォン', '同じく48時間。'),
               ('BIG3：45,000ウォン', 'スポットを3か所選びます：パープル1か所、ブルー2か所。'),
-              ('BIG5：65,000ウォン', '5か所選びます：パープル2か所、ブルー3か所。BIG3・BIG5は初めて使った日から180日間有効です。')]),
+              ('BIG5：65,000ウォン', '5か所選びます：パープル2か所、ブルー3か所。釜山市の2024年2月の告知では、BIG3・BIG5は初めて使った日から180日間有効です。購入時に最新の条件も確認してください。')]),
             ('人気スポットの大人通常料金', [
               ('ロッテワールド釜山（パープル）', '1日券 49,000ウォン。'),
               ('スカイラインリュージュ釜山（パープル）', 'リュージュ2回 34,000ウォン。'),
@@ -102,7 +102,7 @@ GUIDES = [
               ('24H: 55,000원', '첫 관광지 입장부터 24시간 동안 제휴 관광지 무료 입장.'),
               ('48H: 85,000원', '같은 조건으로 48시간.'),
               ('BIG3: 45,000원', '관광지 3곳 선택: 보라색 1곳, 파란색 2곳.'),
-              ('BIG5: 65,000원', '5곳 선택: 보라색 2곳, 파란색 3곳. BIG3·BIG5는 처음 쓴 날부터 180일 동안 유효해요.')]),
+              ('BIG5: 65,000원', '5곳 선택: 보라색 2곳, 파란색 3곳. 부산시 2024년 2월 공지 기준으로 BIG3·BIG5는 처음 쓴 날부터 180일 동안 유효해요. 살 때 최신 조건도 확인하세요.')]),
             ('인기 관광지 성인 정가', [
               ('롯데월드 어드벤처 부산 (보라색)', '1일 이용권 49,000원.'),
               ('스카이라인 루지 부산 (보라색)', '루지 2회 34,000원.'),
