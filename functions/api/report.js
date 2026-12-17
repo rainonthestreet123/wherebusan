@@ -60,6 +60,11 @@ export async function onRequestGet({ env }) {
   const rates = await one("SELECT COUNT(*) c FROM tags WHERE k <> 'heart' AND ts >= ?", since);
   const subs = await one('SELECT COUNT(*) c FROM subs WHERE ts >= ?', since);
   const subsAll = await one('SELECT COUNT(*) c FROM subs');
+  const spW = await one('SELECT COUNT(*) c FROM spots WHERE created >= ?', since);
+  const spAll = await one('SELECT COUNT(*) c FROM spots');
+  const spWait = await one('SELECT COUNT(*) c FROM spots WHERE ok = 0');
+  const spHid = await one('SELECT COUNT(*) c FROM spots WHERE ok = -1 OR no >= yes + 3');
+  const votes = await one('SELECT COUNT(*) c FROM votes');
   const affN = aff.results.reduce((s, r) => s + r.n, 0);
   const t = await tp(env);
   const pct = x => n ? Math.round(x / n * 100) + '%' : '0%';
@@ -70,6 +75,7 @@ export async function onRequestGet({ env }) {
     pages.results.length ? '많이 본 페이지:\n' + pages.results.map(r => `  ${r.path} ${r.n}`).join('\n') : '',
     affLine(aff.results, affN),
     `하트 ${hearts} · 평가 ${rates} · 알림 신청 ${subs} (누적 ${subsAll})`,
+    `제보 이번 주 ${spW} (누적 ${spAll}) · 검수 대기 ${spWait} · 숨김 ${spHid} · 투표 누적 ${votes}`,
     t ? (t.err ? `Travelpayouts 조회 실패: ${t.err}` : `Travelpayouts 잔고 $${t.bal} · 이번 주 +$${t.week} (${t.n}건)`) : 'Travelpayouts: 토큰 미등록',
     '서치콘솔: https://search.google.com/search-console?resource_id=https://wherebusan.pages.dev/',
   ].filter(Boolean);

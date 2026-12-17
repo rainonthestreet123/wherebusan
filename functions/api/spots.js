@@ -1,16 +1,16 @@
-import { tg } from './_tg.js';
-import { TYPES, inBusan, json, who, ensure } from './_lib.js';
+import { tgPhoto } from './_tg.js';
+import { TYPES, inBusan, json, who, ensure, sig } from './_lib.js';
 
 // GET /api/spots -> every visible reported spot (no photos)
 export async function onRequestGet({ env }) {
   await ensure(env.DB);
   // privacy: report photos are kept for 90 days only
   await env.DB.prepare('UPDATE spots SET photo = NULL WHERE photo IS NOT NULL AND created < ?').bind(Date.now() - 90 * 864e5).run();
-  const { results } = await env.DB.prepare('SELECT id, type, lat, lng, created, yes, no FROM spots WHERE no < yes + 3 ORDER BY id DESC LIMIT 5000').all();
+  const { results } = await env.DB.prepare('SELECT id, type, lat, lng, created, yes, no FROM spots WHERE ok = 1 AND no < yes + 3 ORDER BY id DESC LIMIT 5000').all();
   return json(results);
 }
 
-// POST /api/spots (multipart: type, lat, lng, photo) -> new unverified spot
+// POST /api/spots (multipart: type, lat, lng, photo) -> new spot, hidden until the operator approves it in Telegram
 export async function onRequestPost({ request, env, waitUntil }) {
   await ensure(env.DB);
   let f;
@@ -25,7 +25,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (n >= 10) return json({ error: 'limit' }, 429);
   // the same type already within ~15 m -> count it as a confirmation instead of a duplicate
   const d = 0.00015;
-  const dupRow = await env.DB.prepare('SELECT id, who FROM spots WHERE type = ? AND lat BETWEEN ? AND ? AND lng BETWEEN ? AND ? LIMIT 1').bind(type, lat - d, lat + d, lng - d, lng + d).first();
+  const dupRow = await env.DB.prepare('SELECT id, who FROM spots WHERE ok >= 0 AND type = ? AND lat BETWEEN ? AND ? AND lng BETWEEN ? AND ? LIMIT 1').bind(type, lat - d, lat + d, lng - d, lng + d).first();
   const dup = dupRow && dupRow.id;
   if (dup && dupRow.who === h) return json({ id: dup, merged: true, own: true });
   if (dup) {
@@ -34,7 +34,11 @@ export async function onRequestPost({ request, env, waitUntil }) {
     return json({ id: dup, merged: true });
   }
   const buf = await photo.arrayBuffer();
-  const r = await env.DB.prepare('INSERT INTO spots (type, lat, lng, photo, who, created) VALUES (?, ?, ?, ?, ?, ?)').bind(type, lat, lng, buf, h, Date.now()).run();
-  waitUntil(tg(env, `📍 새 제보: ${type}\nhttps://www.google.com/maps?q=${lat},${lng}`));
-  return json({ id: r.meta.last_row_id });
+  const r = await env.DB.prepare('INSERT INTO spots (type, lat, lng, photo, who, created, ok) VALUES (?, ?, ?, ?, ?, ?, 0)').bind(type, lat, lng, buf, h, Date.now()).run();
+  const id = r.meta.last_row_id, base = new URL(request.url).origin + '/api/mod?id=' + id;
+  const KO = { toilet: '화장실', bin: '쓰레기통', food: '맛집' };
+  waitUntil((async () => tgPhoto(env, buf, photo.type,
+    `📍 새 제보 #${id}: ${KO[type]} (검수 대기, 아직 안 보임)\n얼굴·번호판·간판 광고가 보이면 거절\nhttps://www.google.com/maps?q=${lat},${lng}`,
+    [[{ text: '✅ 공개', url: `${base}&a=ok&s=${await sig(env, id, 'ok')}` }, { text: '❌ 거절', url: `${base}&a=no&s=${await sig(env, id, 'no')}` }]]))());
+  return json({ id, pending: true });
 }
