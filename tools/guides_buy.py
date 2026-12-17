@@ -13,7 +13,7 @@ S_YESIM = ('Yesim: South Korea eSIM plans (checked 2026-12-16)', 'https://yesim.
 
 GUIDES = [
   # ------------------------------------------------------------------ Visit Busan Pass
-  {'slug': 'visit-busan-pass', 'area': 'haeundae', 'src': [S_VBP, S_VBPA, S_BUSAN], 'pass': True, 'mod': '2026-12-16',
+  {'slug': 'visit-busan-pass', 'area': 'haeundae', 'src': [S_VBP, S_VBPA, S_BUSAN], 'pass': True, 'mod': '2026-12-17',
    'see': ['transit-card', 'busan-esim'], 'tx': {
     'en': dict(
       title='Is the Visit Busan Pass worth it? (2026) Prices, break-even math and which pass to pick — Wherebusan',
@@ -121,7 +121,7 @@ GUIDES = [
               ('안 사도 되는 경우', '유료 관광지는 한 곳만 가거나, 해변·감천문화마을처럼 무료인 곳 위주라면.')])]),
   }},
   # ------------------------------------------------------------------ eSIM comparison
-  {'slug': 'busan-esim', 'area': 'gimhae-airport', 'src': [S_AIRALO, S_FUP, S_YESIM], 'aff': ['esim', 'yesim'], 'mod': '2026-12-16',
+  {'slug': 'busan-esim', 'area': 'gimhae-airport', 'src': [S_AIRALO, S_FUP, S_YESIM], 'aff': ['esim', 'yesim'], 'mod': '2026-12-17',
    'see': ['gimhae-airport-to-city', 'taxi'], 'tx': {
     'en': dict(
       title='Busan eSIM (2026): Airalo unlimited vs Yesim by the GB, compared by trip length — Wherebusan',

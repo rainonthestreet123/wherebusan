@@ -153,6 +153,7 @@ def main():
     areas_js = json.dumps({k: {'c': c, 'n': n} for k, (c, n) in AREAS.items()}, ensure_ascii=False)
     base = src.replace('__SETS__', json.dumps(icons)).replace('__AREAS__', areas_js)
     urls = []
+    lastmod = {}  # only pages with a known content date get <lastmod>
 
     def page(path, lang, headhtml, wb, seo, fname='index.html', top=''):
         fl = lang if lang in px.FOOT else 'en'
@@ -314,6 +315,7 @@ def main():
                   'description': gx['desc']}
             page(f'{sl}/guide/{g["slug"]}', lang, head(lang, gx['title'], gx['desc'], url, f'guide/{g["slug"]}/', ld), {'lang': lang, 'doc': 1, 'path': f'guide/{g["slug"]}/', 'near': g['area']}, body)
             urls.append(url)
+            lastmod[url] = g.get('mod', '2026-12-11')
 
     for lang in LANGS:
         sl, cx = SLUG[lang], px.CONTACT[lang]
@@ -343,7 +345,6 @@ def main():
          f'<div class="list"><div class="sh"><h1 class="h1">Page not found · 找不到頁面 · ページが見つかりません · 페이지를 찾을 수 없어요</h1></div></div>' + area_links('en'), '404.html')
 
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    today = __import__('datetime').date.today().isoformat()
     for u in urls:
         alts = ''
         for l in LANGS:
@@ -353,7 +354,8 @@ def main():
                 alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{HREFLANG[x]}" href="{BASE}/{SLUG[x]}/{tail}"/>' for x in LANGS)
                 alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/en/{tail}"/>'
                 break
-        sm.append(f'<url><loc>{u}</loc><lastmod>{today}</lastmod>{alts}</url>')
+        lm = f'<lastmod>{lastmod[u]}</lastmod>' if u in lastmod else ''  # no run-date stamps: Google ignores lastmod that changes every build
+        sm.append(f'<url><loc>{u}</loc>{lm}{alts}</url>')
     sm.append('</urlset>')
     (ROOT / 'sitemap.xml').write_text('\n'.join(sm) + '\n')
     (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
