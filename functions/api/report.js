@@ -1,3 +1,4 @@
+import AFF from './_affmap.js';
 import { tg } from './_tg.js';
 // Weekly summary to the operator's Telegram. Triggered by GitHub Actions every Monday; sends at most once per 2 days.
 const ago = d => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
@@ -49,7 +50,7 @@ export async function onRequestGet({ env }) {
     `사람 방문 ${n}회 (지난주 ${p}회) · 걸러낸 봇 ${bots.results[0].n}회`,
     cc.results.length ? '국가: ' + cc.results.map(r => `${r.cc} ${pct(r.n)}`).join(', ') : '',
     pages.results.length ? '많이 본 페이지:\n' + pages.results.map(r => `  ${r.path} ${r.n}`).join('\n') : '',
-    `제휴 클릭 ${affN}회` + (aff.results.length ? ' (' + aff.results.map(r => `${r.a} ${r.n}`).join(', ') + ')' : ''),
+    `제휴 클릭 ${affN}회` + (aff.results.length ? ' (' + aff.results.map(r => `${AFF[r.a] || r.a} ${r.n}`).join(', ') + ')' : ''),
     `하트 ${hearts} · 평가 ${rates} · 알림 신청 ${subs} (누적 ${subsAll})`,
     t ? (t.err ? `Travelpayouts 조회 실패: ${t.err}` : `Travelpayouts 잔고 $${t.bal} · 이번 주 +$${t.week} (${t.n}건)`) : 'Travelpayouts: 토큰 미등록',
     '서치콘솔: https://search.google.com/search-console?resource_id=https://wherebusan.pages.dev/',

@@ -127,7 +127,7 @@ GUIDES = [
       title='Busan eSIM (2026): Airalo unlimited vs Yesim by the GB, compared by trip length — Wherebusan',
       desc='Airalo sells unlimited South Korea data by the day; Yesim sells fixed GB valid for 30 days. Prices side by side for 3, 5 and 7-day trips, checked December 2026.',
       h1='Busan eSIM: Airalo vs Yesim',
-      lead='Short answer: for a short trip or heavy use, take Airalo unlimited. If you only need maps and messages, a small Yesim plan costs less. Prices are from each site, checked on 16 December 2026. They change, so confirm at checkout.',
+      lead='Short answer: if you want data that never runs out, take Airalo unlimited (full speed up to 3 GB a day). If you only need maps and messages, a small Yesim plan costs less. Prices are from each site, checked on 16 December 2026. They change, so confirm at checkout.',
       secs=[('How they differ', [
               ('Airalo', 'Unlimited data, priced by the number of days: 3, 5, 7, 10, 15 or 30. After 3 GB in a day, speed drops to 1 Mbps until the 24-hour allowance resets (counted from activation). Maps, messages and browsing still work; video slows down.'),
               ('Yesim', 'A fixed amount of data (1, 10, 20 or 30 GB). Every plan is valid for 30 days.')]),
@@ -144,7 +144,7 @@ GUIDES = [
       title='釜山 eSIM（2026）：Airalo 吃到飽 vs Yesim 按流量，依旅行天數比較｜Wherebusan',
       desc='Airalo 依天數賣韓國吃到飽網路，Yesim 賣固定 GB、效期 30 天。3、5、7 天行程的價格並排比較，2026 年 12 月確認。',
       h1='釜山 eSIM：Airalo 還是 Yesim',
-      lead='先說結論：短天數或用量大，選 Airalo 吃到飽；只用地圖和訊息的話，Yesim 小流量方案比較便宜。價格來自各家網站，2026 年 12 月 16 日確認。價格會變，結帳時請再確認。',
+      lead='先說結論：想要網路不會用完，選 Airalo 吃到飽（每天高速到 3GB）；只用地圖和訊息的話，Yesim 小流量方案比較便宜。價格來自各家網站，2026 年 12 月 16 日確認。價格會變，結帳時請再確認。',
       secs=[('兩者差在哪', [
               ('Airalo', '吃到飽，依天數計價：3、5、7、10、15、30 天。一天用超過 3GB 後降速到 1Mbps，從啟用時間起每 24 小時重置。地圖、訊息、上網還能用，影片會變慢。'),
               ('Yesim', '固定流量（1、10、20、30 GB），每個方案效期都是 30 天。')]),
@@ -161,7 +161,7 @@ GUIDES = [
       title='釜山のeSIM（2026）：Airaloの無制限とYesimのデータ量プランを日数別に比較｜Wherebusan',
       desc='Airaloは韓国の無制限データを日数で、Yesimは30日有効の固定GBで販売。3日・5日・7日の旅行で料金を並べて比べます（2026年12月確認）。',
       h1='釜山のeSIM：AiraloかYesimか',
-      lead='結論：短い旅行やたくさん使うならAiraloの無制限。地図とメッセージだけならYesimの小さいプランが安く済みます。料金は各社サイトで2026年12月16日に確認したものです。変わることがあるので購入時に確かめてください。',
+      lead='結論：データ切れを気にしたくないならAiraloの無制限（高速は1日3GBまで）。地図とメッセージだけならYesimの小さいプランが安く済みます。料金は各社サイトで2026年12月16日に確認したものです。変わることがあるので購入時に確かめてください。',
       secs=[('違い', [
               ('Airalo', 'データ無制限で、日数で料金が決まります：3・5・7・10・15・30日。1日3GBを超えると、有効化した時刻から数えて24時間ごとのリセットまで1Mbpsに落ちます。地図・メッセージ・ネット検索は使えますが、動画は遅くなります。'),
               ('Yesim', '決まったデータ量（1・10・20・30GB）。どのプランも有効期間30日。')]),
@@ -178,7 +178,7 @@ GUIDES = [
       title='부산 eSIM (2026): Airalo 무제한 vs Yesim 용량제, 여행 기간별 비교 — Wherebusan',
       desc='Airalo는 한국 무제한 데이터를 일수로, Yesim은 30일짜리 고정 용량으로 팔아요. 3·5·7일 여행 기준 가격을 나란히 비교했어요 (2026년 12월 확인).',
       h1='부산 eSIM: Airalo vs Yesim',
-      lead='결론: 짧은 여행이거나 데이터를 많이 쓰면 Airalo 무제한, 지도·메신저 정도만 쓰면 Yesim 소용량이 더 싸요. 가격은 각 사이트에서 2026년 12월 16일에 확인했어요. 바뀔 수 있으니 결제할 때 다시 확인하세요.',
+      lead='결론: 데이터 끊길 걱정 없이 쓰려면 Airalo 무제한(고속은 하루 3GB까지), 지도·메신저 정도만 쓰면 Yesim 소용량이 더 싸요. 가격은 각 사이트에서 2026년 12월 16일에 확인했어요. 바뀔 수 있으니 결제할 때 다시 확인하세요.',
       secs=[('차이점', [
               ('Airalo', '데이터 무제한, 일수로 가격이 정해져요: 3·5·7·10·15·30일. 하루 3GB를 넘기면 1Mbps로 느려지고, 활성화 시점부터 24시간마다 다시 풀려요. 지도·메신저·검색은 되지만 영상은 느려져요.'),
               ('Yesim', '정해진 용량(1·10·20·30GB). 모든 요금제 기간은 30일.')]),
