@@ -1,0 +1,30 @@
+name: IndexNow (tell Bing and others about changed pages)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'urls (default) | guides (only if every guide changed) | changed'
+        default: urls
+        required: true
+      urls:
+        description: 'mode=urls: one URL per line'
+        required: false
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Wait for production to serve this commit, then send URLs
+        env:
+          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'changed' }}
+          URLS: ${{ inputs.urls }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: python3 tools/indexnow.py

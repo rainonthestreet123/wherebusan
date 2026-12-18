@@ -13,6 +13,30 @@ function human(request) {
   return true;
 }
 
+// Where a human page view came from, as a category name only (never the full referrer URL).
+// 1) A recognised referrer host decides: exact registrable domain or its subdomain (google.example.com is NOT google).
+// 2) Only when there is no referrer at all, an exactly allowed utm_source tag is used (ChatGPT tags its links with
+//    utm_source=chatgpt.com and some apps strip the referrer). A real referrer always beats a conflicting tag.
+const HOSTS = [
+  ['chatgpt', ['chatgpt.com', 'chat.openai.com']], ['perplexity', ['perplexity.ai']], ['gemini', ['gemini.google.com']],
+  ['copilot', ['copilot.microsoft.com']], ['claude', ['claude.ai']],
+  ['google', ['google.com', 'google.co.kr', 'google.co.jp', 'google.com.tw', 'google.com.hk', 'google.co.uk', 'google.de', 'google.fr']],
+  ['bing', ['bing.com']], ['naver', ['naver.com']], ['yahoo', ['yahoo.co.jp', 'yahoo.com']], ['reddit', ['reddit.com']],
+];
+const TAGS = new Map([['chatgpt.com', 'chatgpt'], ['perplexity', 'perplexity'], ['perplexity.ai', 'perplexity'], ['copilot.com', 'copilot']]);
+const under = (host, d) => host === d || host.endsWith('.' + d);
+function classify(host) {
+  for (const [name, list] of HOSTS) if (list.some(d => under(host, d))) return name;  // order: gemini before google
+  return '';
+}
+function ref(request, u) {
+  let host = '';
+  try { host = new URL(request.headers.get('referer') || '').hostname.toLowerCase(); } catch (e) { /* none or malformed */ }
+  if (host === u.hostname) return '';                 // moving inside the site
+  if (host) return classify(host) || 'other';
+  return TAGS.get((u.searchParams.get('utm_source') || '').toLowerCase()) || '';
+}
+
 async function count(env, path, cc) {
   try {
     await env.DB.prepare('CREATE TABLE IF NOT EXISTS pv (day TEXT NOT NULL, path TEXT NOT NULL, cc TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, path, cc))').run();
@@ -26,8 +50,13 @@ export async function onRequest({ request, env, next, waitUntil }) {
   try {
     const u = new URL(request.url), p = u.pathname;
     const page = request.method === 'GET' && !p.startsWith('/api/') && (p.endsWith('/') || p.endsWith('.html'));
-    if (page && res.status === 200) waitUntil(count(env, human(request) ? p : 'bot:', request.cf && request.cf.country));
+    if (page && res.status === 200) {
+      const h = human(request), cc = request.cf && request.cf.country;
+      waitUntil(count(env, h ? p : 'bot:', cc));
+      const r = h && ref(request, u);
+      if (r) waitUntil(count(env, 'ref:' + r, cc));  // a second row per arrival from outside: 'ref:<category>'
+    }
   } catch (e) { /* ignore */ }
   return res;
 }
-export { count };
+export { count, ref };

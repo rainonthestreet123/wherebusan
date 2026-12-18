@@ -1,0 +1,144 @@
+"""Tell IndexNow (Bing, Yandex, …) which public pages changed. Run by .github/workflows/indexnow.yml.
+
+Modes:
+  changed  pages whose index.html changed between two commits (push to main). A missing/unknown base commit
+           is an error, not "no changes" — use a manual run for the first time or after a force-push.
+  guides   every guide URL in sitemap.xml (manual run, only when every guide really changed — IndexNow asks not to
+           resubmit unchanged pages)
+  urls     public page URLs given by hand, one per line (canonical paths only: no query, /api/ or files)
+
+Before sending, waits (bounded) until production serves this commit: the key file must return the key, EVERY listed
+page must be byte-identical to the file in this checkout, and a page that no longer exists must answer 404/410. A 200/202 reply means IndexNow
+received and accepted the list — not that anything was indexed or will be cited.
+"""
+import hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.request
+
+HOST = 'wherebusan.pages.dev'
+BASE = f'https://{HOST}/'
+ENDPOINT = 'https://api.indexnow.org/indexnow'
+
+
+def key():
+    ks = [f[:-4] for f in os.listdir('.') if re.fullmatch(r'[0-9a-f]{32}\.txt', f)]
+    if len(ks) != 1:
+        sys.exit(f'expected exactly one IndexNow key file, found {len(ks)}')
+    return ks[0]
+
+
+def path_to_url(p):
+    """'en/guide/taxi/index.html' -> 'https://…/en/guide/taxi/'; 'index.html' -> 'https://…/'; others -> None."""
+    if p == 'index.html':
+        return BASE
+    m = re.fullmatch(r'([a-z0-9/-]+/)index\.html', p)
+    return BASE + m.group(1) if m else None
+
+
+def url_to_path(u):
+    rest = u[len(BASE):]
+    return rest + 'index.html' if rest.endswith('/') or rest == '' else rest
+
+
+def changed(before, after):
+    if not before or set(before) == {'0'}:
+        sys.exit('no base commit (first push or new branch): run this workflow by hand with mode=guides')
+    if subprocess.run(['git', 'cat-file', '-e', before + '^{commit}'], capture_output=True).returncode != 0:
+        sys.exit(f'base commit {before} not found (force-push?): run this workflow by hand')
+    out = subprocess.run(['git', 'diff', '--name-only', before, after], capture_output=True, text=True, check=True).stdout
+    return [u for u in map(path_to_url, out.split()) if u]
+
+
+def guides():
+    sm = open('sitemap.xml', encoding='utf-8').read()
+    return sorted(set(re.findall(r'<loc>(https://wherebusan\.pages\.dev/[a-z-]+/guide/[a-z0-9-]+/)</loc>', sm)))
+
+
+PUBLIC = re.compile(r'https://wherebusan\.pages\.dev/(?:(?:en|zh-tw|ja|ko)/(?:[a-z0-9-]+/){0,2})?')
+
+
+def manual(text):
+    """Only canonical public page paths: no query, fragment, /api/ or files."""
+    urls = [u.strip() for u in text.splitlines() if u.strip()]
+    bad = [u for u in urls if not PUBLIC.fullmatch(u)]
+    if bad:
+        sys.exit(f'not a public page URL on this site: {bad[:3]}')
+    return urls
+
+
+def fetch(u):
+    req = urllib.request.Request(u + f'?cb={time.time():.0f}', headers={'user-agent': 'wherebusan-indexnow-check'})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.status, r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, b''
+
+
+def expected(urls):
+    """URL -> sha256 of this checkout's file, or None for a page that was removed (must answer 404/410)."""
+    out = {}
+    for u in urls:
+        p = url_to_path(u)
+        out[u] = hashlib.sha256(open(p, 'rb').read()).hexdigest() if os.path.exists(p) else None
+    return out
+
+
+def live_ok(k, want, get=fetch):
+    """True only if the key file and EVERY listed URL already match this commit."""
+    ks, kb = get(f'{BASE}{k}.txt')
+    if ks != 200 or kb.strip() != k.encode():
+        return False, 'key file not live'
+    for u, h in want.items():
+        st, body = get(u)
+        if h is None:
+            if st not in (404, 410):
+                return False, f'{u} should be gone, got {st}'
+        elif st != 200 or hashlib.sha256(body).hexdigest() != h:
+            return False, f'{u} not updated yet ({st})'
+    return True, 'all live'
+
+
+def wait_live(k, urls, tries=30, gap=20, get=fetch, sleep=time.sleep):
+    want = expected(urls)
+    for i in range(tries):
+        try:
+            ok, why = live_ok(k, want, get)
+        except (urllib.error.URLError, TimeoutError) as e:
+            ok, why = False, str(e)
+        print(f'check {i + 1}: {why}')
+        if ok:
+            return
+        sleep(gap)
+    sys.exit('production did not serve this commit in time; nothing was sent')
+
+
+def send(k, urls):
+    body = json.dumps({'host': HOST, 'key': k, 'keyLocation': f'{BASE}{k}.txt', 'urlList': urls[:10000]}).encode()
+    req = urllib.request.Request(ENDPOINT, body, {'content-type': 'application/json; charset=utf-8'})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            code = r.status
+    except urllib.error.HTTPError as e:
+        code = e.code
+        print(e.read()[:300])
+    print(f'IndexNow HTTP {code} for {len(urls)} URLs (200/202 = received, not indexed)')
+    if code not in (200, 202):
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    mode = os.environ.get('MODE') or 'changed'
+    if mode == 'changed':
+        urls = changed(os.environ.get('BEFORE', ''), os.environ.get('AFTER', 'HEAD'))
+    elif mode == 'guides':
+        urls = guides()
+    elif mode == 'urls':
+        urls = manual(os.environ.get('URLS', ''))
+    else:
+        sys.exit(f'unknown mode {mode}')
+    if not urls:
+        print('no page changes in this push; nothing to send')
+        sys.exit(0)
+    print('\n'.join(urls))
+    k = key()
+    wait_live(k, urls)
+    send(k, urls)
