@@ -56,4 +56,30 @@ assert n.live_ok(K, {gone: None}, server({gone: (200, b'still here')}))[0] is Fa
 assert n.live_ok(K, {gone: None}, server({gone: (404, b'')}))[0] is True
 nokey = lambda u: (404, b'') if u.endswith('.txt') else (200, b'')
 assert n.live_ok(K, n.expected(pages), nokey) == (False, 'key file not live')
+# changed(): a page whose only change is the wb-build tag must NOT be sent; real edits, new and removed pages must be
+import tempfile
+here = os.getcwd()
+with tempfile.TemporaryDirectory() as d:
+    os.chdir(d)
+    git = lambda *a: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *a], check=True, capture_output=True, text=True).stdout.strip()
+    git('init', '-q')
+    def write(p, body):
+        os.makedirs(os.path.dirname(p) or '.', exist_ok=True)
+        open(p, 'w', encoding='utf-8').write(body)
+    write('en/tag-only/index.html', '<html><head>\n<title>A</title></head></html>')
+    write('en/edited/index.html', '<html><head>\n<title>B</title></head></html>')
+    write('en/removed/index.html', '<html><head>\n<title>D</title></head></html>')
+    git('add', '-A'); git('commit', '-qm', 'before')
+    c1 = git('rev-parse', 'HEAD')
+    mark = '<meta name="wb-build" content="0123456789abcdef">'
+    write('en/tag-only/index.html', f'<html><head>{mark}\n<title>A</title></head></html>')
+    write('en/edited/index.html', f'<html><head>{mark}\n<title>B changed</title></head></html>')
+    write('en/added/index.html', f'<html><head>{mark}\n<title>C</title></head></html>')
+    os.remove('en/removed/index.html')
+    git('add', '-A'); git('commit', '-qm', 'after')
+    got = set(n.changed(c1, 'HEAD'))
+    os.chdir(here)
+assert got == {B + 'en/edited/', B + 'en/added/', B + 'en/removed/'}, got
+# a fingerprint change alone (content same, tag differs) is also not a change
+assert n.strip_mark(b'<head><meta name="wb-build" content="aaaaaaaaaaaaaaaa">x') == n.strip_mark(b'<head><meta name="wb-build" content="bbbbbbbbbbbbbbbb">x')
 print('indexnow tests ok')

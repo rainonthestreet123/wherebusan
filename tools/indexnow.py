@@ -44,7 +44,28 @@ def changed(before, after):
     if subprocess.run(['git', 'cat-file', '-e', before + '^{commit}'], capture_output=True).returncode != 0:
         sys.exit(f'base commit {before} not found (force-push?): run this workflow by hand')
     out = subprocess.run(['git', 'diff', '--name-only', before, after], capture_output=True, text=True, check=True).stdout
-    return [u for u in map(path_to_url, out.split()) if u]
+    urls = []
+    for p in out.split():
+        u = path_to_url(p)
+        if not u:
+            continue
+        old, new = blob(before, p), blob(after, p)
+        # 추가(old 없음)·삭제(new 없음)는 그대로, 둘 다 있으면 wb-build 지문을 뺀 본문이 같을 때(지문만 바뀐 페이지) 제외
+        if old is not None and new is not None and strip_mark(old) == strip_mark(new):
+            continue
+        urls.append(u)
+    return urls
+
+
+def blob(commit, path):
+    """File bytes at a commit, or None if the path does not exist there."""
+    r = subprocess.run(['git', 'show', f'{commit}:{path}'], capture_output=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def strip_mark(b):
+    """Page bytes without the wb-build meta tag: a page whose only change is its fingerprint did not change."""
+    return MARK.sub(b'', b)
 
 
 def guides():
