@@ -8,7 +8,6 @@ export default {
  "klook.tpx.lt/U8weix6R": "숙소 (zh-TW)",
  "klook.tpx.lt/WiqhK4WL": "패스 (ja)",
  "klook.tpx.lt/WyGfQ6Ef": "경주투어",
- "klook.tpx.lt/cR3NOdLu": "패스 (ko)",
  "klook.tpx.lt/oqRJd7CO": "숙소 (ja)",
  "klook.tpx.lt/zdn3eHQb": "숙소 (en)",
  "radicalstorage.tpx.lt/nn2f1WvT": "짐보관",

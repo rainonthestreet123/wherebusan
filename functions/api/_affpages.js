@@ -41,8 +41,6 @@ export default [
  "/ko/guide/luggage-storage/",
  "/ko/guide/paying-by-card/",
  "/ko/guide/taxi/",
- "/ko/guide/transit-card/",
- "/ko/guide/visit-busan-pass/",
  "/ko/gwangalli/",
  "/ko/haeundae/",
  "/ko/jagalchi/",
