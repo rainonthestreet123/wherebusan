@@ -20,6 +20,15 @@ function affLine(rows, total) {
   return out.join('\n');
 }
 import { tg } from './_tg.js';
+// Arrivals from outside the site by source category (AI assistants listed first).
+const AI = ['chatgpt', 'perplexity', 'gemini', 'copilot', 'claude'];
+function refLine(rows) {
+  if (!rows.length) return '';
+  const m = Object.fromEntries(rows.map(r => [r.r, r.n]));
+  const ai = AI.filter(k => m[k]).map(k => `${k} ${m[k]}`), ai_n = AI.reduce((s, k) => s + (m[k] || 0), 0);
+  const rest = rows.filter(r => !AI.includes(r.r)).map(r => `${r.r} ${r.n}`);
+  return `외부 유입: AI ${ai_n}` + (ai.length ? ` (${ai.join(', ')})` : '') + (rest.length ? ` · ${rest.join(', ')}` : '');
+}
 // Weekly summary to the operator's Telegram. Triggered by GitHub Actions every Monday; sends at most once per 2 days.
 const ago = d => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
 
@@ -49,8 +58,8 @@ export async function onRequestGet({ env }) {
   const today = ago(0), d7 = ago(7), d14 = ago(14);
   const W = "day >= ? AND day < ?";
   const q = (sql, ...b) => db.prepare(sql).bind(...b);
-  const H = "path NOT LIKE 'aff:%' AND path <> 'bot:'";
-  const [tot, prev, cc, pages, aff, bots, allPages] = await db.batch([
+  const H = "path NOT LIKE 'aff:%' AND path NOT LIKE 'ref:%' AND path <> 'bot:'";
+  const [tot, prev, cc, pages, aff, bots, allPages, refs] = await db.batch([
     q(`SELECT COALESCE(SUM(n),0) n FROM pv WHERE ${W} AND ${H}`, d7, today),
     q(`SELECT COALESCE(SUM(n),0) n FROM pv WHERE ${W} AND ${H}`, d14, d7),
     q(`SELECT cc, SUM(n) n FROM pv WHERE ${W} AND ${H} GROUP BY cc ORDER BY n DESC LIMIT 4`, d7, today),
@@ -58,6 +67,7 @@ export async function onRequestGet({ env }) {
     q(`SELECT substr(path,5) a, SUM(n) n FROM pv WHERE ${W} AND path LIKE 'aff:%' GROUP BY path ORDER BY n DESC`, d7, today),
     q(`SELECT COALESCE(SUM(n),0) n FROM pv WHERE ${W} AND path = 'bot:'`, d7, today),
     q(`SELECT path, SUM(n) n FROM pv WHERE ${W} AND ${H} GROUP BY path`, d7, today),
+    q(`SELECT substr(path,5) r, SUM(n) n FROM pv WHERE ${W} AND path LIKE 'ref:%' GROUP BY path ORDER BY n DESC`, d7, today),
   ]);
   const n = tot.results[0].n, p = prev.results[0].n;
   const one = async (sql, ...b) => { try { return (await q(sql, ...b).first()).c; } catch (e) { return 0; } };
@@ -79,6 +89,7 @@ export async function onRequestGet({ env }) {
     `사람 추정 조회 ${n}회 (그 전 7일 ${p}회) · 걸러낸 봇 ${bots.results[0].n}회 (조회 수, 방문자 수 아님)`,
     cc.results.length ? '국가: ' + cc.results.map(r => `${r.cc} ${pct(r.n)}`).join(', ') : '',
     pages.results.length ? '많이 본 페이지:\n' + pages.results.map(r => `  ${r.path} ${r.n}`).join('\n') : '',
+    refLine(refs.results),
     affLine(aff.results, affN),
     pageLines(pageTable(allPages.results, aff.results, AFF, AFFPAGES)),
     `(아래는 최근 7×24시간) 하트 ${hearts} · 평가 ${rates} · 알림 신청 ${subs} (누적 ${subsAll})`,

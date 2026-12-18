@@ -13,6 +13,20 @@ function human(request) {
   return true;
 }
 
+// Where a human page view came from, as a category name only (never the full referrer URL).
+// AI assistants first: ChatGPT also tags its links with utm_source=chatgpt.com.
+const REF = [['chatgpt', /(^|\.)(chatgpt\.com|openai\.com)$/], ['perplexity', /(^|\.)perplexity\.ai$/], ['gemini', /^gemini\.google\.com$/],
+  ['copilot', /^copilot\.microsoft\.com$/], ['claude', /(^|\.)claude\.ai$/], ['google', /(^|\.)google\.[a-z.]+$/], ['bing', /(^|\.)bing\.com$/],
+  ['naver', /(^|\.)naver\.com$/], ['yahoo', /(^|\.)yahoo\.(co\.jp|com)$/], ['reddit', /(^|\.)reddit\.com$/]];
+function ref(request, u) {
+  const tag = (u.searchParams.get('utm_source') || '').toLowerCase();
+  let host = '';
+  try { host = new URL(request.headers.get('referer') || '').hostname.toLowerCase(); } catch (e) { /* none */ }
+  if (host === u.hostname) return '';  // moving inside the site
+  for (const [name, re] of REF) if (re.test(host) || re.test(tag)) return name;
+  return host ? 'other' : '';
+}
+
 async function count(env, path, cc) {
   try {
     await env.DB.prepare('CREATE TABLE IF NOT EXISTS pv (day TEXT NOT NULL, path TEXT NOT NULL, cc TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, path, cc))').run();
@@ -26,8 +40,13 @@ export async function onRequest({ request, env, next, waitUntil }) {
   try {
     const u = new URL(request.url), p = u.pathname;
     const page = request.method === 'GET' && !p.startsWith('/api/') && (p.endsWith('/') || p.endsWith('.html'));
-    if (page && res.status === 200) waitUntil(count(env, human(request) ? p : 'bot:', request.cf && request.cf.country));
+    if (page && res.status === 200) {
+      const h = human(request), cc = request.cf && request.cf.country;
+      waitUntil(count(env, h ? p : 'bot:', cc));
+      const r = h && ref(request, u);
+      if (r) waitUntil(count(env, 'ref:' + r, cc));  // a second row per arrival from outside: 'ref:<category>'
+    }
   } catch (e) { /* ignore */ }
   return res;
 }
-export { count };
+export { count, ref };
