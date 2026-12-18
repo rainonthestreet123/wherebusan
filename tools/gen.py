@@ -221,7 +221,7 @@ def main():
             ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': title,
                   'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': p} for i, p in enumerate(places)]}
             seo = (f'<div class="list"><div class="sh"><h1 class="h1">{e(tx["h1"].format(a=a))}</h1></div>'
-                   f'<p class="note">{e(AIRNOTE[lang] if k == "gimhae-airport" else tx["intro"].format(a=a, n=n, m=m))}</p>'
+                   f'<p class="lead">{e(AIRNOTE[lang] if k == "gimhae-airport" else tx["intro"].format(a=a, n=n, m=m))}</p>'
                    f'<div class="sh"><h2>{e(tx["list"])}</h2></div><div class="rows">{"".join(rows)}</div></div>'
                    # Lodging link sits below the toilet list, never above it.
                    + (f'<div class="list"><div class="rows">{aff_row(lang, "hotel")}</div><p class="note">{e(AFF[lang])}</p></div>' if k in HOTEL_AREAS else '')
@@ -247,7 +247,7 @@ def main():
                 online += f'<a class="row" href="{href}" target="_blank" rel="noopener"><span class="rt"><b>{e(name)}</b><small>{e(what)}</small></span><span class="chev"></span></a>'
             else:
                 online += f'<div class="row"><span class="rt"><b>{e(name)}</b><small>{e(what)}</small></span></div>'
-        seo = (f'<div class="list"><div class="sh"><h1 class="h1">{e(sx["h1"])}</h1></div><p class="note">{e(sx["lead"])}</p>'
+        seo = (f'<div class="list"><div class="sh"><h1 class="h1">{e(sx["h1"])}</h1></div><p class="lead">{e(sx["lead"])}</p>'
                f'<div class="sh"><h2>{e(sx["tax_h"])}</h2></div><div class="rows guide">{tax}</div></div>'
                f'<div class="list"><div class="sh"><h2>{e(sx["where_h"])}</h2></div><div class="rows guide">{where}</div></div>'
                f'<div class="list"><div class="sh"><h2>{e(sx["online_h"])}</h2></div><div class="rows guide">{online}</div>'
@@ -272,7 +272,7 @@ def main():
                        f'<div class="rows" style="margin-bottom:14px">{rows}</div>')
         buy = ''.join(f'<div class="row"><span class="rt"><b>{e(a)}</b><small>{e(b)}</small></span></div>' for a, b in ox['buy'])
         tax = ''.join(f'<div class="row"><span class="rt"><b>{e(a)}</b><small>{e(b)}</small></span></div>' for a, b in ox['tax'])
-        seo = (f'<div class="list"><div class="sh"><h1 class="h1">{e(ox["h1"])}</h1></div><p class="note">{e(ox["lead"])}</p></div>'
+        seo = (f'<div class="list"><div class="sh"><h1 class="h1">{e(ox["h1"])}</h1></div><p class="lead">{e(ox["lead"])}</p></div>'
                f'<div class="list"><div class="sh"><h2>{e(ox["stores_h"])}</h2></div>{stores}</div>'
                f'<div class="list"><div class="sh"><h2>{e(ox["buy_h"])}</h2></div><div class="rows guide">{buy}</div></div>'
                f'<div class="list"><div class="sh"><h2>{e(ox["tax_h"])}</h2></div><div class="rows guide">{tax}'
@@ -334,13 +334,13 @@ def main():
               'box.addEventListener("change",run);sp.addEventListener("change",run);run()})()</script>')
         return (f'<div class="list"><div class="sh"><h2>{e(tx["h"])}</h2></div><p class="note">{e(tx["span"])}</p><div class="rows" id="vbps">{spans}</div>'
                 f'<div class="rows" id="vbpc" style="margin-top:12px">{rows}</div>'
-                f'<p class="note" id="vbpr" aria-live="polite">{e(tx["empty"])}</p><p class="note">{e(tx["note"])}</p></div>' + js)
+                f'<p class="lead" id="vbpr" aria-live="polite">{e(tx["empty"])}</p><p class="note">{e(tx["note"])}</p></div>' + js)
 
     for g in guides.GUIDES:
         for lang in LANGS:
             gx, sl = g['tx'][lang], SLUG[lang]
             url = f'{BASE}/{sl}/guide/{g["slug"]}/'
-            body = f'<div class="list"><div class="sh"><h1 class="h1">{e(gx["h1"])}</h1></div><p class="note">{e(gx["lead"])}</p></div>'
+            body = f'<div class="list"><div class="sh"><h1 class="h1">{e(gx["h1"])}</h1></div><p class="lead">{e(gx["lead"])}</p></div>'
             for si, (h2, rows) in enumerate(gx['secs']):
                 body += (f'<div class="list"><div class="sh"><h2>{e(h2)}</h2></div><div class="rows guide">'
                          + ''.join(f'<div class="row"><span class="rt"><b>{e(a)}</b><small>{e(b)}</small></span></div>' for a, b in rows) + '</div></div>')
