@@ -16,19 +16,5 @@ export async function tg(env, text) {
     });
   } catch (e) { /* alerts are best-effort */ }
 }
-// Photo alert with link buttons (url buttons need no webhook).
-export async function tgPhoto(env, buf, type, caption, buttons) {
-  try {
-    if (!env.TG_TOKEN) return;
-    const id = await chatId(env);
-    if (!id) return;
-    const f = new FormData();
-    f.append('chat_id', id);
-    f.append('caption', caption.slice(0, 1000));
-    f.append('photo', new Blob([buf], { type: type || 'image/jpeg' }), 'report.jpg');
-    if (buttons) f.append('reply_markup', JSON.stringify({ inline_keyboard: buttons }));
-    const r = await fetch(`https://api.telegram.org/bot${env.TG_TOKEN.trim()}/sendPhoto`, { method: 'POST', body: f });
-    if (!r.ok) await tg(env, caption + '\n(사진 전송 실패)\n' + buttons.flat().map(b => `${b.text} ${b.url}`).join('\n'));
-  } catch (e) { /* alerts are best-effort */ }
-}
+// No photo sending: report photos and locations stay in D1; alerts carry only a signed review link (see /api/mod).
 export { chatId };
