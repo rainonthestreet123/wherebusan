@@ -6,6 +6,7 @@ Break-even sums are plain addition of the listed adult prices; keep them in step
 
 S_VBP = ('Visit Busan Pass official site: pass prices (checked 2026-12-18)', 'https://www.visitbusanpass.com/')
 S_VBPA = ('Visit Busan Pass official site: attraction pages and regular adult prices (checked 2026-12-18)', 'https://www.visitbusanpass.com/attractions')
+S_VBPW = ('Visit Busan Pass official site: what the pass is (physical card = top-up transport card; mobile pass)', 'https://www.visitbusanpass.com/visitBusanPass')
 S_KLN = ('Klook Visit Busan Pass page: facility notice (Suyeongman yacht unavailable), checked 2026-12-18', 'https://www.klook.com/activity/81576-visit-busan-pass/')
 S_BUSAN = ('Busan City notice (16 Feb 2024): Visit Busan Pass types and BIG3/BIG5 validity', 'https://www.busan.go.kr/eng/bsnews01/1610727')
 S_FUP = ('Airalo: unlimited data plans fair use policy (checked 2026-12-16)', 'https://www.airalo.com/ko/m/resources/unlimited-data-plans-fair-use-policy')
@@ -39,40 +40,40 @@ CALC_ITEMS = [
 ]
 CALC_TX = {
   'en': {'h': 'Calculator: tick what you plan to visit', 'P': 'Purple', 'B': 'Blue', 'empty': 'Tick the attractions you plan to visit.',
-         'span': 'From your first to your last attraction:', 's24': 'Within 24 hours', 's48': 'Within 48 hours', 'slong': 'Longer than 48 hours', 'sun': 'Not sure yet',
+         'span': 'From your first to your last attraction:', 's24': 'Within 24 hours', 's48': 'More than 24, up to 48 hours', 'slong': 'Longer than 48 hours', 'sun': 'Not sure yet',
          'sum': 'Tickets bought separately: ₩{t}', 'opt': '{n}: ₩{c}', 'save': 'save ₩{d}', 'more': '₩{d} more than tickets', 'same': 'same as tickets', 'rest': ' (incl. ₩{r} not covered)',
-         'best': 'Best for this plan: {n}', 'none': 'Best for this plan: buy tickets, skip the pass', 'unsure': 'Choose how long your visits take to see which one fits.',
-         'busy': '{n} places in 24 hours is a lot. If it will not fit, choose "Within 48 hours".',
-         'note': 'Compares 12 of the pass attractions at their regular adult prices (official site, 2026-12-18), not the full list. Online discounts, weekend prices, routes and bookings are not included. Each attraction is entered once. BIG3 covers 1 Purple + 2 Blue, BIG5 2 Purple + 3 Blue (Busan City); we fill them with your most expensive picks and add the rest at full price.'},
+         'best': 'Best for this plan: {n}', 'none': 'Best for this plan: buy tickets, skip the pass', 'unsure': 'Choose how long your visits take to see which one fits. Until then, 24H and 48H prices count only if you enter everything within that time.',
+         'busy': '{n} places in 24 hours is a lot. If it will not fit, choose "More than 24, up to 48 hours".',
+         'note': 'Compares 12 of the pass attractions at their regular adult prices (official site, 2026-12-18), not the full list. Online discounts, weekend prices, routes and bookings are not included. Each attraction is entered once. We compare one pass plus tickets for the rest, or tickets only, not combinations of several passes. BIG3 covers 1 Purple + 2 Blue, BIG5 2 Purple + 3 Blue (Busan City); we fill them with your most expensive picks and add the rest at full price.'},
   'zh-TW': {'h': '計算機：勾選你打算去的景點', 'P': '紫色', 'B': '藍色', 'empty': '勾選你打算去的景點。',
-         'span': '從第一個到最後一個景點：', 's24': '24 小時內', 's48': '48 小時內', 'slong': '超過 48 小時', 'sun': '還不確定',
+         'span': '從第一個到最後一個景點：', 's24': '24 小時內', 's48': '超過 24、48 小時以內', 'slong': '超過 48 小時', 'sun': '還不確定',
          'sum': '分開買票：{t} 韓元', 'opt': '{n}：{c} 韓元', 'save': '省 {d} 韓元', 'more': '比買票多 {d} 韓元', 'same': '和買票一樣', 'rest': '（含 {r} 韓元不在範圍內）',
-         'best': '這個行程最划算：{n}', 'none': '這個行程最划算：直接買票，不用買通票', 'unsure': '選擇行程長度，才能看出哪一種適合。',
-         'busy': '24 小時內去 {n} 個地方很趕。走不完的話，請選「48 小時內」。',
-         'note': '比較的是通票其中 12 個景點的成人原價（官方網站，2026-12-18），不是全部景點。不含網路折扣、週末價、交通路線與預約。每個景點只能入場一次。BIG3 含紫色 1 + 藍色 2，BIG5 含紫色 2 + 藍色 3（釜山市）；我們先算進你選的最貴景點，其餘以原價加上。'},
+         'best': '這個行程最划算：{n}', 'none': '這個行程最划算：直接買票，不用買通票', 'unsure': '選擇行程長度，才能看出哪一種適合。在那之前，24H 和 48H 的價格只在你能於該時間內全部入場時才成立。',
+         'busy': '24 小時內去 {n} 個地方很趕。走不完的話，請選「超過 24、48 小時以內」。',
+         'note': '比較的是通票其中 12 個景點的成人原價（官方網站，2026-12-18），不是全部景點。不含網路折扣、週末價、交通路線與預約。每個景點只能入場一次。只比較「一張通票 + 其餘買票」或「全部買票」，不算多張通票組合。BIG3 含紫色 1 + 藍色 2，BIG5 含紫色 2 + 藍色 3（釜山市）；我們先算進你選的最貴景點，其餘以原價加上。'},
   'ja': {'h': '計算機：行く予定の施設にチェック', 'P': 'パープル', 'B': 'ブルー', 'empty': '行く予定の施設にチェックしてください。',
-         'span': '最初の施設から最後の施設まで：', 's24': '24時間以内', 's48': '48時間以内', 'slong': '48時間より長い', 'sun': 'まだ決めていない',
+         'span': '最初の施設から最後の施設まで：', 's24': '24時間以内', 's48': '24時間超〜48時間以内', 'slong': '48時間より長い', 'sun': 'まだ決めていない',
          'sum': 'チケットを個別に買うと：{t}ウォン', 'opt': '{n}：{c}ウォン', 'save': '{d}ウォンお得', 'more': 'チケットより{d}ウォン高い', 'same': 'チケットと同額', 'rest': '（対象外{r}ウォン込み）',
-         'best': 'この予定でいちばんお得：{n}', 'none': 'この予定でいちばんお得：パスは買わず個別チケット', 'unsure': '回る期間を選ぶと、どれが合うか表示します。',
-         'busy': '24時間で{n}か所はかなり大変。回りきれなければ「48時間以内」を選んでください。',
-         'note': 'パス対象施設のうち12か所を大人の正規料金（公式サイト、2026-12-18）で比べています。全施設ではありません。オンライン割引・週末料金・移動・予約は含みません。各施設は1回入場。BIG3はパープル1＋ブルー2、BIG5はパープル2＋ブルー3（釜山市）。高い施設から当て、残りは正規料金で足しています。'},
+         'best': 'この予定でいちばんお得：{n}', 'none': 'この予定でいちばんお得：パスは買わず個別チケット', 'unsure': '回る期間を選ぶと、どれが合うか表示します。それまでは、24H・48Hの金額はその時間内に全部入場できる場合だけの話です。',
+         'busy': '24時間で{n}か所はかなり大変。回りきれなければ「24時間超〜48時間以内」を選んでください。',
+         'note': 'パス対象施設のうち12か所を大人の正規料金（公式サイト、2026-12-18）で比べています。全施設ではありません。オンライン割引・週末料金・移動・予約は含みません。各施設は1回入場。比べるのは「パス1枚＋残りは個別チケット」か「個別チケットのみ」で、複数パスの組み合わせは計算しません。BIG3はパープル1＋ブルー2、BIG5はパープル2＋ブルー3（釜山市）。高い施設から当て、残りは正規料金で足しています。'},
   'ko': {'h': '계산기: 갈 곳을 체크하세요', 'P': '보라', 'B': '파랑', 'empty': '갈 예정인 곳을 체크하세요.',
-         'span': '첫 시설부터 마지막 시설까지:', 's24': '24시간 안', 's48': '48시간 안', 'slong': '48시간 넘게', 'sun': '아직 모름',
+         'span': '첫 시설부터 마지막 시설까지:', 's24': '24시간 안', 's48': '24시간 넘고 48시간 안', 'slong': '48시간 넘게', 'sun': '아직 모름',
          'sum': '따로 사면: {t}원', 'opt': '{n}: {c}원', 'save': '{d}원 절약', 'more': '따로 사는 것보다 {d}원 비쌈', 'same': '따로 사는 것과 같음', 'rest': ' (포함 안 되는 {r}원 포함)',
-         'best': '이 일정엔 이게 제일 이득: {n}', 'none': '이 일정엔 패스 없이 따로 사는 게 이득', 'unsure': '도는 기간을 고르면 뭐가 맞는지 알려드려요.',
-         'busy': '24시간에 {n}곳은 빡빡해요. 다 못 돌 것 같으면 "48시간 안"을 고르세요.',
-         'note': '패스 시설 중 12곳을 성인 정가(공식 사이트, 2026-12-18)로 비교한 거예요. 전체 시설이 아니에요. 온라인 할인·주말 요금·이동·예약은 빠져 있어요. 시설마다 1회 입장. BIG3는 보라 1 + 파랑 2, BIG5는 보라 2 + 파랑 3(부산시)이고, 비싼 곳부터 넣고 남는 곳은 정가로 더했어요.'},
+         'best': '이 일정엔 이게 제일 이득: {n}', 'none': '이 일정엔 패스 없이 따로 사는 게 이득', 'unsure': '도는 기간을 고르면 뭐가 맞는지 알려드려요. 그 전까진 24H·48H 금액은 그 시간 안에 다 입장할 때만 맞아요.',
+         'busy': '24시간에 {n}곳은 빡빡해요. 다 못 돌 것 같으면 "24시간 넘고 48시간 안"을 고르세요.',
+         'note': '패스 시설 중 12곳을 성인 정가(공식 사이트, 2026-12-18)로 비교한 거예요. 전체 시설이 아니에요. 온라인 할인·주말 요금·이동·예약은 빠져 있어요. 시설마다 1회 입장. "패스 1장 + 나머지 개별권"이나 "개별권만"을 비교하고, 여러 패스 조합은 계산하지 않아요. BIG3는 보라 1 + 파랑 2, BIG5는 보라 2 + 파랑 3(부산시)이고, 비싼 곳부터 넣고 남는 곳은 정가로 더했어요.'},
 }
 
 GUIDES = [
   # ------------------------------------------------------------------ Visit Busan Pass
-  {'slug': 'visit-busan-pass', 'area': 'haeundae', 'src': [S_VBP, S_VBPA, S_BUSAN, S_KLN], 'pass': True, 'mod': '2026-12-18', 'calc_at': 0, 'pass_at': 0,
+  {'slug': 'visit-busan-pass', 'area': 'haeundae', 'src': [S_VBP, S_VBPA, S_VBPW, S_BUSAN, S_KLN], 'pass': True, 'mod': '2026-12-18', 'calc_at': 0, 'pass_at': 0,
    'see': ['transit-card', 'busan-esim'], 'tx': {
     'en': dict(
       title='Is the Visit Busan Pass worth it? (2026) Prices, break-even math and which pass to pick — Wherebusan',
       desc='Visit Busan Pass 24H ₩55,000, 48H ₩85,000, BIG3 ₩45,000, BIG5 ₩65,000. How many attractions you need to break even, using the official ticket prices.',
       h1='Is the Visit Busan Pass worth it?',
-      lead='Short answer: tick your plan in the calculator below. The pass usually pays off with two pricier Purple attractions in one day (Lotte World and the luge are next to each other), or with BIG3 spread over several days. With one paid attraction or mostly free places, skip it. Prices are from the official site, checked on 18 December 2026.',
+      lead='Short answer: tick your plan in the calculator below. The pass usually pays off with two pricier Purple attractions in one day (Lotte World and the luge are next to each other), or with BIG3 spread over several days. With one cheaper paid attraction or mostly free places, skip it; whether BIG3 saves you money depends on which attractions you pick. Prices are from the official site, checked on 18 December 2026.',
       secs=[('10-second pick', [
               ('Skip the pass', 'Mostly free places such as beaches and Gamcheon Culture Village, or one cheaper paid attraction. With one Purple over ₩45,000, such as Lotte World, BIG3 already costs less than its ticket.'),
               ('24H', 'Two pricier Purple attractions on one day. Lotte World + Skyline Luge in Gijang = ₩83,000 in tickets vs ₩55,000.'),
@@ -97,7 +98,7 @@ GUIDES = [
       title='Visit Busan Pass 值得買嗎？（2026）價格、回本計算與怎麼選｜Wherebusan',
       desc='Visit Busan Pass 24H 55,000 韓元、48H 85,000 韓元、BIG3 45,000 韓元、BIG5 65,000 韓元。用官方票價算給你看，去幾個景點才回本。',
       h1='Visit Busan Pass 值得買嗎？',
-      lead='先說結論：在下面的計算機勾選你的行程。一天內去兩個票價較高的紫色景點（樂天世界和斜坡滑車就在隔壁），或用 BIG3 分幾天去，通常就划算。只去一個付費景點、或大多是免費景點就不用買。價格來自官方網站，2026 年 12 月 18 日確認。',
+      lead='先說結論：在下面的計算機勾選你的行程。一天內去兩個票價較高的紫色景點（樂天世界和斜坡滑車就在隔壁），或用 BIG3 分幾天去，通常就划算。只去一個較便宜的付費景點、或大多是免費景點就不用買；BIG3 划不划算要看你選哪些景點。價格來自官方網站，2026 年 12 月 18 日確認。',
       secs=[('10 秒決定', [
               ('不用買', '大多是海灘、甘川文化村這類免費景點，或只去一個較便宜的付費景點。如果是樂天世界這種超過 45,000 韓元的紫色景點，BIG3 就已經比門票便宜。'),
               ('24H', '一天去兩個較貴的紫色景點。機張的樂天世界 + 斜坡滑車原價 83,000 韓元，通票 55,000 韓元。'),
@@ -122,7 +123,7 @@ GUIDES = [
       title='ビジット釜山パスはお得？（2026）料金・元が取れる計算・選び方｜Wherebusan',
       desc='ビジット釜山パス 24H 55,000ウォン、48H 85,000ウォン、BIG3 45,000ウォン、BIG5 65,000ウォン。公式の入場料で、何か所回れば元が取れるか計算します。',
       h1='ビジット釜山パスはお得？',
-      lead='結論：下の計算機で予定をチェックしてください。1日に高めのパープル施設を2つ（ロッテワールドとリュージュは隣同士）回るか、BIG3で数日に分けて使うなら、たいていお得。有料施設が1つだけ、または無料スポット中心なら不要です。料金は公式サイトで2026年12月18日に確認しました。',
+      lead='結論：下の計算機で予定をチェックしてください。1日に高めのパープル施設を2つ（ロッテワールドとリュージュは隣同士）回るか、BIG3で数日に分けて使うなら、たいていお得。安めの有料施設が1つだけ、または無料スポット中心なら不要です。BIG3がお得かどうかは選ぶ施設次第です。料金は公式サイトで2026年12月18日に確認しました。',
       secs=[('10秒で決める', [
               ('パスは不要', 'ビーチや甘川文化村など無料スポット中心、または安めの有料施設が1つだけ。ロッテワールドのように45,000ウォンを超えるパープル1つなら、BIG3のほうがチケットより安くなります。'),
               ('24H', '高めのパープル施設を1日に2つ。機張のロッテワールド＋スカイラインリュージュは正規83,000ウォン、パス55,000ウォン。'),
@@ -147,7 +148,7 @@ GUIDES = [
       title='비짓부산패스 살 만할까? (2026) 가격·본전 계산·고르는 법 — Wherebusan',
       desc='비짓부산패스 24H 55,000원, 48H 85,000원, BIG3 45,000원, BIG5 65,000원. 공식 입장료로 몇 곳 가야 본전인지 계산해 드려요.',
       h1='비짓부산패스 살 만할까?',
-      lead='결론: 아래 계산기에 일정을 체크해 보세요. 하루에 비싼 보라 2곳(롯데월드와 루지는 바로 옆이에요)을 가거나, BIG3로 며칠에 나눠 쓰면 보통 이득이에요. 유료 1곳뿐이거나 무료 명소 위주면 안 사도 돼요. 가격은 공식 사이트에서 2026년 12월 18일에 확인했어요.',
+      lead='결론: 아래 계산기에 일정을 체크해 보세요. 하루에 비싼 보라 2곳(롯데월드와 루지는 바로 옆이에요)을 가거나, BIG3로 며칠에 나눠 쓰면 보통 이득이에요. 싼 유료 1곳뿐이거나 무료 명소 위주면 안 사도 돼요. BIG3가 이득인지는 고르는 곳에 따라 달라요. 가격은 공식 사이트에서 2026년 12월 18일에 확인했어요.',
       secs=[('10초 만에 고르기', [
               ('안 사도 돼요', '해변·감천문화마을 같은 무료 명소 위주이거나 싼 유료 1곳뿐일 때. 롯데월드처럼 45,000원 넘는 보라 1곳이면 BIG3가 그 입장권보다 싸요.'),
               ('24H', '하루에 비싼 보라 2곳. 기장의 롯데월드 + 스카이라인 루지 정가 83,000원 vs 패스 55,000원.'),

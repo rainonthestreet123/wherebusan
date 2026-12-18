@@ -422,10 +422,10 @@ NAMES = {  # short link labels for the hub list
   'gimhae-airport-to-city': {'en': 'Gimhae Airport to the city', 'zh-TW': '金海機場到市區', 'ja': '金海空港から市内へ', 'ko': '김해공항에서 시내 가는 법'},
   'restaurant-reservation': {'en': 'Restaurant bookings without a Korean number', 'zh-TW': '沒有韓國門號也能訂餐廳', 'ja': '韓国の番号なしでお店を予約', 'ko': '한국 번호 없이 맛집 예약'},
 }
-PASS = {'en': ('Visit Busan Pass', 'Transport and attractions in one pass, sold on Klook.'),
-        'zh-TW': ('Visit Busan Pass', '交通加景點的通票，可在 KKday 購買。'),
-        'ja': ('Visit Busan Pass', '交通と観光地がセットのパス。Klook で買えます。'),
-        'ko': ('비짓부산패스', '교통과 관광지를 묶은 패스. Klook에서 살 수 있어요.')}
+PASS = {'en': ('Visit Busan Pass', 'Attraction pass for foreign visitors, not for Korean passport holders. Only the physical card works as a top-up transport card (fares extra); the mobile pass has no transport function. Sold on Klook.'),
+        'zh-TW': ('Visit Busan Pass', '給外國旅客的景點通票，韓國護照持有人不能購買。只有實體卡可當儲值交通卡（車資另付），手機版沒有交通卡功能。可在 KKday 購買。'),
+        'ja': ('Visit Busan Pass', '外国人旅行者向けの観光パス（韓国パスポート所持者は購入不可）。交通カードとして使えるのは実物カードだけ（チャージ式、運賃は別）。モバイルパスに交通機能はありません。Klook で買えます。'),
+        'ko': ('비짓부산패스', '외국인 여행객용 관광 패스(한국 여권 소지자는 구매 불가). 실물 카드만 충전식 교통카드로 쓸 수 있고(교통비 별도), 모바일 패스엔 교통 기능이 없어요.')}
 # Pass link that is not an affiliate link (used where Klook does not sell the pass): official site.
 PASS_OFF = {'en': ('Visit Busan Pass official site', 'Buy or check current terms on the official site.'), 'zh-TW': ('Visit Busan Pass 官方網站', '在官方網站購買或確認最新條款。'),
             'ja': ('Visit Busan Pass 公式サイト', '公式サイトで購入・最新の条件を確認。'), 'ko': ('비짓부산패스 공식 사이트 (외국인 여행객용)', '한국 여권 소지자는 살 수 없어요(클룩 판매 조건). 공식 사이트는 해외 발급 카드로만 결제돼요. 외국인 일행에게 안내할 때 쓰세요.')}
