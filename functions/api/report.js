@@ -23,11 +23,11 @@ import { tg } from './_tg.js';
 // Arrivals from outside the site by source category (AI assistants listed first).
 const AI = ['chatgpt', 'perplexity', 'gemini', 'copilot', 'claude'];
 function refLine(rows) {
-  if (!rows.length) return '';
+  if (!rows.length) return '외부 유입 추정: 0건 (집계는 2026-12-18 배포 이후부터, 첫 주는 일부 기간)';
   const m = Object.fromEntries(rows.map(r => [r.r, r.n]));
   const ai = AI.filter(k => m[k]).map(k => `${k} ${m[k]}`), ai_n = AI.reduce((s, k) => s + (m[k] || 0), 0);
   const rest = rows.filter(r => !AI.includes(r.r)).map(r => `${r.r} ${r.n}`);
-  return `외부 유입: AI ${ai_n}` + (ai.length ? ` (${ai.join(', ')})` : '') + (rest.length ? ` · ${rest.join(', ')}` : '');
+  return `외부 유입 추정(조회 횟수, 방문자·구매 아님): AI ${ai_n}` + (ai.length ? ` (${ai.join(', ')})` : '') + (rest.length ? ` · ${rest.join(', ')}` : '');
 }
 // Weekly summary to the operator's Telegram. Triggered by GitHub Actions every Monday; sends at most once per 2 days.
 const ago = d => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);

@@ -14,17 +14,27 @@ function human(request) {
 }
 
 // Where a human page view came from, as a category name only (never the full referrer URL).
-// AI assistants first: ChatGPT also tags its links with utm_source=chatgpt.com.
-const REF = [['chatgpt', /(^|\.)(chatgpt\.com|openai\.com)$/], ['perplexity', /(^|\.)perplexity\.ai$/], ['gemini', /^gemini\.google\.com$/],
-  ['copilot', /^copilot\.microsoft\.com$/], ['claude', /(^|\.)claude\.ai$/], ['google', /(^|\.)google\.[a-z.]+$/], ['bing', /(^|\.)bing\.com$/],
-  ['naver', /(^|\.)naver\.com$/], ['yahoo', /(^|\.)yahoo\.(co\.jp|com)$/], ['reddit', /(^|\.)reddit\.com$/]];
+// 1) A recognised referrer host decides: exact registrable domain or its subdomain (google.example.com is NOT google).
+// 2) Only when there is no referrer at all, an exactly allowed utm_source tag is used (ChatGPT tags its links with
+//    utm_source=chatgpt.com and some apps strip the referrer). A real referrer always beats a conflicting tag.
+const HOSTS = [
+  ['chatgpt', ['chatgpt.com', 'chat.openai.com']], ['perplexity', ['perplexity.ai']], ['gemini', ['gemini.google.com']],
+  ['copilot', ['copilot.microsoft.com']], ['claude', ['claude.ai']],
+  ['google', ['google.com', 'google.co.kr', 'google.co.jp', 'google.com.tw', 'google.com.hk', 'google.co.uk', 'google.de', 'google.fr']],
+  ['bing', ['bing.com']], ['naver', ['naver.com']], ['yahoo', ['yahoo.co.jp', 'yahoo.com']], ['reddit', ['reddit.com']],
+];
+const TAGS = new Map([['chatgpt.com', 'chatgpt'], ['perplexity', 'perplexity'], ['perplexity.ai', 'perplexity'], ['copilot.com', 'copilot']]);
+const under = (host, d) => host === d || host.endsWith('.' + d);
+function classify(host) {
+  for (const [name, list] of HOSTS) if (list.some(d => under(host, d))) return name;  // order: gemini before google
+  return '';
+}
 function ref(request, u) {
-  const tag = (u.searchParams.get('utm_source') || '').toLowerCase();
   let host = '';
-  try { host = new URL(request.headers.get('referer') || '').hostname.toLowerCase(); } catch (e) { /* none */ }
-  if (host === u.hostname) return '';  // moving inside the site
-  for (const [name, re] of REF) if (re.test(host) || re.test(tag)) return name;
-  return host ? 'other' : '';
+  try { host = new URL(request.headers.get('referer') || '').hostname.toLowerCase(); } catch (e) { /* none or malformed */ }
+  if (host === u.hostname) return '';                 // moving inside the site
+  if (host) return classify(host) || 'other';
+  return TAGS.get((u.searchParams.get('utm_source') || '').toLowerCase()) || '';
 }
 
 async function count(env, path, cc) {
