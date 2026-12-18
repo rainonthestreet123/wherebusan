@@ -294,7 +294,7 @@ GUIDES = [
            'ko': '2026-12-18 확인. 공식: 리무진 시간표·정류장·요금·짐(부산시), 철도·환승 요금(부산교통공사), 어린이 무료(부산시), 택시 요금(부산택시조합). "약"이 붙은 값은 추정치예요.'}, 'tx': {
     'en': dict(
       title='Gimhae Airport to Busan (2026): light rail vs limousine vs taxi to Haeundae, Gwangalli, Seomyeon, Nampo — Wherebusan',
-      desc='Time and cost from Gimhae Airport (PUS) to Seomyeon, Haeundae and Busan Station: light rail from ₩1,600, limousine ₩6,000–9,500 (Haeundae takes 1 h 40 min), taxi about ₩20,000–40,000.',
+      desc='Time and cost from Gimhae Airport (PUS) to Seomyeon, Haeundae and Busan Station: light rail ₩1,600–1,800, limousine ₩6,000–9,500, taxi about ₩18,000–40,000 per car.',
       h1='Gimhae Airport to the city',
       lead='Short answer: Seomyeon, take the light rail (₩1,600). Haeundae, the light rail is cheapest and about as fast as the limousine; take Limousine 1 to skip the change with bags, or a taxi if 3–4 of you share.',
       secs=[('10-second pick', [
@@ -324,7 +324,7 @@ GUIDES = [
               ('Send your suitcase to the hotel', 'Zim Carry at the airport (domestic terminal 2nd floor, international terminal 3rd floor) stores bags and delivers them. Tel 1544-8215.')])]),
     'zh-TW': dict(
       title='金海機場到釜山市區（2026）：輕軌、機場巴士、計程車到海雲台・廣安里・西面・南浦比較｜Wherebusan',
-      desc='金海機場（PUS）到西面、海雲台、釜山站的時間與花費：輕軌 1,600 韓元起、機場巴士 6,000~9,500 韓元（到海雲台約 1 小時 40 分）、計程車約 2~4 萬韓元。',
+      desc='金海機場（PUS）到西面、海雲台、釜山站的時間與花費：輕軌 1,600~1,800 韓元、機場巴士 6,000~9,500 韓元、計程車一台約 18,000~40,000 韓元。',
       h1='金海機場到市區',
       lead='先說結論：住西面搭輕軌（1,600 韓元）。住海雲台，輕軌最便宜、時間和機場巴士差不多；帶行李不想轉車就搭機場巴士 1 號，3~4 人分攤就搭計程車。',
       secs=[('10 秒決定', [
@@ -354,7 +354,7 @@ GUIDES = [
               ('行李直送飯店', '機場的 Zim Carry（國內線航廈 2 樓、國際線航廈 3 樓）可以寄放也可以配送。電話 1544-8215。')])]),
     'ja': dict(
       title='金海空港から釜山市内へ（2026）：軽電鉄・リムジン・タクシーを海雲台・広安里・西面・南浦で比較｜Wherebusan',
-      desc='金海空港（PUS）から西面・海雲台・釜山駅までの時間と費用：軽電鉄 1,600ウォンから、リムジン 6,000〜9,500ウォン（海雲台まで約1時間40分）、タクシー約2〜4万ウォン。',
+      desc='金海空港（PUS）から西面・海雲台・釜山駅までの時間と費用：軽電鉄 1,600〜1,800ウォン、リムジン 6,000〜9,500ウォン、タクシー1台約18,000〜40,000ウォン。',
       h1='金海空港から市内へ',
       lead='結論：西面泊なら軽電鉄（1,600ウォン）。海雲台泊は軽電鉄がいちばん安く、所要時間もリムジンと同じくらい。荷物があって乗り換えたくなければリムジン1番、3〜4人ならタクシー。',
       secs=[('10秒で決める', [
@@ -384,7 +384,7 @@ GUIDES = [
               ('スーツケースをホテルへ送る', '空港の Zim Carry（国内線ターミナル2階、国際線ターミナル3階）で預かり・配送ができます。電話 1544-8215。')])]),
     'ko': dict(
       title='김해공항에서 부산 시내 가는 법 (2026): 해운대·광안리·서면·남포 경전철 vs 리무진 vs 택시 비교 | Wherebusan',
-      desc='김해공항(PUS)에서 서면·해운대·부산역까지 시간과 비용: 경전철 1,600원부터, 공항리무진 6,000~9,500원(해운대 약 1시간 40분), 택시 약 2~4만 원.',
+      desc='김해공항(PUS)에서 서면·해운대·부산역까지 시간과 비용: 경전철 1,600~1,800원, 공항리무진 6,000~9,500원, 택시 한 대 약 18,000~40,000원.',
       h1='김해공항에서 시내로',
       lead='결론부터: 서면이면 경전철(1,600원). 해운대는 경전철이 제일 싸고 리무진과 시간도 비슷해요. 짐이 많아 환승이 싫으면 리무진 1번, 3~4명이면 택시.',
       secs=[('10초 만에 고르기', [
