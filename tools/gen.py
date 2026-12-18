@@ -309,21 +309,31 @@ def main():
             return (f'<a class="row" href="{PASSURL[lang]}" target="_blank" rel="noopener sponsored"><span class="rt"><b>{e(pn)} <span class="chip">{e(SPON[lang])}</span></b><small>{e(pd)}</small></span><span class="chev"></span></a>')
         return (f'<a class="row" href="{PASSURL[lang]}" target="_blank" rel="noopener"><span class="rt"><b>{e(guides.PASS_OFF[lang][0])}</b><small>{e(guides.PASS_OFF[lang][1])}</small></span><span class="chev"></span></a>')
 
+    # Pure calculation, kept between /*vbp*/ markers so tools/test_passcalc.mjs can test the exact code shipped in the page.
+    VBP_JS = ('/*vbp*/function vbpCalc(sel,span){const t=sel.reduce((a,x)=>a+x.p,0),'
+              'A={"24":["24H","BIG3","BIG5"],"48":["48H","BIG3","BIG5"],"long":["BIG3","BIG5"],"unsure":["24H","48H","BIG3","BIG5"]}[span],'
+              'D={"24H":[55000,0,0],"48H":[85000,0,0],"BIG3":[45000,1,2],"BIG5":[65000,2,3]},'
+              'pp=sel.filter(x=>x.g=="P").map(x=>x.p).sort((a,b)=>b-a),bb=sel.filter(x=>x.g=="B").map(x=>x.p).sort((a,b)=>b-a),'
+              'opts=A.map(n=>{const[c,np,nb]=D[n];let r=0;if(np+nb)r=t-pp.slice(0,np).reduce((a,x)=>a+x,0)-bb.slice(0,nb).reduce((a,x)=>a+x,0);return{n,cost:c+r,rest:r}});'
+              'let best=null;if(span!="unsure"&&sel.length){best="none";let m=t;for(const o of opts)if(o.cost<m){m=o.cost;best=o.n}}return{t,opts,best}}/*vbp*/')
+
     def calc_html(lang):
         tx = guides.CALC_TX[lang]
+        spans = ''.join(f'<label class="row"><input type="radio" name="vbps" value="{v}"{" checked" if v == "unsure" else ""}><span class="rt"><b>{e(tx[k])}</b></span></label>'
+                        for v, k in (('24', 's24'), ('48', 's48'), ('long', 'slong'), ('unsure', 'sun')))
         rows = ''.join(f'<label class="row"><input type="checkbox" data-g="{gp}" data-p="{pr}"><span class="rt"><b>{e(nm[lang])}</b><small>{e(tx[gp])}</small></span><span class="rn">₩{pr:,}</span></label>'
                        for _, gp, pr, nm in guides.CALC_ITEMS)
-        js = ('<script>(()=>{const T=' + json.dumps({k: v for k, v in tx.items() if k not in ('h', 'note')}, ensure_ascii=False) + ';'
-              'const box=document.getElementById("vbpc"),out=document.getElementById("vbpr"),f=n=>n.toLocaleString("en-US"),'
-              'P=[["24H",55000,0,0],["48H",85000,0,0],["BIG3",45000,1,2],["BIG5",65000,2,3]];'
-              'function run(){const s=[...box.querySelectorAll("input:checked")].map(i=>({g:i.dataset.g,p:+i.dataset.p}));'
-              'if(!s.length){out.textContent=T.empty;return}const t=s.reduce((a,x)=>a+x.p,0),L=[T.sum.replace("{t}",f(t))];let best=["",t];'
-              'for(const[n,c,np,nb]of P){let cost=c,r=0;if(np+nb){const pp=s.filter(x=>x.g=="P").map(x=>x.p).sort((a,b)=>b-a),bb=s.filter(x=>x.g=="B").map(x=>x.p).sort((a,b)=>b-a);'
-              'const cov=pp.slice(0,np).reduce((a,x)=>a+x,0)+bb.slice(0,nb).reduce((a,x)=>a+x,0);r=t-cov;cost=c+r}'
-              'const d=t-cost;L.push(T.opt.replace("{n}",n).replace("{c}",f(cost))+(r?T.rest.replace("{r}",f(r)):"")+" · "+(d>0?T.save.replace("{d}",f(d)):d<0?T.more.replace("{d}",f(-d)):T.same));if(cost<best[1])best=[n,cost]}'
-              'if(best[0]=="24H"&&s.length>4)L.push(T.busy.replace("{n}",s.length));L.push(best[0]?T.best.replace("{n}",best[0]):T.none);out.innerHTML="";L.forEach((x,i)=>{const b=document.createElement(i==L.length-1?"b":"span");b.textContent=x;out.append(b,document.createElement("br"))})}'
-              'box.addEventListener("change",run);run()})()</script>')
-        return (f'<div class="list"><div class="sh"><h2>{e(tx["h"])}</h2></div><div class="rows" id="vbpc">{rows}</div>'
+        js = ('<script>(()=>{' + VBP_JS + 'const T=' + json.dumps({k: v for k, v in tx.items() if k not in ('h', 'note')}, ensure_ascii=False) + ';'
+              'const box=document.getElementById("vbpc"),sp=document.getElementById("vbps"),out=document.getElementById("vbpr"),f=n=>n.toLocaleString("en-US");'
+              'function run(){const sel=[...box.querySelectorAll("input:checked")].map(i=>({g:i.dataset.g,p:+i.dataset.p})),span=(sp.querySelector("input:checked")||{}).value||"unsure";'
+              'if(!sel.length){out.textContent=T.empty;return}const R=vbpCalc(sel,span),L=[T.sum.replace("{t}",f(R.t))];'
+              'for(const o of R.opts){const d=R.t-o.cost;L.push(T.opt.replace("{n}",o.n).replace("{c}",f(o.cost))+(o.rest?T.rest.replace("{r}",f(o.rest)):"")+" · "+(d>0?T.save.replace("{d}",f(d)):d<0?T.more.replace("{d}",f(-d)):T.same))}'
+              'if(span=="24"&&sel.length>4)L.push(T.busy.replace("{n}",sel.length));'
+              'L.push(R.best===null?T.unsure:R.best=="none"?T.none:T.best.replace("{n}",R.best));'
+              'out.innerHTML="";L.forEach((x,i)=>{const b=document.createElement(i==L.length-1?"b":"span");b.textContent=x;out.append(b,document.createElement("br"))})}'
+              'box.addEventListener("change",run);sp.addEventListener("change",run);run()})()</script>')
+        return (f'<div class="list"><div class="sh"><h2>{e(tx["h"])}</h2></div><p class="note">{e(tx["span"])}</p><div class="rows" id="vbps">{spans}</div>'
+                f'<div class="rows" id="vbpc" style="margin-top:12px">{rows}</div>'
                 f'<p class="note" id="vbpr" aria-live="polite">{e(tx["empty"])}</p><p class="note">{e(tx["note"])}</p></div>' + js)
 
     for g in guides.GUIDES:
