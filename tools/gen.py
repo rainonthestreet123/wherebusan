@@ -321,15 +321,12 @@ def main():
             body += f'<div class="list"><div class="rows">{extra}</div>' + (f'<p class="note">{e(AFF[lang])}</p>' if g.get('pass') or g.get('aff') else '') + '</div>'
             src = '<br>'.join(f'<a href="{u}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in g['src'])
             body += f'<p class="note">{e(guides.UPD[lang])}<br>{e(guides.SRC[lang])}:<br>{src}</p>' + area_links(lang)
-            # Article + FAQPage built from the same visible text (h1/lead and each section), with the sources as citations,
-            # so search engines and AI answer engines can quote one answer at a time and see where the numbers come from.
-            faq = [{'@type': 'Question', 'name': gx['h1'], 'acceptedAnswer': {'@type': 'Answer', 'text': gx['lead']}}]
-            faq += [{'@type': 'Question', 'name': h2, 'acceptedAnswer': {'@type': 'Answer', 'text': ' '.join(f'{a}: {b}' for a, b in rows)}} for h2, rows in gx['secs']]
-            ld = {'@context': 'https://schema.org', '@graph': [
-                {'@type': 'Article', 'headline': gx['h1'], 'inLanguage': HREFLANG[lang], 'dateModified': g.get('mod', '2026-12-11'),
-                 'description': gx['desc'], 'url': url, 'publisher': {'@type': 'Organization', 'name': 'Wherebusan', 'url': BASE + '/'},
-                 'citation': [u for _, u in g['src']]},
-                {'@type': 'FAQPage', 'inLanguage': HREFLANG[lang], 'url': url, 'mainEntity': faq}]}
+            # Article with the sources as citations, so search and AI answer engines can see where the numbers come from.
+            # (No FAQPage: section headings are not real questions. Add FAQ markup only for real on-page Q&A later.)
+            ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': gx['h1'], 'inLanguage': HREFLANG[lang],
+                  'dateModified': g.get('mod', '2026-12-11'), 'description': gx['desc'], 'url': url,
+                  'publisher': {'@type': 'Organization', 'name': 'Wherebusan', 'url': BASE + '/'},
+                  'citation': [u for _, u in g['src']]}
             LLMS.setdefault(lang, []).append((gx['h1'], url, gx['desc']))
             page(f'{sl}/guide/{g["slug"]}', lang, head(lang, gx['title'], gx['desc'], url, f'guide/{g["slug"]}/', ld), {'lang': lang, 'doc': 1, 'path': f'guide/{g["slug"]}/', 'near': g['area']}, body)
             urls.append(url)
