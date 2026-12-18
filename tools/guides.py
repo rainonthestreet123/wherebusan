@@ -398,3 +398,29 @@ for _g in GUIDES:  # link the existing guides to the new ones
         _g['see'].append('gimhae-late-arrival')
     if _g['slug'] == 'transit-card':
         _g.setdefault('see', []).append('visit-busan-pass')
+# Denser cross-links between guides (#15): each pair below links both ways where it helps a reader.
+SEE_MORE = {'gyeongju-day-trip': ['visit-busan-pass'], 'visit-busan-pass': ['gyeongju-day-trip'],
+            'gimhae-late-arrival': ['busan-esim'], 'busan-esim': ['gimhae-late-arrival'],
+            'taxi': ['gimhae-late-arrival'], 'luggage-storage': ['gyeongju-day-trip'],
+            'paying-by-card': ['gimhae-late-arrival']}
+for _g in GUIDES:
+    for _s in SEE_MORE.get(_g['slug'], []):
+        if _s not in _g.setdefault('see', []):
+            _g['see'].append(_s)
+# Guides shown on each area page right under the toilet list (#15). Picked by what the guide covers there.
+AREA_GUIDES = {
+  'haeundae': ['visit-busan-pass', 'taxi', 'busan-esim'],
+  'gwangalli': ['taxi', 'transit-card'],
+  'seomyeon': ['transit-card', 'restaurant-reservation', 'paying-by-card'],
+  'busan-station': ['gyeongju-day-trip', 'luggage-storage', 'transit-card'],
+  'nampo': ['visit-busan-pass', 'paying-by-card'],
+  'jagalchi': ['paying-by-card', 'restaurant-reservation'],
+  'gamcheon': ['taxi', 'transit-card'],
+  'huinnyeoul': ['taxi', 'transit-card'],
+  'songdo': ['visit-busan-pass', 'transit-card'],
+  'taejongdae': ['taxi', 'transit-card'],
+  'centum': ['paying-by-card', 'transit-card'],
+  'songjeong': ['taxi', 'transit-card'],
+  'haedong-yonggungsa': ['visit-busan-pass', 'taxi'],
+  'gimhae-airport': ['gimhae-airport-to-city', 'gimhae-late-arrival', 'busan-esim'],
+}
