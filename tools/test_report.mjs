@@ -23,25 +23,37 @@ assert.equal(c.unknown, 9);
 assert.equal(c.old, 7);
 const t = pageTable(pv, aff, AFF, pages);
 const row = p => t.rows.find(r => r.path === p);
-assert.equal(t.rows.length, 5);                          // 4 listed pages + centum
+assert.equal(t.rows.length, 4);                          // only listed pages
+assert.equal(t.extra.length, 1);                         // centum: clicked, not listed
+assert.equal(t.extraClicks, 1);
 assert.ok(!row('/en/seomyeon/'));
 assert.equal(row('/en/guide/busan-esim/').rate, 5 / 40);
 assert.equal(row('/ja/guide/busan-esim/').small, true);  // 10 views: small sample
 assert.equal(row('/en/guide/taxi/').pv, 0);
 assert.equal(row('/en/guide/taxi/').rate, null);         // 0 views is not "small sample" and has no rate
 assert.equal(row('/en/guide/taxi/').small, false);
-assert.equal(row('/en/centum/').rate, null);
-assert.equal(t.pv, 75); assert.equal(t.clicks, 7);
+assert.ok(!row('/en/centum/'));
+assert.equal(t.extra[0].path, '/en/centum/');
+assert.equal(t.pv, 75); assert.equal(t.clicks, 6);                        // centum's click is not in the fixed total
 assert.equal(t.zeroClick20, 1);                          // haeundae: 25 views, 0 clicks
-assert.equal(t.noViews, 2);                              // taxi, centum
+assert.equal(t.noViews, 1);                              // taxi
 assert.equal(t.rows[0].path, '/en/guide/busan-esim/');   // sorted by views
 const many = Array.from({ length: 8 }, (_, i) => `/en/p${i}/`);
 const t2 = pageTable(many.map((p, i) => ({ path: p, n: 30 })), [], AFF, many);
 assert.equal(t2.zeroClick20, 8);                         // pages outside the top 5 still count in the totals
 assert.equal(t2.pv, 240);
 const txt = pageLines(t);
-assert.match(txt, /제휴 페이지 5곳: 조회 75 · 제휴 클릭 7/);
+assert.match(txt, /제휴 페이지 4곳: 조회 75 · 제휴 클릭 6/);
+assert.match(txt, /목록 밖 페이지 클릭 1 \(\/en\/centum\/ 1\)/);
 assert.match(txt, /표본 적음/);
 assert.match(txt, /구 방식\(호스트만\) 클릭 7/);
 assert.equal(pageLines(pageTable([], [], AFF, [])), '');
+// Same views on an unlisted runtime page, with 0 and with 1 click: the fixed denominator must not move.
+const pv3 = [{ path: '/en/guide/taxi/', n: 50 }, { path: '/en/seomyeon/', n: 80 }];
+const a0 = pageTable(pv3, [], AFF, ['/en/guide/taxi/']);
+const a1 = pageTable(pv3, [{ a: 'klook.tpx.lt/A@/en/seomyeon/', n: 1 }], AFF, ['/en/guide/taxi/']);
+assert.deepEqual([a0.rows.length, a0.pv, a0.clicks, a0.zeroClick20], [1, 50, 0, 1]);
+assert.deepEqual([a1.rows.length, a1.pv, a1.clicks, a1.zeroClick20], [1, 50, 0, 1]);
+assert.equal(a0.extraClicks, 0); assert.equal(a1.extraClicks, 1);
+assert.equal(a1.extra[0].pv, 80);
 console.log('report tests ok');

@@ -16,20 +16,25 @@ export function clicksByPage(affRows, AFF) {
   return { by, old, unknown };
 }
 
-// One row per page that shows an affiliate link or got a click: PV, clicks, clicks per view.
+// One row per page. Totals use a fixed denominator: pages whose HTML carries an affiliate row (`pages`).
+// Clicks from other pages (e.g. the app's transit tab) are kept, but counted apart so a week with or
+// without such a click does not change which pages the totals cover.
 export function pageTable(pvRows, affRows, AFF, pages) {
   const pv = new Map(pvRows.map(r => [r.path, Number(r.n)]));
   const { by, old, unknown } = clicksByPage(affRows, AFF);
-  const paths = new Set([...pages, ...by.keys()]);  // a click from a page not in the list still counts (e.g. the app's transit tab)
-  const rows = [...paths].map(path => {
+  const fixed = new Set(pages);
+  const row = path => {
     const v = pv.get(path) || 0, c = by.get(path) || 0;
     return { path, pv: v, clicks: c, rate: v ? c / v : null, small: v > 0 && v < 20 };
-  });
-  rows.sort((x, y) => y.pv - x.pv || y.clicks - x.clicks || (x.path < y.path ? -1 : 1));
-  const sum = (k) => rows.reduce((s, r) => s + r[k], 0);
+  };
+  const order = (x, y) => y.pv - x.pv || y.clicks - x.clicks || (x.path < y.path ? -1 : 1);
+  const rows = [...fixed].map(row).sort(order);
+  const extra = [...by.keys()].filter(p => !fixed.has(p)).map(row).sort(order);
+  const sum = (list, k) => list.reduce((s, r) => s + r[k], 0);
   return {
-    rows, old, unknown,
-    pv: sum('pv'), clicks: sum('clicks'),
+    rows, extra, old, unknown,
+    pv: sum(rows, 'pv'), clicks: sum(rows, 'clicks'),
+    extraClicks: sum(extra, 'clicks'),
     zeroClick20: rows.filter(r => r.pv >= 20 && r.clicks === 0).length,
     noViews: rows.filter(r => r.pv === 0).length,
   };
@@ -37,7 +42,7 @@ export function pageTable(pvRows, affRows, AFF, pages) {
 
 // Telegram lines. "조회당 제휴 클릭" is clicks / views (can pass 100% with repeat clicks) — not a purchase rate.
 export function pageLines(t, top = 5) {
-  if (!t.rows.length) return '';
+  if (!t.rows.length && !t.extra.length) return '';
   const pct = r => r.rate === null ? '-' : (r.rate * 100).toFixed(1) + '%';
   const out = [`제휴 페이지 ${t.rows.length}곳: 조회 ${t.pv} · 제휴 클릭 ${t.clicks}` + (t.pv ? ` · 조회당 제휴 클릭 ${(t.clicks / t.pv * 100).toFixed(1)}%` : '')];
   for (const r of t.rows.slice(0, top).filter(r => r.pv || r.clicks)) {
@@ -46,6 +51,7 @@ export function pageLines(t, top = 5) {
   const notes = [];
   if (t.zeroClick20) notes.push(`조회 20 이상인데 클릭 0: ${t.zeroClick20}곳`);
   if (t.noViews) notes.push(`조회 0: ${t.noViews}곳`);
+  if (t.extra.length) notes.push(`목록 밖 페이지 클릭 ${t.extraClicks} (${t.extra.slice(0, 3).map(r => `${r.path} ${r.clicks}`).join(', ')})`);
   if (t.unknown) notes.push(`출처 페이지 없음/? 클릭 ${t.unknown}`);
   if (t.old) notes.push(`구 방식(호스트만) 클릭 ${t.old}`);
   if (notes.length) out.push('  ' + notes.join(' · '));
