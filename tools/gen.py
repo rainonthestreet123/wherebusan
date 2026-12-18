@@ -320,8 +320,8 @@ def main():
               'if(!s.length){out.textContent=T.empty;return}const t=s.reduce((a,x)=>a+x.p,0),L=[T.sum.replace("{t}",f(t))];let best=["",t];'
               'for(const[n,c,np,nb]of P){let cost=c,r=0;if(np+nb){const pp=s.filter(x=>x.g=="P").map(x=>x.p).sort((a,b)=>b-a),bb=s.filter(x=>x.g=="B").map(x=>x.p).sort((a,b)=>b-a);'
               'const cov=pp.slice(0,np).reduce((a,x)=>a+x,0)+bb.slice(0,nb).reduce((a,x)=>a+x,0);r=t-cov;cost=c+r}'
-              'const d=t-cost;L.push(T.opt.replace("{n}",n).replace("{c}",f(cost))+(r?T.rest.replace("{r}",f(r)):"")+" · "+(d>0?T.save.replace("{d}",f(d)):T.more.replace("{d}",f(-d))));if(cost<best[1])best=[n,cost]}'
-              'L.push(best[0]?T.best.replace("{n}",best[0]):T.none);out.innerHTML="";L.forEach((x,i)=>{const b=document.createElement(i==L.length-1?"b":"span");b.textContent=x;out.append(b,document.createElement("br"))})}'
+              'const d=t-cost;L.push(T.opt.replace("{n}",n).replace("{c}",f(cost))+(r?T.rest.replace("{r}",f(r)):"")+" · "+(d>0?T.save.replace("{d}",f(d)):d<0?T.more.replace("{d}",f(-d)):T.same));if(cost<best[1])best=[n,cost]}'
+              'if(best[0]=="24H"&&s.length>4)L.push(T.busy.replace("{n}",s.length));L.push(best[0]?T.best.replace("{n}",best[0]):T.none);out.innerHTML="";L.forEach((x,i)=>{const b=document.createElement(i==L.length-1?"b":"span");b.textContent=x;out.append(b,document.createElement("br"))})}'
               'box.addEventListener("change",run);run()})()</script>')
         return (f'<div class="list"><div class="sh"><h2>{e(tx["h"])}</h2></div><div class="rows" id="vbpc">{rows}</div>'
                 f'<p class="note" id="vbpr" aria-live="polite">{e(tx["empty"])}</p><p class="note">{e(tx["note"])}</p></div>' + js)
