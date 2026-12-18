@@ -3,11 +3,12 @@
 Modes:
   changed  pages whose index.html changed between two commits (push to main). A missing/unknown base commit
            is an error, not "no changes" — use a manual run for the first time or after a force-push.
-  guides   every guide URL in sitemap.xml (manual run; e.g. the first time, so earlier guides are not missed)
-  urls     URLs given by hand, one per line, all on this site
+  guides   every guide URL in sitemap.xml (manual run, only when every guide really changed — IndexNow asks not to
+           resubmit unchanged pages)
+  urls     public page URLs given by hand, one per line (canonical paths only: no query, /api/ or files)
 
-Before sending, waits (bounded) until production serves this commit: the key file must return the key, and the
-first page in the list must be byte-identical to the file in this checkout. A 200/202 reply means IndexNow
+Before sending, waits (bounded) until production serves this commit: the key file must return the key, EVERY listed
+page must be byte-identical to the file in this checkout, and a page that no longer exists must answer 404/410. A 200/202 reply means IndexNow
 received and accepted the list — not that anything was indexed or will be cited.
 """
 import hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.request
@@ -51,37 +52,62 @@ def guides():
     return sorted(set(re.findall(r'<loc>(https://wherebusan\.pages\.dev/[a-z-]+/guide/[a-z0-9-]+/)</loc>', sm)))
 
 
+PUBLIC = re.compile(r'https://wherebusan\.pages\.dev/(?:(?:en|zh-tw|ja|ko)/(?:[a-z0-9-]+/){0,2})?')
+
+
 def manual(text):
+    """Only canonical public page paths: no query, fragment, /api/ or files."""
     urls = [u.strip() for u in text.splitlines() if u.strip()]
-    bad = [u for u in urls if not u.startswith(BASE)]
+    bad = [u for u in urls if not PUBLIC.fullmatch(u)]
     if bad:
-        sys.exit(f'not on this site: {bad[:3]}')
+        sys.exit(f'not a public page URL on this site: {bad[:3]}')
     return urls
 
 
 def fetch(u):
-    req = urllib.request.Request(u + ('&' if '?' in u else '?') + f'cb={time.time():.0f}', headers={'user-agent': 'wherebusan-indexnow-check'})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return r.status, r.read()
+    req = urllib.request.Request(u + f'?cb={time.time():.0f}', headers={'user-agent': 'wherebusan-indexnow-check'})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.status, r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, b''
 
 
-def wait_live(k, urls, tries=30, gap=20):
-    want_key = k.encode()
-    page = urls[0]
-    local = url_to_path(page)
-    want = hashlib.sha256(open(local, 'rb').read()).hexdigest() if os.path.exists(local) else None
+def expected(urls):
+    """URL -> sha256 of this checkout's file, or None for a page that was removed (must answer 404/410)."""
+    out = {}
+    for u in urls:
+        p = url_to_path(u)
+        out[u] = hashlib.sha256(open(p, 'rb').read()).hexdigest() if os.path.exists(p) else None
+    return out
+
+
+def live_ok(k, want, get=fetch):
+    """True only if the key file and EVERY listed URL already match this commit."""
+    ks, kb = get(f'{BASE}{k}.txt')
+    if ks != 200 or kb.strip() != k.encode():
+        return False, 'key file not live'
+    for u, h in want.items():
+        st, body = get(u)
+        if h is None:
+            if st not in (404, 410):
+                return False, f'{u} should be gone, got {st}'
+        elif st != 200 or hashlib.sha256(body).hexdigest() != h:
+            return False, f'{u} not updated yet ({st})'
+    return True, 'all live'
+
+
+def wait_live(k, urls, tries=30, gap=20, get=fetch, sleep=time.sleep):
+    want = expected(urls)
     for i in range(tries):
         try:
-            ks, kb = fetch(f'{BASE}{k}.txt')
-            ps, pb = fetch(page)
-            ok_key = ks == 200 and kb.strip() == want_key
-            ok_page = ps == 200 and (want is None or hashlib.sha256(pb).hexdigest() == want)
-            print(f'check {i + 1}: key {"ok" if ok_key else ks} · {page} {"ok" if ok_page else "not yet"}')
-            if ok_key and ok_page:
-                return
+            ok, why = live_ok(k, want, get)
         except (urllib.error.URLError, TimeoutError) as e:
-            print(f'check {i + 1}: {e}')
-        time.sleep(gap)
+            ok, why = False, str(e)
+        print(f'check {i + 1}: {why}')
+        if ok:
+            return
+        sleep(gap)
     sys.exit('production did not serve this commit in time; nothing was sent')
 
 

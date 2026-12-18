@@ -22,12 +22,13 @@ function affLine(rows, total) {
 import { tg } from './_tg.js';
 // Arrivals from outside the site by source category (AI assistants listed first).
 const AI = ['chatgpt', 'perplexity', 'gemini', 'copilot', 'claude'];
-function refLine(rows) {
-  if (!rows.length) return '외부 유입 추정: 0건 (집계는 2026-12-18 배포 이후부터, 첫 주는 일부 기간)';
+function refLine(rows, from) {
+  const partial = from < '2026-12-19';  // counting started on 2026-12-18 (UTC); a week that starts earlier is partial
+  if (!rows.length) return '외부 유입 추정: 0건' + (partial ? ' (집계는 2026-12-18부터라 일부 기간)' : '');
   const m = Object.fromEntries(rows.map(r => [r.r, r.n]));
   const ai = AI.filter(k => m[k]).map(k => `${k} ${m[k]}`), ai_n = AI.reduce((s, k) => s + (m[k] || 0), 0);
   const rest = rows.filter(r => !AI.includes(r.r)).map(r => `${r.r} ${r.n}`);
-  return `외부 유입 추정(조회 횟수, 방문자·구매 아님): AI ${ai_n}` + (ai.length ? ` (${ai.join(', ')})` : '') + (rest.length ? ` · ${rest.join(', ')}` : '');
+  return `외부 유입 추정(조회 횟수, 방문자·구매 아님${partial ? ', 집계 시작 주라 일부 기간' : ''}): AI ${ai_n}` + (ai.length ? ` (${ai.join(', ')})` : '') + (rest.length ? ` · ${rest.join(', ')}` : '');
 }
 // Weekly summary to the operator's Telegram. Triggered by GitHub Actions every Monday; sends at most once per 2 days.
 const ago = d => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
@@ -89,7 +90,7 @@ export async function onRequestGet({ env }) {
     `사람 추정 조회 ${n}회 (그 전 7일 ${p}회) · 걸러낸 봇 ${bots.results[0].n}회 (조회 수, 방문자 수 아님)`,
     cc.results.length ? '국가: ' + cc.results.map(r => `${r.cc} ${pct(r.n)}`).join(', ') : '',
     pages.results.length ? '많이 본 페이지:\n' + pages.results.map(r => `  ${r.path} ${r.n}`).join('\n') : '',
-    refLine(refs.results),
+    refLine(refs.results, d7),
     affLine(aff.results, affN),
     pageLines(pageTable(allPages.results, aff.results, AFF, AFFPAGES)),
     `(아래는 최근 7×24시간) 하트 ${hearts} · 평가 ${rates} · 알림 신청 ${subs} (누적 ${subsAll})`,

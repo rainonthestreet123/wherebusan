@@ -5,8 +5,8 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'changed | guides (all guide URLs, e.g. first run) | urls'
-        default: guides
+        description: 'urls (default) | guides (only if every guide changed) | changed'
+        default: urls
         required: true
       urls:
         description: 'mode=urls: one URL per line'

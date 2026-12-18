@@ -35,5 +35,5 @@ assert.match(sent, /UTC 2026-12-14 ~ 2026-12-20, 완결된 7일/);
 assert.match(sent, /사람 추정 조회 40회 \(그 전 7일 505회\)/);
 assert.match(sent, /\/en\/guide\/busan-esim\/ 조회 40 · 클릭 4 · 10\.0%/);
 assert.doesNotMatch(sent, /1000|1040|54/);
-assert.match(sent, /외부 유입 추정\(조회 횟수, 방문자·구매 아님\): AI 3 \(chatgpt 3\) · google 2/);
+assert.match(sent, /외부 유입 추정\(조회 횟수, 방문자·구매 아님, 집계 시작 주라 일부 기간\): AI 3 \(chatgpt 3\) · google 2/);
 console.log('report D1 test ok\n---\n' + sent);
