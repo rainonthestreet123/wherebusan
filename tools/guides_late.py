@@ -17,18 +17,18 @@ GUIDES = [
       title='Landing late at Gimhae Airport (2026): last train, last bus, night taxi and cash — Wherebusan',
       desc='Arriving at Busan Gimhae Airport at night: limousines stop around 21:30, the light rail runs to about midnight, taxis add 20–30% after 23:00, and exchange counters close around 21:00.',
       h1='Landing late at Gimhae Airport',
-      lead='Short answer: after about 21:30 the airport limousines are gone, so it is the light rail plus metro (until about midnight) or a taxi. Exchange counters close around 21:00, so arrive with a card that works or some won. Checked on 18 December 2026.',
+      lead='Short answer: after about 21:30 the airport limousines are gone, so it is the light rail plus metro (until about midnight) or a taxi. Exchange counters are listed as closing around 21:00, so arrive with a card that works or some won. Checked on 18 December 2026.',
       secs=[('What is still running', [
               ('Airport limousine', 'Last bus from the airport about 21:30 (Line 2, Seomyeon) and 21:40 (Line 1, Haeundae).'),
               ('Light rail', 'The Busan–Gimhae Light Rail runs until about midnight. The last train toward Sasang leaves around 00:09.'),
               ('Metro connection', 'Busan Metro runs until about midnight, but the last connecting train at Sasang (Line 2) or Daejeo (Line 3) can leave before your light rail arrives. After about 22:30, check the last metro in a transit app before you set off.'),
               ('The airport closes at night', 'Gimhae is not a 24-hour airport, so plan to leave the terminal rather than wait there for the first train.')]),
             ('Taxi at night', [
-              ('Night surcharge', 'Busan taxis add 20% from 23:00 to 04:00, and 30% between midnight and 02:00.'),
+              ('Night surcharge', 'Under the fare table Busan introduced in June 2023, taxis add 20% from 23:00 to 04:00 and 30% between midnight and 02:00. The meter adds it automatically.'),
               ('Where', 'Use the official taxi rank outside arrivals and check the meter is on. Card payment is accepted in most taxis.'),
               ('Easier with an app', 'k.ride or Kakao T shows the route and lets you pay by card. Set it up before you fly.')]),
             ('Cash and transport cards', [
-              ('Exchange counters', 'The bank exchange counters at Gimhae close around 21:00. There is no 24-hour exchange at the airport.'),
+              ('Exchange counters', 'The bank exchange counters at Gimhae are listed as closing around 21:00. Do not count on finding one open after a late flight.'),
               ('What to do instead', 'Pay the taxi by card, or use an ATM that accepts foreign cards. Exchange money in town the next day.'),
               ('Transport card top-up', 'Light rail stations have machines that top up a T-money card with Korean won cash.')]),
             ('Best plan by arrival time', [
@@ -46,11 +46,11 @@ GUIDES = [
               ('轉乘地鐵', '釜山地鐵開到午夜左右，但沙上（2 號線）或大渚（3 號線）的末班可能在輕軌到站前就開走了。22:30 以後出發，先用交通 App 查好末班地鐵。'),
               ('機場晚上會關', '金海不是 24 小時機場，不要打算在航廈裡等首班車。')]),
             ('深夜計程車', [
-              ('深夜加成', '釜山計程車 23:00～04:00 加收 20%，午夜到 02:00 加收 30%。'),
+              ('深夜加成', '依釜山 2023 年 6 月起實施的費率，23:00～04:00 加收 20%，午夜到 02:00 加收 30%。跳表會自動計算。'),
               ('在哪搭', '到入境大廳外的正規計程車招呼站，確認有跳表。大部分計程車可刷卡。'),
               ('用 App 比較方便', 'k.ride 或 Kakao T 可以看路線、用卡付款。出發前先設定好。')]),
             ('現金與交通卡', [
-              ('換錢所', '金海機場的銀行換錢所約 21:00 關門，機場沒有 24 小時換錢。'),
+              ('換錢所', '金海機場的銀行換錢所標示約 21:00 關門。晚班機抵達時，別指望還有換錢所開著。'),
               ('替代方法', '計程車刷卡，或用接受海外卡的 ATM。隔天再到市區換錢。'),
               ('交通卡儲值', '輕軌站有機器可以用韓元現金儲值 T-money。')]),
             ('依抵達時間怎麼走', [
@@ -68,11 +68,11 @@ GUIDES = [
               ('地下鉄への乗り換え', '釜山の地下鉄は0時ごろまでですが、沙上（2号線）や大渚（3号線）の最終は軽電鉄が着く前に出てしまうことがあります。22:30以降は、出発前に乗換アプリで最終電車を確認してください。'),
               ('空港は夜閉まる', '金海は24時間空港ではないので、ターミナルで始発を待つのはやめましょう。')]),
             ('深夜のタクシー', [
-              ('深夜割増', '釜山のタクシーは23:00〜04:00が20%増し、0時〜2時は30%増しです。'),
+              ('深夜割増', '釜山で2023年6月から使われている料金表では、23:00〜04:00が20%増し、0時〜2時は30%増し。メーターが自動で加算します。'),
               ('乗り場', '到着ロビーを出た正規のタクシー乗り場から乗り、メーターが動いているか確認を。ほとんどのタクシーでカードが使えます。'),
               ('アプリが楽', 'k.ride や Kakao T ならルートが見えてカード払いもできます。出発前に設定しておきましょう。')]),
             ('現金と交通カード', [
-              ('両替所', '金海空港の銀行の両替所は21時ごろに閉まります。空港に24時間の両替はありません。'),
+              ('両替所', '金海空港の銀行の両替所は21時ごろまでと案内されています。遅い便では開いている前提にしないでください。'),
               ('代わりに', 'タクシーはカード払い、または海外カード対応のATMを使い、両替は翌日に市内で。'),
               ('交通カードのチャージ', '軽電鉄の駅には、ウォン現金でT-moneyにチャージできる機械があります。')]),
             ('到着時刻別のおすすめ', [
@@ -90,11 +90,11 @@ GUIDES = [
               ('지하철 환승', '부산 지하철은 자정 무렵까지지만, 사상(2호선)·대저(3호선) 환승 막차가 경전철 도착 전에 끊길 수 있어요. 22:30 넘어서 출발하면 길찾기 앱으로 막차부터 확인하세요.'),
               ('공항은 밤에 닫아요', '김해는 24시간 공항이 아니라, 터미널에서 첫차를 기다리는 건 안 돼요.')]),
             ('심야 택시', [
-              ('심야 할증', '부산 택시는 23:00~04:00에 20%, 자정~02:00에는 30% 할증이 붙어요.'),
+              ('심야 할증', '2023년 6월부터 쓰는 부산 요금표 기준으로 23:00~04:00에 20%, 자정~02:00에는 30% 할증이 붙어요. 미터기가 알아서 계산해요.'),
               ('타는 곳', '입국장 밖 정식 택시 승강장에서 타고 미터기가 켜졌는지 확인하세요. 대부분 카드 결제가 돼요.'),
               ('앱이 편해요', 'k.ride나 카카오T는 경로가 보이고 카드로 낼 수 있어요. 출국 전에 깔아두세요.')]),
             ('현금과 교통카드', [
-              ('환전소', '김해공항 은행 환전소는 21시쯤 닫아요. 공항에 24시간 환전은 없어요.'),
+              ('환전소', '김해공항 은행 환전소는 21시쯤까지로 안내돼 있어요. 늦은 비행기면 열려 있을 거라고 기대하지 마세요.'),
               ('대신 이렇게', '택시는 카드로 내거나 해외카드 되는 ATM을 쓰고, 환전은 다음 날 시내에서.'),
               ('교통카드 충전', '경전철역에 원화 현금으로 티머니를 충전하는 기계가 있어요.')]),
             ('도착 시간별 추천', [
