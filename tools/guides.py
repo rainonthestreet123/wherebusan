@@ -426,6 +426,9 @@ PASS = {'en': ('Visit Busan Pass', 'Transport and attractions in one pass, sold 
         'zh-TW': ('Visit Busan Pass', '交通加景點的通票，可在 KKday 購買。'),
         'ja': ('Visit Busan Pass', '交通と観光地がセットのパス。Klook で買えます。'),
         'ko': ('비짓부산패스', '교통과 관광지를 묶은 패스. Klook에서 살 수 있어요.')}
+# Pass link that is not an affiliate link (used where Klook does not sell the pass): official site.
+PASS_OFF = {'en': ('Visit Busan Pass official site', 'Buy or check current terms on the official site.'), 'zh-TW': ('Visit Busan Pass 官方網站', '在官方網站購買或確認最新條款。'),
+            'ja': ('Visit Busan Pass 公式サイト', '公式サイトで購入・最新の条件を確認。'), 'ko': ('비짓부산패스 공식 사이트', '공식 사이트에서 사거나 최신 조건을 확인하세요. 한국어 클룩에선 이 상품이 안 열려요(2026-12-18).')}
 NEAR = {'en': 'Toilets near {a}', 'zh-TW': '{a}附近的廁所', 'ja': '{a}周辺のトイレ', 'ko': '{a} 근처 화장실'}
 
 AFFS = {
@@ -465,6 +468,7 @@ SEE_H = {'en': 'Related guides', 'zh-TW': '相關攻略', 'ja': '関連ガイド
 import guides_buy as _gb  # noqa: E402  buying-decision guides live in their own file
 GUIDES += _gb.GUIDES
 NAMES.update(_gb.NAMES)
+CALC_ITEMS, CALC_TX = _gb.CALC_ITEMS, _gb.CALC_TX
 import guides_trip as _gt  # noqa: E402  day trips
 GUIDES += _gt.GUIDES
 NAMES.update(_gt.NAMES)
