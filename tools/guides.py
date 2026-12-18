@@ -10,6 +10,9 @@ S_KRIDE = ('Korea Times: Kakao Mobility launches k.ride for foreigners', 'https:
 S_LUG = ('Busan City: luggage storage in Busan', 'https://www.busan.go.kr/intobusan-BTS-BOF-en/checkroom')
 S_LIMO = ('Busan City: airport limousine routes and fares from 2026-01-05', 'https://www.busan.go.kr/eng/bsnews01/1714674')
 S_BGL = ('Creatrip: Gimhae Airport guide 2026', 'https://creatrip.com/en/blog/1435')
+S_TAXI = ('Busan City: taxi fares from 2023-06-01 (base ₩4,800, night 20–30%)', 'https://www.busan.go.kr/nbtnewsBU/1565618')
+S_R2R_AP = ('Rome2rio: Gimhae Airport to Haeundae and Busan Station (time and taxi estimates)', 'https://www.rome2rio.com/s/Gimhae-Airport-Int-l-Terminal/Haeundae-Beach-Station')
+S_CRT_AP = ('Creatrip: Busan transport summary 2026 (taxi to Nampo)', 'https://creatrip.com/en/news/852')
 S_CT = ('VisitKorea: CATCHTABLE GLOBAL', 'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1590988')
 
 LINK = {'en': 'Guides for getting around Busan', 'zh-TW': '釜山旅遊實用攻略', 'ja': '釜山旅行お役立ちガイド', 'ko': '부산 여행 실용 가이드'}
@@ -275,61 +278,85 @@ GUIDES = [
               ('예약금', '예약금을 받는 식당도 있는데 해외 발급 카드로 낼 수 있어요.'),
               ('웨이팅', '현장이나 원격으로 줄을 걸어둘 수 있어서 계속 서 있지 않아도 돼요.')])])}},
   # ------------------------------------------------------------------ airport arrival
-  {'slug': 'gimhae-airport-to-city', 'area': 'gimhae-airport', 'src': [S_LIMO, S_BGL, S_LUG], 'aff': ['transfer', 'esim', 'yesim', 'hotel'], 'tx': {
+  {'slug': 'gimhae-airport-to-city', 'area': 'gimhae-airport', 'mod': '2026-12-18', 'src': [S_LIMO, S_TAXI, S_R2R_AP, S_CRT_AP, S_BGL, S_LUG], 'aff': ['transfer', 'esim', 'yesim', 'hotel'], 'tx': {
     'en': dict(
-      title='Gimhae Airport to Busan city (2026): light rail, airport limousine to Haeundae and Seomyeon, transfers — Wherebusan',
-      desc='How to get from Gimhae Airport (PUS) to Seomyeon, Haeundae and Busan Station: light rail from ₩1,600, limousine buses ₩6,000–9,500 (no cash), private transfers.',
+      title='Gimhae Airport to Busan (2026): light rail vs limousine vs taxi to Haeundae, Seomyeon, Busan Station — Wherebusan',
+      desc='Time and cost from Gimhae Airport (PUS) to Seomyeon, Haeundae and Busan Station: light rail from ₩1,600, limousine ₩6,000–9,500 (Haeundae takes 1 h 40 min), taxi about ₩20,000–40,000.',
       h1='Gimhae Airport to the city',
-      lead='Short answer: staying in Seomyeon, take the light rail. Staying in Haeundae with big bags, take Airport Limousine 1 or a private transfer.',
-      secs=[('Light rail + metro', [
+      lead='Short answer: Seomyeon, take the light rail. Haeundae, take Limousine 1 if you have time (about 1 h 40 min, ₩9,500) or a taxi if you do not (about 30 min, roughly ₩33,000–40,000).',
+      secs=[('Pick by where you stay', [
+              ('Seomyeon', 'Light rail + Line 2: about 40 min, from ₩1,600. Limousine 2: about 50 min, ₩6,000, but it leaves only every 60–80 min. Taxi: about 20–30 min, roughly ₩20,000.'),
+              ('Haeundae', 'Limousine 1: about 1 h 40 min to Haeundae Beach, ₩9,500. Light rail + Line 2: about 70 min, from ₩1,600, with a long change at Sasang. Taxi: about 25–40 min, roughly ₩33,000–40,000.'),
+              ('Busan Station · Nampo', 'No limousine goes here. Light rail + metro: about 55–65 min. Taxi: about 20–30 min, roughly ₩20,000–25,000.'),
+              ('Three of you going to Haeundae', 'Three limousine tickets cost ₩28,500. One taxi costs roughly ₩33,000–40,000 and gets you there about an hour sooner.'),
+              ('Take a taxi or pickup when', 'You land after 21:30, you have more than two bags each (limousines allow two bags, 30 kg in total), or you are tired. From 23:00 taxis add 20%, and 30% from 00:00 to 02:00.')]),
+            ('Light rail + metro', [
               ('Cheapest', 'Take the Busan–Gimhae Light Rail from the airport station and change to Metro Line 2 at Sasang or Line 3 at Daejeo. The base fare from the airport is ₩1,600.'),
               ('Best for Seomyeon', 'One change gets you to Seomyeon. Haeundae takes more changes, and Sasang Station has long walks and stairs with a big suitcase.')]),
             ('Airport limousine buses', [
-              ('Limousine 2: Seomyeon · Bujeon', '₩6,000, about 50 minutes. Stops at Jurye Station, Dong-Eui University Station, Seomyeon Station (Lotte Department Store), Bujeon Market and Bujeon Station. From the airport 07:20 to 21:30.'),
-              ('Limousine 1: Haeundae · Gijang', '₩9,500. Stops include Shinsegae Centum City, BEXCO, Hanwha Resort, Haeundae Beach and Jangsan Station. Last bus from the airport 21:40.'),
-              ('Paying', 'No cash. Pay by card or transport card if seats are left, buy at the kiosk on the airport 1st floor by Gate 4, or book in the Bustago app.')]),
+              ('Limousine 2: Seomyeon · Bujeon', '₩6,000, about 50 minutes. Stops at Jurye Station, Dong-Eui University Station, Seomyeon Station (Lotte Department Store), Bujeon Market and Bujeon Station. From the airport 07:20 to 21:30, every 60–80 minutes, so check the next departure first.'),
+              ('Limousine 1: Haeundae · Gijang', '₩9,500. It stops at Shinsegae Centum City and BEXCO first, so Haeundae Beach is about 1 h 40 min from the airport. Also Hanwha Resort and Jangsan Station. From the airport 07:10 to 21:40.'),
+              ('Paying', 'No cash. Pay by card or transport card if seats are left, buy at the kiosk on the airport 1st floor by Gate 4, or book in the Bustago app. Two bags per person, 30 kg in total.')]),
             ('Bags', [
               ('Send your suitcase to the hotel', 'Zim Carry at the airport (domestic terminal 2nd floor, international terminal 3rd floor) stores bags and delivers them. Tel 1544-8215.')])]),
     'zh-TW': dict(
-      title='金海機場到釜山市區（2026）：輕軌、機場巴士到海雲台與西面、包車接送｜Wherebusan',
-      desc='從金海機場（PUS）到西面、海雲台、釜山站怎麼走：輕軌 1,600 韓元起、機場巴士 6,000~9,500 韓元（不收現金）、包車接送。',
+      title='金海機場到釜山市區（2026）：輕軌、機場巴士、計程車到海雲台・西面・釜山站比較｜Wherebusan',
+      desc='金海機場（PUS）到西面、海雲台、釜山站的時間與花費：輕軌 1,600 韓元起、機場巴士 6,000~9,500 韓元（到海雲台約 1 小時 40 分）、計程車約 2~4 萬韓元。',
       h1='金海機場到市區',
-      lead='先說結論：住西面就搭輕軌；住海雲台又帶大行李，就搭機場巴士 1 號或包車。',
-      secs=[('輕軌 + 地鐵', [
+      lead='先說結論：住西面搭輕軌。住海雲台，時間充裕就搭機場巴士 1 號（約 1 小時 40 分、9,500 韓元），趕時間就搭計程車（約 30 分、約 33,000~40,000 韓元）。',
+      secs=[('依住宿地點選', [
+              ('西面', '輕軌 + 2 號線：約 40 分，1,600 韓元起。機場巴士 2 號：約 50 分、6,000 韓元，但每 60~80 分鐘才一班。計程車：約 20~30 分，約 20,000 韓元。'),
+              ('海雲台', '機場巴士 1 號：到海雲台海水浴場約 1 小時 40 分、9,500 韓元。輕軌 + 2 號線：約 70 分，1,600 韓元起，沙上站轉乘要走很遠。計程車：約 25~40 分，約 33,000~40,000 韓元。'),
+              ('釜山站・南浦', '沒有機場巴士。輕軌 + 地鐵：約 55~65 分。計程車：約 20~30 分，約 20,000~25,000 韓元。'),
+              ('三個人去海雲台', '機場巴士三張票 28,500 韓元。計程車一台約 33,000~40,000 韓元，大約早一個小時到。'),
+              ('這些情況搭計程車或包車', '21:30 以後才落地、每人超過兩件行李（機場巴士每人限兩件、合計 30 公斤），或是很累的時候。23:00 起計程車加成 20%，00:00~02:00 加成 30%。')]),
+            ('輕軌 + 地鐵', [
               ('最便宜', '在機場站搭釜山金海輕軌，到沙上站轉地鐵 2 號線，或到大渚站轉 3 號線。從機場出發的基本票價 1,600 韓元。'),
               ('最適合西面', '轉一次車就到西面。去海雲台要轉比較多次，而且沙上站轉乘要走很遠、有樓梯，拖大行李箱很辛苦。')]),
             ('機場巴士', [
-              ('2 號：西面・釜田', '6,000 韓元，約 50 分鐘。停靠周禮站、東義大站、西面站（樂天百貨）、釜田市場、釜田站。機場發車 07:20~21:30。'),
-              ('1 號：海雲台・機張', '9,500 韓元。停靠新世界 Centum City、BEXCO、韓華度假村、海雲台海水浴場、萇山站等。機場末班 21:40。'),
-              ('付款', '不收現金。有空位時可刷信用卡或交通卡，也可以在機場 1 樓 4 號門旁的售票機購買，或用 Bustago App 預約。')]),
+              ('2 號：西面・釜田', '6,000 韓元，約 50 分鐘。停靠周禮站、東義大站、西面站（樂天百貨）、釜田市場、釜田站。機場發車 07:20~21:30，每 60~80 分鐘一班，先確認下一班時間。'),
+              ('1 號：海雲台・機張', '9,500 韓元。先停新世界 Centum City 和 BEXCO，所以從機場到海雲台海水浴場約 1 小時 40 分。也停韓華度假村、萇山站。機場發車 07:10~21:40。'),
+              ('付款', '不收現金。有空位時可刷信用卡或交通卡，也可以在機場 1 樓 4 號門旁的售票機購買，或用 Bustago App 預約。每人限兩件行李，合計 30 公斤。')]),
             ('行李', [
               ('行李直送飯店', '機場的 Zim Carry（國內線航廈 2 樓、國際線航廈 3 樓）可以寄放也可以配送。電話 1544-8215。')])]),
     'ja': dict(
-      title='金海空港から釜山市内へ（2026）：軽電鉄、海雲台・西面行きリムジン、送迎｜Wherebusan',
-      desc='金海空港（PUS）から西面・海雲台・釜山駅への行き方：軽電鉄 1,600ウォンから、リムジンバス 6,000〜9,500ウォン（現金不可）、送迎サービス。',
+      title='金海空港から釜山市内へ（2026）：軽電鉄・リムジン・タクシーを海雲台・西面・釜山駅で比較｜Wherebusan',
+      desc='金海空港（PUS）から西面・海雲台・釜山駅までの時間と費用：軽電鉄 1,600ウォンから、リムジン 6,000〜9,500ウォン（海雲台まで約1時間40分）、タクシー約2〜4万ウォン。',
       h1='金海空港から市内へ',
-      lead='結論：西面泊なら軽電鉄。海雲台泊で大きな荷物があるならリムジンバス1番か送迎が楽です。',
-      secs=[('軽電鉄＋地下鉄', [
+      lead='結論：西面泊なら軽電鉄。海雲台泊は、時間があればリムジン1番（約1時間40分、9,500ウォン）、急ぐならタクシー（約30分、約33,000〜40,000ウォン）。',
+      secs=[('泊まる場所で選ぶ', [
+              ('西面', '軽電鉄＋2号線：約40分、1,600ウォンから。リムジン2番：約50分、6,000ウォン、ただし60〜80分に1本。タクシー：約20〜30分、約20,000ウォン。'),
+              ('海雲台', 'リムジン1番：海雲台海水浴場まで約1時間40分、9,500ウォン。軽電鉄＋2号線：約70分、1,600ウォンから、沙上駅の乗り換えが長い。タクシー：約25〜40分、約33,000〜40,000ウォン。'),
+              ('釜山駅・南浦', 'リムジンはありません。軽電鉄＋地下鉄：約55〜65分。タクシー：約20〜30分、約20,000〜25,000ウォン。'),
+              ('3人で海雲台へ', 'リムジン3人分は28,500ウォン。タクシー1台は約33,000〜40,000ウォンで、1時間ほど早く着きます。'),
+              ('タクシーか送迎にすべきとき', '21:30以降に着く、1人2個より荷物が多い（リムジンは1人2個・合計30kgまで）、疲れているとき。23:00から運賃が20%、00:00〜02:00は30%増しです。')]),
+            ('軽電鉄＋地下鉄', [
               ('いちばん安い', '空港駅から釜山金海軽電鉄に乗り、沙上駅で地下鉄2号線、大渚駅で3号線に乗り換えます。空港からの基本運賃は 1,600ウォンです。'),
               ('西面ならこれ', '乗り換え1回で西面に着きます。海雲台は乗り換えが多く、沙上駅の乗り換えは歩く距離と階段が多いので大きなスーツケースだと大変です。')]),
             ('空港リムジンバス', [
-              ('2番：西面・釜田', '6,000ウォン、約50分。周礼駅、東義大駅、西面駅（ロッテ百貨店）、釜田市場、釜田駅に停まります。空港発 07:20〜21:30。'),
-              ('1番：海雲台・機張', '9,500ウォン。新世界センタムシティ、BEXCO、ハンファリゾート、海雲台海水浴場、萇山駅などに停まります。空港発の最終 21:40。'),
-              ('支払い', '現金は使えません。空席があればカードか交通カードで払えるほか、空港1階4番ゲート横のキオスクで買うか、Bustago アプリで予約できます。')]),
+              ('2番：西面・釜田', '6,000ウォン、約50分。周礼駅、東義大駅、西面駅（ロッテ百貨店）、釜田市場、釜田駅に停まります。空港発 07:20〜21:30、60〜80分に1本なので次の便を先に確認を。'),
+              ('1番：海雲台・機張', '9,500ウォン。先に新世界センタムシティとBEXCOに停まるため、空港から海雲台海水浴場まで約1時間40分。ハンファリゾート、萇山駅にも停まります。空港発 07:10〜21:40。'),
+              ('支払い', '現金は使えません。空席があればカードか交通カードで払えるほか、空港1階4番ゲート横のキオスクで買うか、Bustago アプリで予約できます。荷物は1人2個、合計30kgまで。')]),
             ('荷物', [
               ('スーツケースをホテルへ送る', '空港の Zim Carry（国内線ターミナル2階、国際線ターミナル3階）で預かり・配送ができます。電話 1544-8215。')])]),
     'ko': dict(
-      title='김해공항에서 부산 시내 가는 법 (2026): 경전철, 해운대·서면 공항리무진, 픽업 | Wherebusan',
-      desc='김해공항(PUS)에서 서면·해운대·부산역 가는 법: 경전철 1,600원부터, 공항리무진 6,000~9,500원(현금 불가), 공항 픽업.',
+      title='김해공항에서 부산 시내 가는 법 (2026): 해운대·서면·부산역 경전철 vs 리무진 vs 택시 비교 | Wherebusan',
+      desc='김해공항(PUS)에서 서면·해운대·부산역까지 시간과 비용: 경전철 1,600원부터, 공항리무진 6,000~9,500원(해운대 약 1시간 40분), 택시 약 2~4만 원.',
       h1='김해공항에서 시내로',
-      lead='결론부터: 서면 숙소면 경전철, 해운대 숙소에 짐이 크면 공항리무진 1번이나 픽업이 편해요.',
-      secs=[('경전철 + 지하철', [
+      lead='결론부터: 서면이면 경전철. 해운대는 시간 여유가 있으면 공항리무진 1번(약 1시간 40분, 9,500원), 급하면 택시(약 30분, 약 33,000~40,000원).',
+      secs=[('숙소 위치로 고르기', [
+              ('서면', '경전철 + 2호선: 약 40분, 1,600원부터. 리무진 2번: 약 50분, 6,000원인데 60~80분에 한 대예요. 택시: 약 20~30분, 약 20,000원.'),
+              ('해운대', '리무진 1번: 해운대해수욕장까지 약 1시간 40분, 9,500원. 경전철 + 2호선: 약 70분, 1,600원부터, 사상역 환승이 길어요. 택시: 약 25~40분, 약 33,000~40,000원.'),
+              ('부산역·남포', '리무진이 없어요. 경전철 + 지하철: 약 55~65분. 택시: 약 20~30분, 약 20,000~25,000원.'),
+              ('셋이서 해운대 가면', '리무진 3명은 28,500원. 택시 한 대는 약 33,000~40,000원이고 한 시간쯤 빨리 도착해요.'),
+              ('택시나 픽업이 나은 경우', '21:30 이후 도착, 1인당 짐 2개 초과(리무진은 1인 2개·합계 30kg까지), 피곤할 때. 23시부터 택시 20%, 0~2시는 30% 할증이에요.')]),
+            ('경전철 + 지하철', [
               ('제일 싸요', '공항역에서 부산김해경전철을 타고 사상역에서 2호선, 대저역에서 3호선으로 갈아타요. 공항 출발 기본요금은 1,600원이에요.'),
               ('서면이면 이거', '한 번만 갈아타면 서면이에요. 해운대는 환승이 많고, 사상역 환승은 걷는 거리와 계단이 많아 큰 캐리어로는 힘들어요.')]),
             ('공항리무진', [
-              ('2번: 서면·부전', '6,000원, 약 50분. 주례역, 동의대역, 서면역(롯데백화점), 부전시장, 부전역 정차. 공항 출발 07:20~21:30.'),
-              ('1번: 해운대·기장', '9,500원. 신세계 센텀시티, 벡스코, 한화리조트, 해운대해수욕장, 장산역 등 정차. 공항 출발 막차 21:40.'),
-              ('결제', '현금은 안 돼요. 빈자리가 있으면 카드나 교통카드로 내거나, 공항 1층 4번 게이트 옆 키오스크에서 사거나, 버스타고 앱으로 예약해요.')]),
+              ('2번: 서면·부전', '6,000원, 약 50분. 주례역, 동의대역, 서면역(롯데백화점), 부전시장, 부전역 정차. 공항 출발 07:20~21:30, 60~80분 간격이라 다음 차 시간부터 확인하세요.'),
+              ('1번: 해운대·기장', '9,500원. 센텀시티·벡스코를 먼저 들러서 공항에서 해운대해수욕장까지 약 1시간 40분 걸려요. 한화리조트, 장산역도 정차. 공항 출발 07:10~21:40.'),
+              ('결제', '현금은 안 돼요. 빈자리가 있으면 카드나 교통카드로 내거나, 공항 1층 4번 게이트 옆 키오스크에서 사거나, 버스타고 앱으로 예약해요. 짐은 1인 2개, 합계 30kg까지예요.')]),
             ('짐', [
               ('캐리어는 호텔로 보내기', '공항 짐캐리(국내선 청사 2층, 국제선 청사 3층)에서 보관·배송을 해요. 1544-8215.')])])}},
 ]
