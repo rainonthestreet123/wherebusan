@@ -295,9 +295,11 @@ def main():
             gx, sl = g['tx'][lang], SLUG[lang]
             url = f'{BASE}/{sl}/guide/{g["slug"]}/'
             body = f'<div class="list"><div class="sh"><h1 class="h1">{e(gx["h1"])}</h1></div><p class="note">{e(gx["lead"])}</p></div>'
-            for h2, rows in gx['secs']:
+            for si, (h2, rows) in enumerate(gx['secs']):
                 body += (f'<div class="list"><div class="sh"><h2>{e(h2)}</h2></div><div class="rows guide">'
                          + ''.join(f'<div class="row"><span class="rt"><b>{e(a)}</b><small>{e(b)}</small></span></div>' for a, b in rows) + '</div></div>')
+                if g.get('aff_at', {}).get(si):  # an affiliate row right after the section that talks about it
+                    body += f'<div class="list"><div class="rows">{"".join(aff_row(lang, k) for k in g["aff_at"][si])}</div><p class="note">{e(AFF[lang])}</p></div>'
             extra = ''
             if g.get('pass'):
                 pn, pd = guides.PASS[lang]
