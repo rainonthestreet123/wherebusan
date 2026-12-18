@@ -323,7 +323,7 @@ def main():
             extra += f'<a class="row" href="/{sl}/{g["area"]}/"><span class="rt"><b>{e(guides.NEAR[lang].format(a=an))}</b></span><span class="chev"></span></a>'
             body += f'<div class="list"><div class="rows">{extra}</div>' + (f'<p class="note">{e(AFF[lang])}</p>' if g.get('pass') or g.get('aff') else '') + '</div>'
             src = '<br>'.join(f'<a href="{u}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in g['src'])
-            body += f'<p class="note">{e(guides.UPD[lang])}<br>{e(guides.SRC[lang])}:<br>{src}</p>' + area_links(lang)
+            body += f'<p class="note">{e(g.get("upd", guides.UPD)[lang])}<br>{e(guides.SRC[lang])}:<br>{src}</p>' + area_links(lang)
             # Article with the sources as citations, so search and AI answer engines can see where the numbers come from.
             # (No FAQPage: section headings are not real questions. Add FAQ markup only for real on-page Q&A later.)
             ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': gx['h1'], 'inLanguage': HREFLANG[lang],
