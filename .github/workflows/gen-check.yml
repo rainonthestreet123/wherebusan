@@ -14,3 +14,7 @@ jobs:
           git diff --exit-code --stat -- . ':!sitemap.xml' || (echo "::error::Run data/merge.py and tools/gen.py and commit the result"; exit 1)
       - name: Data and site audit
         run: python3 tools/audit.py
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Weekly report tests
+        run: node tools/test_report.mjs && node --no-warnings tools/test_report_d1.mjs

@@ -1,4 +1,6 @@
 import AFF from './_affmap.js';
+import AFFPAGES from './_affpages.js';
+import { pageTable, pageLines } from './_affreport.js';
 
 // aff rows: "link@page" (since 12-18), or older "link" / "host" without a page.
 function affLine(rows, total) {
@@ -43,15 +45,19 @@ export async function onRequestGet({ env }) {
   const last = await db.prepare("SELECT v FROM kv WHERE k = 'rep_last'").first();
   if (last && Date.now() - +last.v < 2 * 864e5) return new Response('already sent this week', { status: 200 });
   await db.prepare('CREATE TABLE IF NOT EXISTS pv (day TEXT NOT NULL, path TEXT NOT NULL, cc TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, path, cc))').run();
-  const d7 = ago(7), d14 = ago(14);
+  // Page views and clicks use whole UTC days: this week = [d7, today), last week = [d14, d7). Today is still running, so it is left out.
+  const today = ago(0), d7 = ago(7), d14 = ago(14);
+  const W = "day >= ? AND day < ?";
   const q = (sql, ...b) => db.prepare(sql).bind(...b);
-  const [tot, prev, cc, pages, aff, bots] = await db.batch([
-    q("SELECT COALESCE(SUM(n),0) n FROM pv WHERE day >= ? AND path NOT LIKE 'aff:%' AND path <> 'bot:'", d7),
-    q("SELECT COALESCE(SUM(n),0) n FROM pv WHERE day >= ? AND day < ? AND path NOT LIKE 'aff:%' AND path <> 'bot:'", d14, d7),
-    q("SELECT cc, SUM(n) n FROM pv WHERE day >= ? AND path NOT LIKE 'aff:%' AND path <> 'bot:' GROUP BY cc ORDER BY n DESC LIMIT 4", d7),
-    q("SELECT path, SUM(n) n FROM pv WHERE day >= ? AND path NOT LIKE 'aff:%' AND path <> 'bot:' GROUP BY path ORDER BY n DESC LIMIT 5", d7),
-    q("SELECT substr(path,5) a, SUM(n) n FROM pv WHERE day >= ? AND path LIKE 'aff:%' GROUP BY path ORDER BY n DESC", d7),
-    q("SELECT COALESCE(SUM(n),0) n FROM pv WHERE day >= ? AND path = 'bot:'", d7),
+  const H = "path NOT LIKE 'aff:%' AND path <> 'bot:'";
+  const [tot, prev, cc, pages, aff, bots, allPages] = await db.batch([
+    q(`SELECT COALESCE(SUM(n),0) n FROM pv WHERE ${W} AND ${H}`, d7, today),
+    q(`SELECT COALESCE(SUM(n),0) n FROM pv WHERE ${W} AND ${H}`, d14, d7),
+    q(`SELECT cc, SUM(n) n FROM pv WHERE ${W} AND ${H} GROUP BY cc ORDER BY n DESC LIMIT 4`, d7, today),
+    q(`SELECT path, SUM(n) n FROM pv WHERE ${W} AND ${H} GROUP BY path ORDER BY n DESC LIMIT 5`, d7, today),
+    q(`SELECT substr(path,5) a, SUM(n) n FROM pv WHERE ${W} AND path LIKE 'aff:%' GROUP BY path ORDER BY n DESC`, d7, today),
+    q(`SELECT COALESCE(SUM(n),0) n FROM pv WHERE ${W} AND path = 'bot:'`, d7, today),
+    q(`SELECT path, SUM(n) n FROM pv WHERE ${W} AND ${H} GROUP BY path`, d7, today),
   ]);
   const n = tot.results[0].n, p = prev.results[0].n;
   const one = async (sql, ...b) => { try { return (await q(sql, ...b).first()).c; } catch (e) { return 0; } };
@@ -69,14 +75,15 @@ export async function onRequestGet({ env }) {
   const t = await tp(env);
   const pct = x => n ? Math.round(x / n * 100) + '%' : '0%';
   const lines = [
-    `📊 Wherebusan 주간 리포트 (${d7} ~ 오늘)`,
-    `사람 방문 ${n}회 (지난주 ${p}회) · 걸러낸 봇 ${bots.results[0].n}회`,
+    `📊 Wherebusan 주간 리포트 (UTC ${d7} ~ ${ago(1)}, 완결된 7일)`,
+    `사람 추정 조회 ${n}회 (그 전 7일 ${p}회) · 걸러낸 봇 ${bots.results[0].n}회 (조회 수, 방문자 수 아님)`,
     cc.results.length ? '국가: ' + cc.results.map(r => `${r.cc} ${pct(r.n)}`).join(', ') : '',
     pages.results.length ? '많이 본 페이지:\n' + pages.results.map(r => `  ${r.path} ${r.n}`).join('\n') : '',
     affLine(aff.results, affN),
-    `하트 ${hearts} · 평가 ${rates} · 알림 신청 ${subs} (누적 ${subsAll})`,
+    pageLines(pageTable(allPages.results, aff.results, AFF, AFFPAGES)),
+    `(아래는 최근 7×24시간) 하트 ${hearts} · 평가 ${rates} · 알림 신청 ${subs} (누적 ${subsAll})`,
     `제보 이번 주 ${spW} (누적 ${spAll}) · 검수 대기 ${spWait} · 숨김 ${spHid} · 투표 누적 ${votes}`,
-    t ? (t.err ? `Travelpayouts 조회 실패: ${t.err}` : `Travelpayouts 잔고 $${t.bal} · 이번 주 +$${t.week} (${t.n}건)`) : 'Travelpayouts: 토큰 미등록',
+    t ? (t.err ? `Travelpayouts 조회 실패: ${t.err}` : `Travelpayouts 잔고 $${t.bal} · 최근 7일 +$${t.week} (잔고 변동 ${t.n}건, 구매 건수 아님)`) : 'Travelpayouts: 토큰 미등록',
     '서치콘솔: https://search.google.com/search-console?resource_id=https://wherebusan.pages.dev/',
   ].filter(Boolean);
   await tg(env, lines.join('\n'));
