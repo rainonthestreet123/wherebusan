@@ -13,7 +13,7 @@ S_GJBUS = ('Korea Experience: Bulguksa and Seokguram by bus (checked 2026-11-23)
 
 GUIDES = [
   {'slug': 'gyeongju-day-trip', 'area': 'busan-station', 'src': [S_KTX, S_DH, S_BUS, S_TXBUS, S_KORAIL, S_GJBUS], 'mod': '2026-12-18',
-   'aff': [], 'see': ['transit-card', 'luggage-storage'], 'tx': {
+   'aff': ['gjtour'], 'see': ['transit-card', 'luggage-storage'], 'tx': {
     'en': dict(
       title='Busan to Gyeongju day trip (2026): bus, KTX or a tour? Times, fares and how to choose — Wherebusan',
       desc='Busan to Gyeongju by intercity bus (about 50 min, ₩8,400), KTX from Busan Station (about 30 min, ₩10,100) or a guided day tour. How to choose, and how to reach Bulguksa and Seokguram.',
@@ -123,4 +123,12 @@ GUIDES = [
 
 NAMES = {
   'gyeongju-day-trip': {'en': 'Gyeongju day trip: bus, KTX or tour', 'zh-TW': '慶州一日遊：巴士、KTX 還是跟團', 'ja': '慶州日帰り：バス・KTX・ツアー', 'ko': '경주 당일치기: 버스·KTX·투어'},
+}
+
+AFFS = {
+  'gjtour': ('https://klook.tpx.lt/WyGfQ6Ef', {
+     'en': ('Gyeongju day tour from Busan (Klook)', 'Pick-up in Busan and a guide. Check which entry fees and meals your package includes.'),
+     'zh-TW': ('釜山出發慶州一日遊（Klook）', '釜山接送加導遊。門票、餐點有沒有含，請看你選的方案。'),
+     'ja': ('釜山発・慶州日帰りツアー（Klook）', '釜山での送迎とガイド付き。入場料・食事が含まれるかはプランごとに確認を。'),
+     'ko': ('부산 출발 경주 당일 투어 (Klook)', '부산 픽업과 가이드 포함. 입장료·식사 포함 여부는 옵션마다 확인하세요.')}),
 }

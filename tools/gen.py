@@ -282,7 +282,7 @@ def main():
                'en': 'https://klook.tpx.lt/N9gy1HSR', 'zh-TW': 'https://kkday.tpx.lt/NXOuvXYZ'}
     # Label every tracked link so the weekly report can tell hotel, pass, pickup and eSIM clicks apart.
     labels = {}
-    names = {'transfer': '공항픽업', 'esim': 'Airalo eSIM', 'yesim': 'Yesim eSIM', 'storage': '짐보관', 'hotel': '숙소'}
+    names = {'transfer': '공항픽업', 'esim': 'Airalo eSIM', 'yesim': 'Yesim eSIM', 'storage': '짐보관', 'hotel': '숙소', 'gjtour': '경주투어'}
     for k, (u, _) in guides.AFFS.items():
         for lg, url in (u.items() if isinstance(u, dict) else [('', u)]):
             labels[url.split('://', 1)[1]] = names.get(k, k) + (f' ({lg})' if lg else '')

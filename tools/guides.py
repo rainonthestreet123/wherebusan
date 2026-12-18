@@ -388,6 +388,7 @@ NAMES.update(_gb.NAMES)
 import guides_trip as _gt  # noqa: E402  day trips
 GUIDES += _gt.GUIDES
 NAMES.update(_gt.NAMES)
+AFFS.update(_gt.AFFS)
 for _g in GUIDES:  # link the existing guides to the new ones
     if _g['slug'] == 'gimhae-airport-to-city':
         _g.setdefault('see', []).append('busan-esim')
