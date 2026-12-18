@@ -15,7 +15,7 @@ Every guide starts with a short answer, gives prices and times with the date the
 - [Is the Visit Busan Pass worth it?](https://wherebusan.pages.dev/en/guide/visit-busan-pass/): Visit Busan Pass 24H ₩55,000, 48H ₩85,000, BIG3 ₩45,000, BIG5 ₩65,000. How many attractions you need to break even, using the official ticket prices.
 - [Busan eSIM: Airalo vs Yesim](https://wherebusan.pages.dev/en/guide/busan-esim/): Airalo sells unlimited South Korea data by the day; Yesim sells fixed GB valid for 30 days. Prices side by side for 3, 5 and 7-day trips, checked December 2026.
 - [Busan to Gyeongju: bus, KTX or a tour?](https://wherebusan.pages.dev/en/guide/gyeongju-day-trip/): Busan to Gyeongju by intercity bus (about 50 min, ₩8,400), KTX from Busan Station (about 30 min, ₩10,100) or a guided day tour. How to choose, and how to reach Bulguksa and Seokguram.
-- [Landing late at Gimhae Airport](https://wherebusan.pages.dev/en/guide/gimhae-late-arrival/): Late arrival at Busan Gimhae: last limousine 21:40, last rail from the airport about 23:05 (Nampo), 23:20 (Haeundae), 23:40 (Seomyeon); night taxis add 20–30%.
+- [Landing late at Gimhae Airport](https://wherebusan.pages.dev/en/guide/gimhae-late-arrival/): Late arrival at Busan Gimhae: last limousine 21:40. To still make the metro, be on the airport light rail platform by about 22:55 (Busan Station, Nampo), 23:15 (Haeundae, Gwangalli) or 23:35 (Seomyeon). Night taxis add 20–30%.
 
 ## Guides (繁體中文)
 
@@ -28,7 +28,7 @@ Every guide starts with a short answer, gives prices and times with the date the
 - [Visit Busan Pass 值得買嗎？](https://wherebusan.pages.dev/zh-tw/guide/visit-busan-pass/): Visit Busan Pass 24H 55,000 韓元、48H 85,000 韓元、BIG3 45,000 韓元、BIG5 65,000 韓元。用官方票價算給你看，去幾個景點才回本。
 - [釜山 eSIM：Airalo 還是 Yesim](https://wherebusan.pages.dev/zh-tw/guide/busan-esim/): Airalo 依天數賣韓國吃到飽網路，Yesim 賣固定 GB、效期 30 天。3、5、7 天行程的價格並排比較，2026 年 12 月確認。
 - [釜山到慶州：巴士、KTX 還是跟團？](https://wherebusan.pages.dev/zh-tw/guide/gyeongju-day-trip/): 釜山到慶州：老圃市外巴士約 50 分鐘、8,400 韓元；釜山站 KTX 約 30 分鐘、10,100 韓元；或一日遊團。教你怎麼選，以及怎麼去佛國寺、石窟庵。
-- [深夜抵達金海機場](https://wherebusan.pages.dev/zh-tw/guide/gimhae-late-arrival/): 晚上到釜山金海機場：機場巴士末班 21:40，搭鐵路最晚約 23:05（南浦）、23:20（海雲台）、23:40（西面）從機場出發；深夜計程車加成 20~30%。
+- [深夜抵達金海機場](https://wherebusan.pages.dev/zh-tw/guide/gimhae-late-arrival/): 晚上到釜山金海機場：機場巴士末班 21:40。想接上地鐵，請約 22:55（釜山站、南浦）、23:15（海雲台、廣安里）、23:35（西面）前到機場輕軌月台。深夜計程車加成 20~30%。
 
 ## Guides (日本語)
 
@@ -41,7 +41,7 @@ Every guide starts with a short answer, gives prices and times with the date the
 - [ビジット釜山パスはお得？](https://wherebusan.pages.dev/ja/guide/visit-busan-pass/): ビジット釜山パス 24H 55,000ウォン、48H 85,000ウォン、BIG3 45,000ウォン、BIG5 65,000ウォン。公式の入場料で、何か所回れば元が取れるか計算します。
 - [釜山のeSIM：AiraloかYesimか](https://wherebusan.pages.dev/ja/guide/busan-esim/): Airaloは韓国の無制限データを日数で、Yesimは30日有効の固定GBで販売。3日・5日・7日の旅行で料金を並べて比べます（2026年12月確認）。
 - [釜山から慶州へ：バス・KTX・ツアー、どれにする？](https://wherebusan.pages.dev/ja/guide/gyeongju-day-trip/): 釜山→慶州は老圃の市外バスで約50分・8,400ウォン、釜山駅のKTXで約30分・10,100ウォン、または日帰りツアー。選び方と、仏国寺・石窟庵への行き方。
-- [金海空港に夜遅く着いたら](https://wherebusan.pages.dev/ja/guide/gimhae-late-arrival/): 夜に釜山・金海空港に着く人へ。リムジン最終21:40、鉄道は空港を約23:05（南浦）、23:20（海雲台）、23:40（西面）までに出れば間に合う。深夜タクシーは20〜30%増し。
+- [金海空港に夜遅く着いたら](https://wherebusan.pages.dev/ja/guide/gimhae-late-arrival/): 夜に釜山・金海空港に着く人へ。リムジン最終21:40。地下鉄に間に合わせるには空港の軽電鉄ホームに約22:55（釜山駅・南浦）、23:15（海雲台・広安里）、23:35（西面）までに。深夜タクシーは20〜30%増し。
 
 ## Guides (한국어)
 
@@ -54,7 +54,7 @@ Every guide starts with a short answer, gives prices and times with the date the
 - [비짓부산패스 살 만할까?](https://wherebusan.pages.dev/ko/guide/visit-busan-pass/): 비짓부산패스 24H 55,000원, 48H 85,000원, BIG3 45,000원, BIG5 65,000원. 공식 입장료로 몇 곳 가야 본전인지 계산해 드려요.
 - [부산 eSIM: Airalo vs Yesim](https://wherebusan.pages.dev/ko/guide/busan-esim/): Airalo는 한국 무제한 데이터를 일수로, Yesim은 30일짜리 고정 용량으로 팔아요. 3·5·7일 여행 기준 가격을 나란히 비교했어요 (2026년 12월 확인).
 - [부산에서 경주: 버스, KTX, 투어 중에 뭐?](https://wherebusan.pages.dev/ko/guide/gyeongju-day-trip/): 부산→경주 노포 시외버스 약 50분·8,400원, 부산역 KTX 약 30분·10,100원, 또는 당일 투어. 고르는 법과 불국사·석굴암 가는 법.
-- [김해공항 밤늦게 도착했을 때](https://wherebusan.pages.dev/ko/guide/gimhae-late-arrival/): 밤에 김해공항 도착: 리무진 막차 21:40, 철도는 공항에서 약 23:05(남포)·23:20(해운대)·23:40(서면)까지 출발하면 돼요. 심야 택시는 20~30% 할증.
+- [김해공항 밤늦게 도착했을 때](https://wherebusan.pages.dev/ko/guide/gimhae-late-arrival/): 밤에 김해공항 도착: 리무진 막차 21:40. 지하철까지 이어 타려면 공항 경전철 승강장에 약 22:55(부산역·남포), 23:15(해운대·광안리), 23:35(서면)까지 도착하세요. 심야 택시는 20~30% 할증.
 
 ## Toilet maps by area
 
