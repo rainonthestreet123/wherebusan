@@ -7,12 +7,12 @@ the lead repeats that date. Tour prices are Klook listings on the same day and c
 S_KTX = ('Busan Station → Gyeongju Station KTX timetable and fares (checked 2026-12-18)', 'https://train.asamaru.net/%EC%8B%9C%EA%B0%84%ED%91%9C/%EB%B6%80%EC%82%B0%EC%97%AD-%EA%B2%BD%EB%B6%80%EC%84%A0-%EA%B3%A0%EC%86%8D%EC%B2%A0%EB%8F%84/%EC%B6%9C%EB%B0%9C/%EC%8B%A0%EA%B2%BD%EC%A3%BC%EC%97%AD-%EA%B2%BD%EB%B6%80%EC%84%A0/%EB%8F%84%EC%B0%A9/')
 S_DH = ('Bujeon → Gyeongju Station Donghae Line timetable and fares (checked 2026-12-18)', 'https://train.asamaru.net/%EC%8B%9C%EA%B0%84%ED%91%9C/%EB%B6%80%EC%A0%84%EC%97%AD-%EB%8F%99%ED%95%B4%EC%84%A0/%EC%B6%9C%EB%B0%9C/%EC%8B%A0%EA%B2%BD%EC%A3%BC%EC%97%AD-%EA%B2%BD%EB%B6%80%EC%84%A0/%EB%8F%84%EC%B0%A9/')
 S_BUS = ('Busan Central (Nopo) → Gyeongju Intercity Bus Terminal timetable and fares (checked 2026-12-18)', 'https://transportation.asamaru.net/%EC%8B%9C%EC%99%B8%EB%B2%84%EC%8A%A4/%EC%8B%9C%EA%B0%84%ED%91%9C/%EB%B6%80%EC%82%B0%EC%A2%85%ED%95%A9%EB%B2%84%EC%8A%A4%ED%84%B0%EB%AF%B8%EB%84%90/%EC%B6%9C%EB%B0%9C/%EA%B2%BD%EC%A3%BC%EC%8B%9C%EC%99%B8%EB%B2%84%EC%8A%A4%ED%84%B0%EB%AF%B8%EB%84%90/%EB%8F%84%EC%B0%A9/')
-S_TXBUS = ('T-money intercity bus booking (official)', 'https://txbus.t-money.co.kr/')
+S_TXBUS = ('T-money Intercity Bus (official): East Busan (Nopo) → Gyeongju, ₩8,400, 50 min (checked 2026-12-18)', 'https://txbuse.t-money.co.kr/')
 S_KORAIL = ('Korail (official booking)', 'https://www.korail.com/global/eng/main')
 S_GJBUS = ('Korea Experience: Bulguksa and Seokguram by bus (checked 2026-11-23)', 'https://koreaexperience.com/ko/blog/gyeongju-bulguksa-seokguram-without-a-car')
 
 GUIDES = [
-  {'slug': 'gyeongju-day-trip', 'area': 'busan-station', 'src': [S_KTX, S_DH, S_BUS, S_TXBUS, S_KORAIL, S_GJBUS], 'mod': '2026-12-18',
+  {'slug': 'gyeongju-day-trip', 'area': 'busan-station', 'src': [S_TXBUS, S_BUS, S_KTX, S_DH, S_KORAIL, S_GJBUS], 'mod': '2026-12-18',
    'aff': ['gjtour'], 'see': ['transit-card', 'luggage-storage'], 'tx': {
     'en': dict(
       title='Busan to Gyeongju day trip (2026): bus, KTX or a tour? Times, fares and how to choose — Wherebusan',
@@ -21,7 +21,7 @@ GUIDES = [
       lead='Short answer: the bus from Nopo is cheapest and drops you in central Gyeongju; KTX from Busan Station is fastest but stops outside town; a tour is easiest if you want Bulguksa, Seokguram and the night sights in one day. Times and fares were read from timetable pages on 18 December 2026; book or check on the official sites before you go.',
       secs=[('Option 1: intercity bus from Nopo', [
               ('Where', 'Busan Central Bus Terminal at Nopo, the last stop of Metro Line 1 (north end). It arrives at Gyeongju Intercity Bus Terminal, next to Hwangnidan-gil and the royal tombs, so you can walk from there.'),
-              ('Time and fare', 'About 50 minutes. ₩8,400 for most departures (₩10,100 for the late-night one), roughly every 15–30 minutes from about 06:20 to 22:00.'),
+              ('Time and fare', 'About 50 minutes. ₩8,400 for most departures (₩10,100 for the late-night one), every 10–20 minutes or so, from about 06:20 to 22:00. Book on T-money Intercity Bus (English site available).'),
               ('Good for', 'Staying in Seomyeon, Dongnae or anywhere on Line 1, and spending the day in central Gyeongju.')]),
             ('Option 2: KTX from Busan Station', [
               ('Where', 'Busan Station to Gyeongju Station (the KTX station, formerly Singyeongju). It is outside the city centre, so you still need a city bus or taxi.'),
@@ -47,7 +47,7 @@ GUIDES = [
       lead='先說結論：老圃出發的巴士最便宜，直接到慶州市中心；釜山站的 KTX 最快，但車站在市區外；想一天走完佛國寺、石窟庵和夜景，跟團最輕鬆。時間與票價是 2026 年 12 月 18 日從時刻表網站查到的，出發前請在官方網站確認或訂票。',
       secs=[('方法 1：老圃市外巴士', [
               ('在哪搭', '老圃的釜山綜合巴士客運站，地鐵 1 號線北端終點站。抵達慶州市外巴士客運站，旁邊就是皇理團路和大陵苑，下車就能用走的。'),
-              ('時間與票價', '約 50 分鐘。大部分班次 8,400 韓元（深夜班 10,100 韓元），大約 06:20 到 22:00，每 15～30 分鐘一班。'),
+              ('時間與票價', '約 50 分鐘。大部分班次 8,400 韓元（深夜班 10,100 韓元），大約 06:20 到 22:00，約 10～20 分鐘一班。可在 T-money 市外巴士網站訂票（有英文版）。'),
               ('適合', '住西面、東萊或 1 號線沿線，想在慶州市區逛一天的人。')]),
             ('方法 2：釜山站搭 KTX', [
               ('在哪搭', '釜山站到慶州站（KTX 站，舊名新慶州）。車站在市區外，下車還要轉公車或計程車。'),
@@ -73,7 +73,7 @@ GUIDES = [
       lead='結論：老圃からのバスがいちばん安く、慶州の中心部に着きます。釜山駅のKTXは最速ですが駅が郊外です。仏国寺・石窟庵・夜景を1日で回るならツアーがいちばん楽です。時間と料金は2026年12月18日に時刻表サイトで確認したものです。出発前に公式サイトで確認・予約してください。',
       secs=[('方法1：老圃から市外バス', [
               ('乗り場', '老圃の釜山総合バスターミナル。地下鉄1号線の北の終点です。慶州市外バスターミナルに着き、皇理団キルや大陵苑は歩いてすぐです。'),
-              ('時間と料金', '約50分。ほとんどの便が8,400ウォン（深夜便は10,100ウォン）。だいたい06:20〜22:00、15〜30分おき。'),
+              ('時間と料金', '約50分。ほとんどの便が8,400ウォン（深夜便は10,100ウォン）。だいたい06:20〜22:00、10〜20分おき。T-money市外バスのサイトで予約できます（英語版あり）。'),
               ('向いている人', '西面・東萊など1号線沿いに泊まっていて、慶州の中心部を回りたい人。')]),
             ('方法2：釜山駅からKTX', [
               ('乗り場', '釜山駅→慶州駅（KTXの駅、旧・新慶州駅）。市街地の外にあるので、着いてから市内バスかタクシーが必要です。'),
@@ -99,7 +99,7 @@ GUIDES = [
       lead='결론: 노포에서 가는 버스가 제일 싸고 경주 시내 한가운데 내려줘요. 부산역 KTX가 제일 빠르지만 역이 시내 밖이에요. 불국사·석굴암·야경을 하루에 다 보려면 투어가 제일 편해요. 시간·요금은 2026년 12월 18일에 시간표 사이트에서 확인했어요. 가기 전에 공식 사이트에서 다시 확인하거나 예매하세요.',
       secs=[('방법 1: 노포 시외버스', [
               ('타는 곳', '노포 부산종합버스터미널, 지하철 1호선 북쪽 종점이에요. 경주시외버스터미널에 내리는데 바로 옆이 황리단길·대릉원이라 걸어서 다닐 수 있어요.'),
-              ('시간·요금', '약 50분. 대부분 8,400원(심야 1편은 10,100원), 대략 06:20~22:00 사이 15~30분 간격.'),
+              ('시간·요금', '약 50분. 대부분 8,400원(심야 1편은 10,100원), 대략 06:20~22:00 사이 10~20분 간격. 티머니 시외버스 사이트에서 예매(영문 지원).'),
               ('이런 사람', '서면·동래 등 1호선 근처에 묵고, 경주 시내를 둘러볼 사람.')]),
             ('방법 2: 부산역 KTX', [
               ('타는 곳', '부산역 → 경주역(KTX역, 예전 신경주역). 시내 밖이라 내려서 시내버스나 택시를 한 번 더 타야 해요.'),
