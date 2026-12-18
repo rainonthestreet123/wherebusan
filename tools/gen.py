@@ -92,7 +92,7 @@ def alternates(path_tail):
 
 def head(lang, title, desc, url, path_tail, ld=None):
     h = [f'<title>{e(title)}</title>', f'<meta name="description" content="{e(desc)}">',
-         '<meta name="theme-color" content="#14161a">', f'<link rel="canonical" href="{url}">',
+         '<meta name="theme-color" content="#14161a">', '<meta name="msvalidate.01" content="6FAFFB70A7333F21DC9D3DC82D5B3DA5">', f'<link rel="canonical" href="{url}">',
          alternates(path_tail), f'<meta property="og:title" content="{e(title)}">',
          f'<meta property="og:description" content="{e(desc)}">', f'<meta property="og:url" content="{url}">',
          '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Wherebusan">',
