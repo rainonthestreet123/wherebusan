@@ -13,13 +13,13 @@ S_YESIM = ('Yesim: South Korea eSIM plans (checked 2026-12-16)', 'https://yesim.
 
 GUIDES = [
   # ------------------------------------------------------------------ Visit Busan Pass
-  {'slug': 'visit-busan-pass', 'area': 'haeundae', 'src': [S_VBP, S_VBPA, S_BUSAN], 'pass': True, 'mod': '2026-12-17',
+  {'slug': 'visit-busan-pass', 'area': 'haeundae', 'src': [S_VBP, S_VBPA, S_BUSAN], 'pass': True, 'mod': '2026-12-18',
    'see': ['transit-card', 'busan-esim'], 'tx': {
     'en': dict(
       title='Is the Visit Busan Pass worth it? (2026) Prices, break-even math and which pass to pick — Wherebusan',
       desc='Visit Busan Pass 24H ₩55,000, 48H ₩85,000, BIG3 ₩45,000, BIG5 ₩65,000. How many attractions you need to break even, using the official ticket prices.',
       h1='Is the Visit Busan Pass worth it?',
-      lead='Short answer: yes if you visit two big paid attractions in one day, or use all three picks of a BIG3. All prices below are from the official Visit Busan Pass site, checked on 16 December 2026.',
+      lead='Short answer: yes if you visit two of the pricier paid attractions in one day (for example Lotte World and the luge), or use all three picks of a BIG3. All prices below are from the official Visit Busan Pass site, checked on 16 December 2026.',
       secs=[('Pass prices (official site, 16 Dec 2026)', [
               ('24H: ₩55,000', 'Free entry to the included attractions for 24 hours, counted from your first attraction.'),
               ('48H: ₩85,000', 'The same, for 48 hours.'),
@@ -33,8 +33,8 @@ GUIDES = [
               ('Songdo Marine Cable Car (Blue)', '₩24,000 round trip in the Crystal cabin.'),
               ('Busan Tower (Blue)', '₩12,000.')]),
             ('Break-even: how many do you need?', [
-              ('24H (₩55,000)', 'Two Purple attractions cover it. Lotte World and Skyline Luge are next to each other in Gijang: ₩49,000 + ₩34,000 = ₩83,000, so you save ₩28,000. BUSAN X the SKY plus the luge is ₩63,000, a ₩8,000 saving.'),
-              ('48H (₩85,000)', 'You need three Purple attractions. Lotte World + Skyline Luge + BUSAN X the SKY = ₩112,000, saving ₩27,000. With only Lotte World and the luge (₩83,000) you pay ₩2,000 more than buying tickets.'),
+              ('24H (₩55,000)', 'It pays off when the regular prices of what you visit in 24 hours add up to more than ₩55,000. Two of the pricier Purple attractions do it. Lotte World and Skyline Luge are next to each other in Gijang: ₩49,000 + ₩34,000 = ₩83,000, so you save ₩28,000. BUSAN X the SKY plus the luge is ₩63,000, a ₩8,000 saving. But the City Tour bus with BUSAN X the SKY is only ₩49,000, and with the luge ₩54,000: both cost less than the pass.'),
+              ('48H (₩85,000)', 'It pays off when the regular prices of what you visit in 48 hours add up to more than ₩85,000. Lotte World + Skyline Luge + BUSAN X the SKY = ₩112,000, saving ₩27,000. Lotte World + the luge + Busan Tower (Blue) = ₩95,000, saving ₩10,000. With only Lotte World and the luge (₩83,000) you pay ₩2,000 more than buying tickets.'),
               ('BIG3 (₩45,000)', 'Hard to lose. Even BUSAN X the SKY + Cable Car + Busan Tower adds up to ₩65,000, saving ₩20,000. With Lotte World as the Purple pick it is ₩85,000, saving ₩40,000.'),
               ('BIG5 (₩65,000)', 'Two Purple and two Blue already pay for it: Lotte World + Skyline Luge + Cable Car + Busan Tower = ₩119,000, saving ₩54,000 before your fifth pick.')]),
             ('Which one to buy', [
@@ -45,7 +45,7 @@ GUIDES = [
       title='Visit Busan Pass 值得買嗎？（2026）價格、回本計算與怎麼選｜Wherebusan',
       desc='Visit Busan Pass 24H 55,000 韓元、48H 85,000 韓元、BIG3 45,000 韓元、BIG5 65,000 韓元。用官方票價算給你看，去幾個景點才回本。',
       h1='Visit Busan Pass 值得買嗎？',
-      lead='先說結論：一天內去兩個熱門付費景點，或 BIG3 的三個名額都用完，就划算。以下價格全部來自 Visit Busan Pass 官方網站，2026 年 12 月 16 日確認。',
+      lead='先說結論：一天內去兩個票價較高的付費景點（例如樂天世界加斜坡滑車），或 BIG3 的三個名額都用完，就划算。以下價格全部來自 Visit Busan Pass 官方網站，2026 年 12 月 16 日確認。',
       secs=[('通票價格（官方網站，2026/12/16）', [
               ('24H：55,000 韓元', '從第一個景點入場起 24 小時內，合作景點免費入場。'),
               ('48H：85,000 韓元', '同上，48 小時。'),
@@ -59,8 +59,8 @@ GUIDES = [
               ('松島海上纜車（藍色）', '水晶車廂來回 24,000 韓元。'),
               ('釜山塔（藍色）', '12,000 韓元。')]),
             ('回本計算：要去幾個？', [
-              ('24H（55,000 韓元）', '兩個紫色景點就回本。樂天世界和斜坡滑車都在機張，就在隔壁：49,000 + 34,000 = 83,000 韓元，省 28,000 韓元。BUSAN X the SKY 加斜坡滑車是 63,000 韓元，省 8,000 韓元。'),
-              ('48H（85,000 韓元）', '要三個紫色景點。樂天世界 + 斜坡滑車 + BUSAN X the SKY = 112,000 韓元，省 27,000 韓元。只去樂天世界和斜坡滑車（83,000 韓元）的話，反而比買單票多花 2,000 韓元。'),
+              ('24H（55,000 韓元）', '24 小時內去的景點原價加起來超過 55,000 韓元就划算。選兩個票價較高的紫色景點就做得到。樂天世界和斜坡滑車都在機張，就在隔壁：49,000 + 34,000 = 83,000 韓元，省 28,000 韓元。BUSAN X the SKY 加斜坡滑車是 63,000 韓元，省 8,000 韓元。但城市觀光巴士加 BUSAN X the SKY 只有 49,000 韓元，加斜坡滑車是 54,000 韓元，都比通票便宜。'),
+              ('48H（85,000 韓元）', '48 小時內去的景點原價加起來超過 85,000 韓元就划算。樂天世界 + 斜坡滑車 + BUSAN X the SKY = 112,000 韓元，省 27,000 韓元。樂天世界 + 斜坡滑車 + 釜山塔（藍色）= 95,000 韓元，省 10,000 韓元。只去樂天世界和斜坡滑車（83,000 韓元）的話，反而比買單票多花 2,000 韓元。'),
               ('BIG3（45,000 韓元）', '很難虧。就算選 BUSAN X the SKY + 纜車 + 釜山塔，加起來也有 65,000 韓元，省 20,000 韓元。紫色選樂天世界的話是 85,000 韓元，省 40,000 韓元。'),
               ('BIG5（65,000 韓元）', '兩個紫色加兩個藍色就回本：樂天世界 + 斜坡滑車 + 纜車 + 釜山塔 = 119,000 韓元，第五個還沒用就已省 54,000 韓元。')]),
             ('該買哪一種', [
@@ -71,7 +71,7 @@ GUIDES = [
       title='ビジット釜山パスはお得？（2026）料金・元が取れる計算・選び方｜Wherebusan',
       desc='ビジット釜山パス 24H 55,000ウォン、48H 85,000ウォン、BIG3 45,000ウォン、BIG5 65,000ウォン。公式の入場料で、何か所回れば元が取れるか計算します。',
       h1='ビジット釜山パスはお得？',
-      lead='結論：1日で人気の有料スポットを2か所回るか、BIG3の3か所を使い切るならお得です。以下の料金はすべてビジット釜山パス公式サイトのもので、2026年12月16日に確認しました。',
+      lead='結論：1日で料金の高い有料スポットを2か所回る（例：ロッテワールドとリュージュ）か、BIG3の3か所を使い切るならお得です。以下の料金はすべてビジット釜山パス公式サイトのもので、2026年12月16日に確認しました。',
       secs=[('パスの料金（公式サイト、2026年12月16日）', [
               ('24H：55,000ウォン', '最初のスポットに入った時から24時間、対象スポットに無料で入れます。'),
               ('48H：85,000ウォン', '同じく48時間。'),
@@ -85,8 +85,8 @@ GUIDES = [
               ('松島海上ケーブルカー（ブルー）', 'クリスタルキャビン往復 24,000ウォン。'),
               ('釜山タワー（ブルー）', '12,000ウォン。')]),
             ('元が取れるのは何か所から？', [
-              ('24H（55,000ウォン）', 'パープル2か所で元が取れます。ロッテワールドとリュージュは機張で隣同士：49,000 + 34,000 = 83,000ウォンで、28,000ウォンのお得。BUSAN X the SKYとリュージュなら63,000ウォンで、8,000ウォンのお得。'),
-              ('48H（85,000ウォン）', 'パープル3か所が必要です。ロッテワールド + リュージュ + BUSAN X the SKY = 112,000ウォンで、27,000ウォンのお得。ロッテワールドとリュージュだけ（83,000ウォン）だと、チケットを買うより2,000ウォン高くなります。'),
+              ('24H（55,000ウォン）', '24時間で回るスポットの通常料金の合計が55,000ウォンを超えればお得です。料金の高いパープル2か所ならそうなります。ロッテワールドとリュージュは機張で隣同士：49,000 + 34,000 = 83,000ウォンで、28,000ウォンのお得。BUSAN X the SKYとリュージュなら63,000ウォンで、8,000ウォンのお得。ただしシティツアーバスとBUSAN X the SKYは49,000ウォン、リュージュとでも54,000ウォンで、どちらもパスより安くなります。'),
+              ('48H（85,000ウォン）', '48時間で回るスポットの通常料金の合計が85,000ウォンを超えればお得です。ロッテワールド + リュージュ + BUSAN X the SKY = 112,000ウォンで、27,000ウォンのお得。ロッテワールド + リュージュ + 釜山タワー（ブルー）= 95,000ウォンで、10,000ウォンのお得。ロッテワールドとリュージュだけ（83,000ウォン）だと、チケットを買うより2,000ウォン高くなります。'),
               ('BIG3（45,000ウォン）', '損しにくいパスです。BUSAN X the SKY + ケーブルカー + 釜山タワーでも合計65,000ウォンで、20,000ウォンのお得。パープルをロッテワールドにすると85,000ウォンで、40,000ウォンのお得。'),
               ('BIG5（65,000ウォン）', 'パープル2か所とブルー2か所で元が取れます：ロッテワールド + リュージュ + ケーブルカー + 釜山タワー = 119,000ウォンで、5か所目を使う前に54,000ウォンのお得。')]),
             ('どれを買う？', [
@@ -97,7 +97,7 @@ GUIDES = [
       title='비짓부산패스 살 만할까? (2026) 가격·본전 계산·고르는 법 — Wherebusan',
       desc='비짓부산패스 24H 55,000원, 48H 85,000원, BIG3 45,000원, BIG5 65,000원. 공식 입장료로 몇 곳 가야 본전인지 계산해 드려요.',
       h1='비짓부산패스 살 만할까?',
-      lead='결론: 하루에 인기 유료 관광지 두 곳을 가거나, BIG3 세 곳을 다 쓰면 이득이에요. 아래 가격은 모두 비짓부산패스 공식 사이트 기준이고, 2026년 12월 16일에 확인했어요.',
+      lead='결론: 하루에 비싼 유료 관광지 두 곳(예: 롯데월드+루지)을 가거나, BIG3 세 곳을 다 쓰면 이득이에요. 아래 가격은 모두 비짓부산패스 공식 사이트 기준이고, 2026년 12월 16일에 확인했어요.',
       secs=[('패스 가격 (공식 사이트, 2026-12-16)', [
               ('24H: 55,000원', '첫 관광지 입장부터 24시간 동안 제휴 관광지 무료 입장.'),
               ('48H: 85,000원', '같은 조건으로 48시간.'),
@@ -111,8 +111,8 @@ GUIDES = [
               ('송도해상케이블카 (파란색)', '크리스탈 크루즈 왕복 24,000원.'),
               ('부산타워 (파란색)', '12,000원.')]),
             ('본전 계산: 몇 곳 가야 할까?', [
-              ('24H (55,000원)', '보라색 두 곳이면 본전이에요. 롯데월드랑 루지는 기장에 바로 붙어 있어요: 49,000 + 34,000 = 83,000원, 28,000원 이득. 부산엑스더스카이에 루지를 더하면 63,000원으로 8,000원 이득.'),
-              ('48H (85,000원)', '보라색 세 곳이 필요해요. 롯데월드 + 루지 + 부산엑스더스카이 = 112,000원, 27,000원 이득. 롯데월드랑 루지만 가면(83,000원) 표를 따로 사는 것보다 2,000원 손해예요.'),
+              ('24H (55,000원)', '24시간 안에 가는 곳의 정가 합이 55,000원을 넘으면 이득이에요. 비싼 보라색 두 곳이면 넘어요. 롯데월드랑 루지는 기장에 바로 붙어 있어요: 49,000 + 34,000 = 83,000원, 28,000원 이득. 부산엑스더스카이에 루지를 더하면 63,000원으로 8,000원 이득. 하지만 시티투어버스에 부산엑스더스카이는 49,000원, 루지를 더해도 54,000원이라 둘 다 패스보다 싸요.'),
+              ('48H (85,000원)', '48시간 안에 가는 곳의 정가 합이 85,000원을 넘으면 이득이에요. 롯데월드 + 루지 + 부산엑스더스카이 = 112,000원, 27,000원 이득. 롯데월드 + 루지 + 부산타워(파란색) = 95,000원, 10,000원 이득. 롯데월드랑 루지만 가면(83,000원) 표를 따로 사는 것보다 2,000원 손해예요.'),
               ('BIG3 (45,000원)', '손해 보기 어려워요. 부산엑스더스카이 + 케이블카 + 부산타워만 골라도 65,000원이라 20,000원 이득. 보라색을 롯데월드로 고르면 85,000원, 40,000원 이득.'),
               ('BIG5 (65,000원)', '보라색 두 곳에 파란색 두 곳이면 본전이에요: 롯데월드 + 루지 + 케이블카 + 부산타워 = 119,000원, 다섯 번째를 쓰기 전에 이미 54,000원 이득.')]),
             ('어떤 걸 살까', [
