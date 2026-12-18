@@ -169,7 +169,7 @@ def main():
             seo = re.sub(r'<a class="row" href="/' + re.escape(path) + r'/">.*?</a>', '', seo)
             cta = f'/{SLUG[lang]}/{wb["near"]}/' if wb.get('near') else f'/{SLUG[lang]}/'
             doc = (f'<a class="back" href="/{SLUG[lang]}/">← Wherebusan</a>' + doc
-                   + f'<a class="cta" href="{cta}"><img src="/icons/fe/toilet.svg" alt="">{e(CTA[lang])}</a>')
+                   + f'<a class="cta" href="{cta}"><i class="ti" style="--i:url(/icons/tb/badge-wc.svg);background:#fff" aria-hidden="true"></i>{e(CTA[lang])}</a>')
         if 'rel="noopener sponsored"' in seo + doc:  # server-rendered affiliate rows only (not the app's runtime templates)
             AFFPAGES.add('/' + path + '/')
         seo = seo + (f'<p class="note foot"><a href="/{SLUG[fl]}/contact/">{e(c)}</a> · <a href="/{SLUG[fl]}/privacy/">{e(pv)}</a> · <a href="https://ko-fi.com/wherebusan" target="_blank" rel="noopener">☕ Ko-fi</a><br>{e(cr)}</p>')
