@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><meta name="wb-build" content="52dc252d05819b39">
+<head><meta name="wb-build" content="431c0c3d74cbbb4f">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>太宗台近くの公衆トイレ｜釜山 Wherebusan</title>
@@ -35,27 +35,27 @@
    PICTURE: 검정 레일 + 아이콘 타일 한 줄 + 가장 가까운 1곳 가격표 카드.
    COLOUR and TYPE: 어디팔지/어디싸지 토큰(shelf #F3F5F9, tag #FFF, rule #DFE4EC, ink #1B1D21, rail #14161A, 브랜드 파랑 #2F6BEF). 숫자·워드마크 Black Han Sans, 나머지 Pretendard.
    LAYOUT: 폰 한 열, 최대 520px, 좌우 16. 하단 고정 제보 바. */
-:root{color-scheme:light dark;--shelf:light-dark(#f3f5f9,#0f1114);--tag:light-dark(#fff,#1a1d22);--rule:light-dark(#dfe4ec,#2b3038);--ink:light-dark(#1b1d21,#eceef2);--sub:light-dark(#646b76,#9aa1ab);--rail:#14161a;--railsub:#a3a9b2;--p:#2f6bef;--ps:light-dark(#e8efff,#1d2a4a);--g:light-dark(#0b6e4c,#49c294);--gs:light-dark(#dff3e8,#16332a);--sh:0 1px 2px rgba(16,24,40,.05),0 4px 14px rgba(16,24,40,.06)}
+:root{color-scheme:light dark;--brand:light-dark(#1264bd,#6aa8f0);--shelf:light-dark(#f3f5f9,#0f1114);--tag:light-dark(#fff,#1a1d22);--rule:light-dark(#dfe4ec,#2b3038);--ink:light-dark(#1b1d21,#eceef2);--sub:light-dark(#646b76,#9aa1ab);--rail:#14161a;--railsub:#a3a9b2;--p:#2f6bef;--ps:light-dark(#e8efff,#1d2a4a);--g:light-dark(#0b6e4c,#49c294);--gs:light-dark(#dff3e8,#16332a);--sh:0 1px 2px rgba(16,24,40,.05),0 4px 14px rgba(16,24,40,.06)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--shelf);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,"PingFang TC","Hiragino Sans","Noto Sans CJK TC",system-ui,sans-serif;word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}
-.num,.wm{font-family:"Black Han Sans","Pretendard Variable",sans-serif;font-weight:400;font-variant-numeric:tabular-nums}
+.num{font-family:"Black Han Sans","Pretendard Variable",sans-serif;font-weight:400;font-variant-numeric:tabular-nums}
 .wrap{max-width:520px;margin:0 auto;padding:0 16px 110px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.rail{background:var(--rail);color:#fff;position:sticky;top:0;z-index:30}
-.railin{max-width:520px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:9px}
-.mark{width:32px;height:32px;flex:none}
-.home{display:flex;align-items:center;gap:9px;color:inherit;text-decoration:none;min-height:44px}
+.rail{background:var(--tag);color:var(--ink);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:30}
+.railin{max-width:520px;margin:0 auto;padding:6px 16px;display:flex;align-items:center;gap:8px}
+.mark{width:28px;height:28px;flex:none;color:var(--brand)}
+.home{display:flex;align-items:center;gap:7px;color:inherit;text-decoration:none;min-height:44px}
 :focus-visible{outline:3px solid var(--p);outline-offset:2px}
 .back{display:inline-flex;align-items:center;min-height:44px;color:light-dark(#2559d6,#8fb0ff);font-weight:800;text-decoration:none;margin-top:10px}
-.wm{font-size:22px;letter-spacing:-.3px;line-height:1}
-.wm b{font-weight:400;color:#7aa7ff}
-.lbtn{margin-left:auto;border:1px solid #2b3038;background:transparent;color:#fff;font-weight:800;font-size:14px;border-radius:22px;padding:8px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
+.wm{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.wm b{font-weight:inherit;color:var(--brand)}
+.lbtn{margin-left:auto;border:1px solid var(--rule);background:transparent;color:var(--ink);font-weight:800;font-size:14px;border-radius:22px;padding:8px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
 .lseg{max-width:520px;margin:0 auto;padding:0 16px 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .lseg button{border:1px solid #2b3038;background:transparent;color:var(--railsub);padding:8px 2px;font-weight:800;font-size:14px;cursor:pointer;min-height:44px}
 .lseg button:first-child{border-radius:12px 0 0 12px}.lseg button:last-child{border-radius:0 12px 12px 0}
@@ -64,8 +64,8 @@ button,input{font:inherit;color:inherit}
 </style>
 <header class="rail">
   <div class="railin">
-    <a class="home" id="home" href="/" aria-label="Wherebusan home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#2f6bef"/><circle cx="32" cy="50" r="15" fill="none" stroke="#fff" stroke-width="13"/><circle cx="32" cy="50" r="4" fill="#14161a"/><path d="M80 35.5H64Q57.5 35.5 57.5 42V58Q57.5 64.5 64 64.5H80" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span class="wm">Where<b>busan</b></span></a>
+    <a class="home" id="home" href="/" aria-label="Wherebusan home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 30L31 76L50 42L69 76L80 49" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="85" cy="30" r="9" fill="currentColor"/></svg>
+    <span class="wm">where<b>busan</b></span></a>
     <button class="lbtn" id="langBtn" aria-haspopup="dialog"></button>
   </div>
 </header>
@@ -100,12 +100,15 @@ html:lang(ja) body,html:lang(zh-Hant) body{word-break:normal;line-break:strict}
 .row .rn .num+small{display:inline;margin-left:2px}
 .cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:24px;align-items:start}
 .cat{background:none;border:0;padding:0;cursor:pointer;text-align:center;display:flex;flex-direction:column;justify-content:flex-start;color:inherit}
-.cat .ico{display:grid;place-items:center;aspect-ratio:1;border-radius:20px;background:var(--tag);border:1px solid var(--rule);box-shadow:var(--sh)}
-.cat .ico img{width:62%;height:62%}
+.cat .ico{display:grid;place-items:center;aspect-ratio:1;border-radius:16px;background:var(--tag);border:1px solid var(--rule)}
+.ti{display:inline-block;width:20px;height:20px;flex:none;background:var(--brand);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.cat .ico .ti{width:46%;height:46%}
+.row .ri .ti{width:58%;height:58%}
+.opts button .ti{width:26px;height:26px}
 .cat b{display:block;font-size:13.5px;font-weight:800;margin-top:7px}
 .cat small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;color:var(--sub);font-weight:600}
 .s.rom{font-weight:700;color:var(--ink);overflow-wrap:anywhere}
-.cat.on .ico{border:2px solid var(--ink);background:var(--ps)}
+.cat.on .ico{border:2px solid var(--brand);background:var(--ps)}
 </style>
 <main class="wrap">
 
@@ -183,7 +186,7 @@ html:lang(ja) body,html:lang(zh-Hant) body{word-break:normal;line-break:strict}
 .bar{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:20}
 .bar button{display:flex;align-items:center;gap:6px;border:0;background:var(--rail);color:#fff;font-weight:800;font-size:14px;border-radius:24px;padding:10px 16px;cursor:pointer;min-height:44px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .bar img{width:20px;height:20px}
-body.doc .bar,body.nofab .bar,body.acton .bar{display:none}
+body.doc .bar,body.nofab .bar,body.acton .bar,body.offres .bar{display:none}
 body.doc #sampleNote,body.doc #here,body.doc .sh:has(#catT),body.doc #cats,body.doc #res{display:none}
 body.doc .sh .h1{font-size:25px;line-height:1.25;letter-spacing:-.5px}
 .s .kd{color:var(--ink);font-weight:800}
@@ -205,7 +208,7 @@ body.doc .sh .h1{font-size:25px;line-height:1.25;letter-spacing:-.5px}
 .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .opts button{border:1px solid var(--rule);background:var(--tag);border-radius:16px;padding:12px 6px;font-weight:800;font-size:14px;cursor:pointer;display:grid;justify-items:center;gap:6px;min-height:84px}
 .opts button img{width:28px;height:28px}
-.opts button.on{border:2px solid var(--ink);background:var(--ps)}
+.opts button.on{border:2px solid var(--brand);background:var(--ps)}
 .photo{display:flex;align-items:center;gap:10px;border:1.5px dashed var(--rule);border-radius:16px;padding:14px;margin-top:10px;cursor:pointer;font-weight:800;position:relative}
 .photo img{width:26px;height:26px}
 .photo input{position:absolute;opacity:0;width:1px;height:1px}
@@ -230,7 +233,7 @@ body.doc .sh .h1{font-size:25px;line-height:1.25;letter-spacing:-.5px}
 .act.two .gr{border:0;background:none;color:light-dark(#2559d6,#8fb0ff);min-height:44px;padding:6px}
 .hello{position:fixed;inset:0;background:var(--rail);color:#fff;z-index:60;display:none;flex-direction:column;justify-content:center;padding:24px max(24px,calc(50% - 240px))}
 .hello.open{display:flex}
-.hello .mark{width:48px;height:48px;margin-bottom:18px}
+.hello .mark{width:48px;height:48px;margin-bottom:18px;color:#6aa8f0}
 .hclose{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:22px;border:1px solid #2b3038;background:none;color:#fff;font-size:18px;cursor:pointer;display:none}
 .hello.can .hclose{display:block}
 .hello.can{top:auto;border-radius:24px 24px 0 0;padding-top:28px;padding-bottom:max(24px,env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.35)}
@@ -265,7 +268,7 @@ body.doc .sh .h1{font-size:25px;line-height:1.25;letter-spacing:-.5px}
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="hello" id="hello" role="dialog" aria-modal="true" aria-labelledby="helloT">
-  <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#2f6bef"/><circle cx="32" cy="50" r="15" fill="none" stroke="#fff" stroke-width="13"/><circle cx="32" cy="50" r="4" fill="#14161a"/><path d="M80 35.5H64Q57.5 35.5 57.5 42V58Q57.5 64.5 64 64.5H80" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 30L31 76L50 42L69 76L80 49" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="85" cy="30" r="9" fill="currentColor"/></svg>
   <h2 class="wm" id="helloT">Welcome to Busan</h2><p>歡迎來到釜山 · 釜山へようこそ · 부산에 오신 걸 환영해요</p><div id="helloOpts"></div><button class="hclose" id="hclose" aria-label="Close">✕</button>
 </div>
 
@@ -338,10 +341,11 @@ function openRate(pid,c){const R=t().R;rateP=pid;rateC=c;rateV={};
   $("rateQ").innerHTML=c==="toilet"?two("paper",R.has,R.none)+two("bidet",R.has,R.none)+`<div class="rq"><b>${esc(R.clean)}</b><div class="five">${[1,2,3,4,5].map(n=>`<button data-rv="clean:${n}">★${n}</button>`).join("")}</div></div>`:c==="food"?two("good",R.up,R.down)+two("kind",R.up,R.down)+two("hyg",R.up,R.down)+two("fmenu",R.has,R.none):two("sep",R.sepY,R.sepN);
   openS("rateSheet")}
 let TOI=[],REP=[],TOUR={},photoFile=null,me=null,map=null,mapReady=false,meMk=null,pinMk=null;
-const CI={toilet:"/icons/fe/toilet.svg",bin:"/icons/fe/bin.svg",food:"/icons/fe/food.svg",transit:"/icons/fe/transit.svg",shop:"/icons/fe/shop.svg"};let SHOP={};
+const CI={toilet:"/icons/tb/badge-wc.svg",bin:"/icons/tb/trash.svg",food:"/icons/tb/bowl-chopsticks.svg",transit:"/icons/tb/bus.svg",shop:"/icons/tb/shopping-bag.svg"},ic=k=>`<i class="ti" style="--i:url(${CI[k]})" aria-hidden="true"></i>`;let SHOP={};
 const FOODTAG=[["menu","card","solo"],["card","solo"],["menu"]];
 let lang="en",spot=WB.area||WB.near||(WB.doc?"seomyeon":"gps"),cat=(()=>{const u=new URLSearchParams(location.search).get("cat");if(["toilet","bin","food","transit","shop"].includes(u))return u;try{const v=localStorage.getItem("wb-cat");if(["toilet","transit","shop"].includes(v))return v}catch(x){}return"toilet"})(),skip=new Set((()=>{try{return JSON.parse(localStorage.getItem("wb-skip")||"[]")}catch(x){return[]}})()),extra=[],repType=null,photo=false,chosen=false;
 try{if(WB.lang){lang=WB.lang;chosen=true;throw 0}const s=localStorage.getItem("wb-lang");if(s&&T[s]){lang=s;chosen=true}else{const n=(navigator.language||"").toLowerCase();lang=n.startsWith("zh")?"zh-TW":n.startsWith("ja")?"ja":n.startsWith("ko")?"ko":"en"}}catch(e){}
+if(!WB.lang&&lang!=="en"){try{location.replace("/"+SLUG[lang]+"/"+location.search+location.hash)}catch(e){}}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const t=()=>T[lang];
@@ -380,7 +384,7 @@ function render(){document.body.classList.toggle("doc",!!WB.doc);if(WB.doc){$("h
   const tt=t();document.documentElement.lang=lang;
   $("langBtn").textContent=T[lang].short+" ▾";$("langBtn").setAttribute("aria-label","Language: "+T[lang].name);{let seen=false;try{seen=!!localStorage.getItem("wb-seen");localStorage.setItem("wb-seen","1")}catch(x){}if(seen&&!render.first)$("sampleNote").style.display="none";render.first=true}$("sampleNote").textContent=tt.sample;$("catT").textContent=tt.catT;
   $("here").innerHTML=`<span>${esc(tt.here)}</span><button data-spot="gps" class="gps ${spot==="gps"?"on":"off"}">◎ ${esc(spot==="gps"&&!me?tt.gpsWait:tt.gps)}</button>`+Object.keys(SPOTS).sort((x,y)=>((y===spot)*2+(y===WB.area))-((x===spot)*2+(x===WB.area))).map(k=>`<button data-spot="${k}" class="${k===spot?"on":""}">${esc(spName(k,lang))}${lang!=="ko"?` <small>${esc(spName(k,"ko"))}</small>`:""}</button>`).join("");
-  $("cats").innerHTML=["toilet","transit","shop","bin","food"].map(k=>`<button class="cat ${k===cat?"on":""} " data-cat="${k}" aria-pressed="${k===cat}"><span class="ico"><img src="${CI[k]}" alt=""></span><b>${esc(tt[k])}</b><small>${k==="transit"?esc(tt.guide):k==="shop"?esc(tt.shopS):esc(k==="toilet"&&!nearN(k)&&places(k)[0]?mins(places(k)[0].m)+tt.minU:k==="toilet"||nearN(k)?tt.near(nearN(k)):tt.soonS)}</small></button>`).join("");
+  $("cats").innerHTML=["toilet","transit","shop","bin","food"].map(k=>`<button class="cat ${k===cat?"on":""} " data-cat="${k}" aria-pressed="${k===cat}"><span class="ico">${ic(k)}</span><b>${esc(tt[k])}</b><small>${k==="transit"?esc(tt.guide):k==="shop"?esc(tt.shopS):esc(k==="toilet"&&!nearN(k)&&places(k)[0]?mins(places(k)[0].m)+tt.minU:k==="toilet"||nearN(k)?tt.near(nearN(k)):tt.soonS)}</small></button>`).join("");
   const gen=cat==="transit"||cat==="shop";$("fabIco").src=gen?EMO.pin:EMO.camera;$("fabTxt").textContent=gen?tt.report:tt.quick[cat];
   const h=$("here");if(h){const u=()=>h.classList.toggle("end",h.scrollLeft+h.clientWidth>=h.scrollWidth-4);u();if(!h.dataset.w){h.dataset.w=1;h.addEventListener("scroll",u,{passive:true});
     h.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&h.scrollWidth>h.clientWidth){h.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
@@ -415,7 +419,7 @@ function renderRes(){
      <div class="act two"><a class="go" href="${url}" target="_blank" rel="noopener"><img src="${EMO.pin}" alt="">${esc(tt.go)}</a><a class="km" href="https://map.naver.com/p/search/${encodeURIComponent(/[가-힣]/.test(b.local||"")?b.local:b.name)}" data-nmap="${b.lat},${b.lng}" data-nn="${esc(/[가-힣]/.test(b.local||"")?b.local:b.name)}" target="_blank" rel="noopener">${({ko:"네이버지도","zh-TW":"NAVER地圖",ja:"NAVERマップ",en:"NAVER Map"})[lang]} ↗</a>
      <div class="r2"><button data-found="${b.id}">♥ ${esc(tt.found)}</button><button data-nf="${b.id}">✕ ${esc(tt.nf)}</button></div>${cat==="food"?`<a class="gr" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.name+" "+b.local)}" target="_blank" rel="noopener">${esc(tt.R.gr)} ↗</a>`:""}</div></article>
    <div class="fig" id="fig"></div>
-   ${ps.length>1?`<div class="list"><div class="sh"><h2>${esc(tt.next)}</h2></div><div class="rows">${ps.slice(1,4).map(p=>`<button class="row" data-pick="${p.id}"><span class="ri"><img src="${CI[cat]}" alt=""></span><span class="rt"><b>${esc(p.name)}</b><small>${tagChips(p).map(x=>esc(x[1])).concat(hearts(p)?["♥ "+hearts(p)]:[]).concat([p.real||p.fixed?(p.kind?esc(p.kind)+" · ":"")+esc(p.typ):p.kto?esc(p.local):p.ok?"✓ "+esc(tt.ok):esc(tt.unok)]).join(" · ")}</small></span><span class="rn"><small>${p.m<1500?esc(tt.walkL):"&nbsp;"}</small><span class="num">${p.m<1500?mins(p.m)+(lang==="en"?" ":"")+esc(tt.minU):fm(p.m)}</span></span><span class="chev"></span></button>`).join("")}</div></div>`:""}`;
+   ${ps.length>1?`<div class="list"><div class="sh"><h2>${esc(tt.next)}</h2></div><div class="rows">${ps.slice(1,4).map(p=>`<button class="row" data-pick="${p.id}"><span class="ri">${ic(cat)}</span><span class="rt"><b>${esc(p.name)}</b><small>${tagChips(p).map(x=>esc(x[1])).concat(hearts(p)?["♥ "+hearts(p)]:[]).concat([p.real||p.fixed?(p.kind?esc(p.kind)+" · ":"")+esc(p.typ):p.kto?esc(p.local):p.ok?"✓ "+esc(tt.ok):esc(tt.unok)]).join(" · ")}</small></span><span class="rn"><small>${p.m<1500?esc(tt.walkL):"&nbsp;"}</small><span class="num">${p.m<1500?mins(p.m)+(lang==="en"?" ":"")+esc(tt.minU):fm(p.m)}</span></span><span class="chev"></span></button>`).join("")}</div></div>`:""}`;
   drawMap(ps);loadTags(ps);watchAct();
 }
 const NAMEKEY={ko:["name:ko","name"],"zh-TW":["name:zh-Hant","name:zh","name_int","name"],ja:["name:ja","name_int","name"],en:["name:en","name_en","name_int","name"]};
@@ -499,7 +503,7 @@ function openReport(){
   const tt=t();repType=cat!=="transit"&&cat!=="shop"?cat:null;photo=false;$("photoIn").value="";
   $("repT").textContent=tt.repT;$("repS").textContent=tt.repS;$("photoTxt").textContent=tt.photo;$("camIco").src=EMO.camera;
   $("repGo").textContent=tt.send;$("repClose").textContent=tt.cancel;$("repMsg").className="msg";
-  $("repOpts").innerHTML=["toilet","bin","food"].map(k=>`<button data-rt="${k}" class="${k===repType?"on":""}"><img src="${CI[k]}" alt="">${esc(tt[k])}</button>`).join("");
+  $("repOpts").innerHTML=["toilet","bin","food"].map(k=>`<button data-rt="${k}" class="${k===repType?"on":""}">${ic(k)}${esc(tt[k])}</button>`).join("");
   repReady();const lok=spot==="gps"&&me;$("repMsg").className=lok?"msg ok":"msg bad";$("repMsg").textContent=lok?({ko:"✓ 내 위치 확인됨","zh-TW":"✓ 已取得你的位置",ja:"✓ 現在地を確認しました",en:"✓ Your location is on"})[lang]:tt.needGps;if(!lok&&spot!=="gps"){spot="gps";locate()}
   openS("repSheet");
 }
@@ -529,7 +533,7 @@ document.addEventListener("click",e=>{
   if(el=q("[data-nf]")){const id=el.dataset.nf;skip.add(id);render();const e2=$("toast");e2.innerHTML=`${esc(tt.gone)} <button id="undo">${esc(({ko:"되돌리기","zh-TW":"復原",ja:"元に戻す",en:"Undo"})[lang])}</button>`;e2.classList.add("show","ux");toast.undo=id;clearTimeout(toast.h);clearTimeout(toast.v);
     toast.v=setTimeout(()=>{if(toast.undo===id){vote(id,-1);toast.undo=null;try{const a=JSON.parse(localStorage.getItem("wb-skip")||"[]");a.push(id);localStorage.setItem("wb-skip",JSON.stringify(a.slice(-200)))}catch(x){}}e2.classList.remove("show","ux")},5000);return}
   if(el=q("[data-pick]")){const ps=places(cat),i=ps.findIndex(p=>p.id===el.dataset.pick);ps.slice(0,i).forEach(p=>skip.add(p.id));render();window.scrollTo({top:0,behavior:"smooth"});return}
-  if(el=q("[data-lang]")){lang=el.dataset.lang;if(WB.lang){try{localStorage.setItem("wb-lang",lang)}catch(x){}location.href=`/${SLUG[lang]}/${WB.path||(WB.area?WB.area+"/":"")}`;return}try{localStorage.setItem("wb-lang",lang)}catch(x){}$("hello").classList.remove("open");render();return}
+  if(el=q("[data-lang]")){lang=el.dataset.lang;if(WB.lang||lang!=="en"){try{localStorage.setItem("wb-lang",lang)}catch(x){}location.href=`/${SLUG[lang]}/${WB.path||(WB.area?WB.area+"/":"")}`;return}try{localStorage.setItem("wb-lang",lang)}catch(x){}$("hello").classList.remove("open");render();return}
   if(q("#fab")||q("[data-report]")){let ok=false;try{ok=!!localStorage.getItem("wb-fab")}catch(x){}if(cat==="transit"||cat==="shop"||!ok||!(spot==="gps"&&me)){try{localStorage.setItem("wb-fab","1")}catch(x){}openReport()}else quickReport(cat);return}
   if(el=q("[data-rt]")){repType=el.dataset.rt;$("repOpts").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===el));repReady();return}
   if(q("#repGo")){const m=$("repMsg");
@@ -567,5 +571,6 @@ function openHello(){$("helloT").textContent="Language · 語言 · 言語 · �
 if(!chosen){$("helloOpts").innerHTML=["zh-TW","ja","en","ko"].map(k=>`<button data-lang="${k}" lang="${k}">${T[k].name}${k===lang?"<small>✓</small>":""}</button>`).join("");$("hello").classList.add("open")}
 }
 </script>
+<script>/* Show the floating report button only while the facility results are on screen, not over guides, areas or the footer. */(()=>{const r=document.getElementById("res");if(!r||!("IntersectionObserver" in window))return;new IntersectionObserver(e=>document.body.classList.toggle("offres",!e[0].isIntersecting)).observe(r)})();</script>
 </body>
 </html>

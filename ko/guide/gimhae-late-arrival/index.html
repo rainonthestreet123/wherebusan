@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><meta name="wb-build" content="9213dc778338b25b">
+<head><meta name="wb-build" content="660caeb10d5e4934">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>김해공항 밤늦게 도착했을 때 (2026): 동네별 막차, 심야 택시 요금, 환전 — Wherebusan</title>
@@ -35,27 +35,27 @@
    PICTURE: 검정 레일 + 아이콘 타일 한 줄 + 가장 가까운 1곳 가격표 카드.
    COLOUR and TYPE: 어디팔지/어디싸지 토큰(shelf #F3F5F9, tag #FFF, rule #DFE4EC, ink #1B1D21, rail #14161A, 브랜드 파랑 #2F6BEF). 숫자·워드마크 Black Han Sans, 나머지 Pretendard.
    LAYOUT: 폰 한 열, 최대 520px, 좌우 16. 하단 고정 제보 바. */
-:root{color-scheme:light dark;--shelf:light-dark(#f3f5f9,#0f1114);--tag:light-dark(#fff,#1a1d22);--rule:light-dark(#dfe4ec,#2b3038);--ink:light-dark(#1b1d21,#eceef2);--sub:light-dark(#646b76,#9aa1ab);--rail:#14161a;--railsub:#a3a9b2;--p:#2f6bef;--ps:light-dark(#e8efff,#1d2a4a);--g:light-dark(#0b6e4c,#49c294);--gs:light-dark(#dff3e8,#16332a);--sh:0 1px 2px rgba(16,24,40,.05),0 4px 14px rgba(16,24,40,.06)}
+:root{color-scheme:light dark;--brand:light-dark(#1264bd,#6aa8f0);--shelf:light-dark(#f3f5f9,#0f1114);--tag:light-dark(#fff,#1a1d22);--rule:light-dark(#dfe4ec,#2b3038);--ink:light-dark(#1b1d21,#eceef2);--sub:light-dark(#646b76,#9aa1ab);--rail:#14161a;--railsub:#a3a9b2;--p:#2f6bef;--ps:light-dark(#e8efff,#1d2a4a);--g:light-dark(#0b6e4c,#49c294);--gs:light-dark(#dff3e8,#16332a);--sh:0 1px 2px rgba(16,24,40,.05),0 4px 14px rgba(16,24,40,.06)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--shelf);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,"PingFang TC","Hiragino Sans","Noto Sans CJK TC",system-ui,sans-serif;word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}
-.num,.wm{font-family:"Black Han Sans","Pretendard Variable",sans-serif;font-weight:400;font-variant-numeric:tabular-nums}
+.num{font-family:"Black Han Sans","Pretendard Variable",sans-serif;font-weight:400;font-variant-numeric:tabular-nums}
 .wrap{max-width:520px;margin:0 auto;padding:0 16px 110px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.rail{background:var(--rail);color:#fff;position:sticky;top:0;z-index:30}
-.railin{max-width:520px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:9px}
-.mark{width:32px;height:32px;flex:none}
-.home{display:flex;align-items:center;gap:9px;color:inherit;text-decoration:none;min-height:44px}
+.rail{background:var(--tag);color:var(--ink);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:30}
+.railin{max-width:520px;margin:0 auto;padding:6px 16px;display:flex;align-items:center;gap:8px}
+.mark{width:28px;height:28px;flex:none;color:var(--brand)}
+.home{display:flex;align-items:center;gap:7px;color:inherit;text-decoration:none;min-height:44px}
 :focus-visible{outline:3px solid var(--p);outline-offset:2px}
 .back{display:inline-flex;align-items:center;min-height:44px;color:light-dark(#2559d6,#8fb0ff);font-weight:800;text-decoration:none;margin-top:10px}
-.wm{font-size:22px;letter-spacing:-.3px;line-height:1}
-.wm b{font-weight:400;color:#7aa7ff}
-.lbtn{margin-left:auto;border:1px solid #2b3038;background:transparent;color:#fff;font-weight:800;font-size:14px;border-radius:22px;padding:8px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
+.wm{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.wm b{font-weight:inherit;color:var(--brand)}
+.lbtn{margin-left:auto;border:1px solid var(--rule);background:transparent;color:var(--ink);font-weight:800;font-size:14px;border-radius:22px;padding:8px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
 .lseg{max-width:520px;margin:0 auto;padding:0 16px 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .lseg button{border:1px solid #2b3038;background:transparent;color:var(--railsub);padding:8px 2px;font-weight:800;font-size:14px;cursor:pointer;min-height:44px}
 .lseg button:first-child{border-radius:12px 0 0 12px}.lseg button:last-child{border-radius:0 12px 12px 0}
@@ -64,8 +64,8 @@ button,input{font:inherit;color:inherit}
 </style>
 <header class="rail">
   <div class="railin">
-    <a class="home" id="home" href="/" aria-label="Wherebusan home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#2f6bef"/><circle cx="32" cy="50" r="15" fill="none" stroke="#fff" stroke-width="13"/><circle cx="32" cy="50" r="4" fill="#14161a"/><path d="M80 35.5H64Q57.5 35.5 57.5 42V58Q57.5 64.5 64 64.5H80" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span class="wm">Where<b>busan</b></span></a>
+    <a class="home" id="home" href="/" aria-label="Wherebusan home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 30L31 76L50 42L69 76L80 49" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="85" cy="30" r="9" fill="currentColor"/></svg>
+    <span class="wm">where<b>busan</b></span></a>
     <button class="lbtn" id="langBtn" aria-haspopup="dialog"></button>
   </div>
 </header>
@@ -100,12 +100,15 @@ html:lang(ja) body,html:lang(zh-Hant) body{word-break:normal;line-break:strict}
 .row .rn .num+small{display:inline;margin-left:2px}
 .cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:24px;align-items:start}
 .cat{background:none;border:0;padding:0;cursor:pointer;text-align:center;display:flex;flex-direction:column;justify-content:flex-start;color:inherit}
-.cat .ico{display:grid;place-items:center;aspect-ratio:1;border-radius:20px;background:var(--tag);border:1px solid var(--rule);box-shadow:var(--sh)}
-.cat .ico img{width:62%;height:62%}
+.cat .ico{display:grid;place-items:center;aspect-ratio:1;border-radius:16px;background:var(--tag);border:1px solid var(--rule)}
+.ti{display:inline-block;width:20px;height:20px;flex:none;background:var(--brand);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.cat .ico .ti{width:46%;height:46%}
+.row .ri .ti{width:58%;height:58%}
+.opts button .ti{width:26px;height:26px}
 .cat b{display:block;font-size:13.5px;font-weight:800;margin-top:7px}
 .cat small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;color:var(--sub);font-weight:600}
 .s.rom{font-weight:700;color:var(--ink);overflow-wrap:anywhere}
-.cat.on .ico{border:2px solid var(--ink);background:var(--ps)}
+.cat.on .ico{border:2px solid var(--brand);background:var(--ps)}
 </style>
 <main class="wrap">
 <a class="back" href="/ko/">← Wherebusan</a><div class="list"><div class="sh"><h1 class="h1">김해공항 밤늦게 도착했을 때</h1></div><p class="note">결론: 철도로 숙소까지 가려면 공항 경전철역 승강장에 약 22:55(부산역·남포), 23:15(해운대·광안리), 23:35(서면)까지 도착하세요. 넉넉하게 잡은 추정치라 연결을 보장하진 않아요. 네이버지도·카카오맵으로 막차를 확인하고, 놓치면 택시로 가세요. 착륙 후 입국·짐 찾는 데 1시간쯤 잡으세요. 원화도 없고 교통카드 잔액도 없으면 경전철 타기가 어려울 수 있으니 카드 되는 택시가 대안이에요.</p></div><div class="list"><div class="sh"><h2>10초 만에 고르기</h2></div><div class="rows guide"><div class="row"><span class="rt"><b>21:30 전에 터미널을 나오면</b><small>리무진 두 노선 다 있어요(서면 막차 21:30, 해운대 21:40). 일반 공항 가이드대로 가면 돼요.</small></span></div><div class="row"><span class="rt"><b>21:30~21:40</b><small>해운대행 리무진 1번만 남아요(막차 21:40).</small></span></div><div class="row"><span class="rt"><b>21:40 이후~22:50쯤</b><small>리무진은 끝. 경전철 + 지하철로 다섯 동네 다 갈 수 있고 1,600~1,800원. 짐이 크면 택시가 편해요.</small></span></div><div class="row"><span class="rt"><b>공항 경전철 승강장 도착 권장 시각(약)</b><small>부산역·남포 22:55(사상역 23:27 2호선을 타야 서면역 1호선 막차 00:00에 맞아요). 해운대·광안리 23:15(사상역 장산행 막차 23:45). 서면 23:35(00:02 서면 경유 전포행).</small></span></div><div class="row"><span class="rt"><b>그보다 늦으면</b><small>경전철은 사상까지 00:09까지 다니지만 숙소 방향 연결이 어려울 수 있어요. 승강장에서 택시를 타거나 미리 예약한 픽업으로 가세요.</small></span></div><div class="row"><span class="rt"><b>307번 버스로 해운대</b><small>국내선 청사 출발 23:20까지(두 청사 2번 승차장, 카드 1,550원). 훨씬 오래 걸리고 기내용 크기 캐리어(20kg, 50×40×20cm 이하)만 실을 수 있어 짐이 적을 때 맞아요. 타기 전에 최신 시간을 확인하세요.</small></span></div></div></div><div class="list"><div class="sh"><h2>심야 택시 한 대 요금</h2></div><div class="rows guide"><div class="row"><span class="rt"><b>서면</b><small>23~24시·2~4시 약 22,000~29,000원, 0~2시 약 23,000~31,000원.</small></span></div><div class="row"><span class="rt"><b>해운대</b><small>23~24시·2~4시 약 40,000~48,000원, 0~2시 약 43,000~52,000원.</small></span></div><div class="row"><span class="rt"><b>광안리</b><small>23~24시·2~4시 약 36,000~43,000원, 0~2시 약 39,000~47,000원.</small></span></div><div class="row"><span class="rt"><b>부산역·남포</b><small>23~24시·2~4시 약 24,000~30,000원, 0~2시 약 26,000~33,000원.</small></span></div><div class="row"><span class="rt"><b>넷이 나누면</b><small>자정 넘어 해운대여도 성인 4명이면 1인 약 11,000~13,000원. 짐이 한 대에 다 실린다면요.</small></span></div><div class="row"><span class="rt"><b>계산 기준</b><small>동네별 낮 택시 추정치에 공식 심야할증(23~24시·2~4시 20%, 0~2시 30%)을 더했고, 타는 내내 같은 시간대라고 가정했어요. 자정을 넘기거나 막히거나 통행료가 붙으면 달라져요. 할증은 미터기가 알아서 붙여요.</small></span></div></div></div><div class="list"><div class="sh"><h2>현금 없음·큰 짐·아이</h2></div><div class="rows guide"><div class="row"><span class="rt"><b>원화가 없으면</b><small>공항 부산은행 지점·환전소는 06:00~21:00로 안내돼 있고 사정에 따라 바뀔 수 있어요. 택시는 카드로 내거나 해외카드 되는 ATM을 쓰고, 환전은 다음 날 시내에서.</small></span></div><div class="row"><span class="rt"><b>밴 픽업이 맞는 경우</b><small>짐이 택시 한 대에 안 들어갈 때(일반 택시는 보통 캐리어 2~3개), 5명 이상일 때, 카시트가 필요할 때. 카카오T 벤티(대형 밴) 예약은 부산에서 안 돼요(2026-12-18 확인). 짐 적은 4명은 일반 택시로 충분해요.</small></span></div><div class="row"><span class="rt"><b>아이와 함께</b><small>일반 택시엔 보통 카시트가 없어요. 필요하면 픽업 예약할 때 요청하세요.</small></span></div><div class="row"><span class="rt"><b>첫차 기다리지 마세요</b><small>김해는 24시간 공항이 아니라 터미널에서 밤을 새울 생각은 안 하는 게 좋아요.</small></span></div></div></div><div class="list"><div class="rows"><a class="row" href="https://klook.tpx.lt/H1Y0fSYj" target="_blank" rel="noopener sponsored"><span class="rt"><b>공항 픽업 (Klook) <span class="chip">제휴</span></b><small>기사가 입국장에서 기다렸다가 호텔까지 데려다줘요. 짐이 많거나 늦은 비행기일 때 편해요.</small></span><span class="chev"></span></a></div><p class="note">일부 링크는 제휴 링크예요. 링크로 구매하면 Wherebusan에 수수료가 들어가고, 가격은 똑같아요.</p></div><div class="list"><div class="sh"><h2>자세히</h2></div><div class="rows guide"><div class="row"><span class="rt"><b>경전철</b><small>공항역 막차는 사상 방면 00:09, 김해 방면 23:47. 운영사는 첫차·막차만 공개해요.</small></span></div><div class="row"><span class="rt"><b>사상역 지하철</b><small>2호선 막차: 23:45 장산행(서면·광안·해운대 경유), 00:02 서면 경유 전포행. 평일·주말 같아요.</small></span></div><div class="row"><span class="rt"><b>서면역 지하철</b><small>1호선 남쪽(부산역·남포) 막차 00:00. 사상역 23:45 열차는 서면에 늦게 도착해서 못 이어 타요.</small></span></div><div class="row"><span class="rt"><b>택시 승강장과 앱</b><small>입국장 밖 정식 승강장에서 타고 미터기를 확인하세요. k.ride나 카카오T는 경로가 보이고 카드로 낼 수 있어요. 검은 모범택시는 더 비싸요.</small></span></div><div class="row"><span class="rt"><b>교통카드 충전</b><small>경전철역에 원화 현금으로 티머니를 충전하는 기계가 있어요.</small></span></div></div></div><div class="list"><div class="rows"><a class="row" href="https://airalo.tpx.lt/AEWnvfuB" target="_blank" rel="noopener sponsored"><span class="rt"><b>도착 전에 무제한 데이터 (Airalo eSIM) <span class="chip">제휴</span></b><small>택시 앱·지도·번역은 데이터가 필요해요. 한국 eSIM은 출국 전에 폰에 깔아둘 수 있어요.</small></span><span class="chev"></span></a><a class="row" href="/ko/guide/gimhae-airport-to-city/"><span class="rt"><b>김해공항에서 시내 가는 법</b><small>같이 보면 좋은 가이드</small></span><span class="chev"></span></a><a class="row" href="/ko/guide/taxi/"><span class="rt"><b>택시: k.ride·카카오T·카드 결제</b><small>같이 보면 좋은 가이드</small></span><span class="chev"></span></a><a class="row" href="/ko/guide/paying-by-card/"><span class="rt"><b>해외카드·애플페이 결제</b><small>같이 보면 좋은 가이드</small></span><span class="chev"></span></a><a class="row" href="/ko/guide/busan-esim/"><span class="rt"><b>eSIM: Airalo vs Yesim</b><small>같이 보면 좋은 가이드</small></span><span class="chev"></span></a><a class="row" href="/ko/gimhae-airport/"><span class="rt"><b>김해국제공항 근처 화장실</b></span><span class="chev"></span></a></div><p class="note">일부 링크는 제휴 링크예요. 링크로 구매하면 Wherebusan에 수수료가 들어가고, 가격은 똑같아요.</p></div><p class="note">2026-12-18 확인. 공식: 사상·서면역 막차(부산교통공사), 경전철 첫차·막차(부산김해경전철), 리무진 시간(부산시), 307번 버스(한국공항공사), 환전소 시간(부산은행), 택시 심야할증(부산택시조합). &quot;승강장 도착 권장 시각&quot;과 &quot;약&quot;이 붙은 택시 요금은 추정치이고 연결을 보장하지 않아요.<br>출처:<br><a href="https://data.humetro.busan.kr/homepage/default/stationtime/page/list.do?menu_no=1001010301" target="_blank" rel="noopener">Busan Transportation Corp.: station timetables (Sasang Line 2 last 23:45 Jangsan-bound, 00:02 Jeonpo-bound; Seomyeon Line 1 last southbound 00:00)</a><br><a href="https://www.bglrt.com/00014/00161/00364.web" target="_blank" rel="noopener">Busan-Gimhae Light Rail: first and last trains (airport → Sasang last 00:09)</a><br><a href="https://www.busan.go.kr/depart/khairportlm" target="_blank" rel="noopener">Busan City: airport limousine timetable and fares (from 2026-01-05)</a><br><a href="https://www.airport.co.kr/gimhae/ajaxf/frBusInfoSvc/busLineInfoList.do?BUS_LINE_CATE_IDX=&BUS_LINE_SITE_IDX=A1102&SITE_AIRPORT_CD=A1102&airport_code=PUS" target="_blank" rel="noopener">Korea Airports Corp.: Gimhae Airport bus lines (bus 307 last 23:20 from the domestic terminal, cabin-size bags only)</a><br><a href="https://www.busanbank.co.kr/ib20/mnu/BHPBSE041001001" target="_blank" rel="noopener">BNK Busan Bank: Gimhae Airport branch and exchange counter, 06:00–21:00 (may change)</a><br><a href="https://www.bstaxi.co.kr/index.php?mid=fee" target="_blank" rel="noopener">Busan Taxi Association: fares and night surcharge</a><br><a href="https://service.kakaomobility.com/cs/faqs/content/?category=182" target="_blank" rel="noopener">Kakao Mobility FAQ: Venti/Black reservation areas</a><br><a href="https://makka.co.kr/route/gimhae-airport-to-busan-station" target="_blank" rel="noopener">makka (independent): last workable boarding from Gimhae Airport station, 5-min change (Busan Station 23:14)</a><br><a href="https://makka.co.kr/route/gimhae-airport-to-haeundae" target="_blank" rel="noopener">makka (independent): Gimhae Airport → Haeundae last workable boarding 23:34</a><br><a href="https://www.rome2rio.com/s/Gimhae-Airport-Int-l-Terminal/Seomyeon-Station" target="_blank" rel="noopener">Rome2rio estimate: airport → Seomyeon (taxi)</a><br><a href="https://www.rome2rio.com/s/Gimhae-Airport-Int-l-Terminal/Haeundae-Beach-Station" target="_blank" rel="noopener">Rome2rio estimate: airport → Haeundae (taxi)</a><br><a href="https://www.rome2rio.com/s/Gimhae-Airport-Int-l-Terminal/Gwangalli-Beach" target="_blank" rel="noopener">Rome2rio estimate: airport → Gwangalli (taxi)</a><br><a href="https://www.rome2rio.com/s/Gimhae-Airport-Int-l-Terminal/Busan-Station" target="_blank" rel="noopener">Rome2rio estimate: airport → Busan Station (taxi)</a><br><a href="https://creatrip.com/en/news/852" target="_blank" rel="noopener">Creatrip estimate: taxi to Nampo (2026-07)</a><br><a href="https://creatrip.com/en/blog/1435" target="_blank" rel="noopener">Creatrip: Gimhae Airport guide 2026 (not a 24-hour airport)</a></p><a class="cta" href="/ko/gimhae-airport/"><img src="/icons/fe/toilet.svg" alt="">근처 화장실·역 바로 찾기</a>
@@ -183,7 +186,7 @@ html:lang(ja) body,html:lang(zh-Hant) body{word-break:normal;line-break:strict}
 .bar{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:20}
 .bar button{display:flex;align-items:center;gap:6px;border:0;background:var(--rail);color:#fff;font-weight:800;font-size:14px;border-radius:24px;padding:10px 16px;cursor:pointer;min-height:44px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .bar img{width:20px;height:20px}
-body.doc .bar,body.nofab .bar,body.acton .bar{display:none}
+body.doc .bar,body.nofab .bar,body.acton .bar,body.offres .bar{display:none}
 body.doc #sampleNote,body.doc #here,body.doc .sh:has(#catT),body.doc #cats,body.doc #res{display:none}
 body.doc .sh .h1{font-size:25px;line-height:1.25;letter-spacing:-.5px}
 .s .kd{color:var(--ink);font-weight:800}
@@ -205,7 +208,7 @@ body.doc .sh .h1{font-size:25px;line-height:1.25;letter-spacing:-.5px}
 .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .opts button{border:1px solid var(--rule);background:var(--tag);border-radius:16px;padding:12px 6px;font-weight:800;font-size:14px;cursor:pointer;display:grid;justify-items:center;gap:6px;min-height:84px}
 .opts button img{width:28px;height:28px}
-.opts button.on{border:2px solid var(--ink);background:var(--ps)}
+.opts button.on{border:2px solid var(--brand);background:var(--ps)}
 .photo{display:flex;align-items:center;gap:10px;border:1.5px dashed var(--rule);border-radius:16px;padding:14px;margin-top:10px;cursor:pointer;font-weight:800;position:relative}
 .photo img{width:26px;height:26px}
 .photo input{position:absolute;opacity:0;width:1px;height:1px}
@@ -230,7 +233,7 @@ body.doc .sh .h1{font-size:25px;line-height:1.25;letter-spacing:-.5px}
 .act.two .gr{border:0;background:none;color:light-dark(#2559d6,#8fb0ff);min-height:44px;padding:6px}
 .hello{position:fixed;inset:0;background:var(--rail);color:#fff;z-index:60;display:none;flex-direction:column;justify-content:center;padding:24px max(24px,calc(50% - 240px))}
 .hello.open{display:flex}
-.hello .mark{width:48px;height:48px;margin-bottom:18px}
+.hello .mark{width:48px;height:48px;margin-bottom:18px;color:#6aa8f0}
 .hclose{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:22px;border:1px solid #2b3038;background:none;color:#fff;font-size:18px;cursor:pointer;display:none}
 .hello.can .hclose{display:block}
 .hello.can{top:auto;border-radius:24px 24px 0 0;padding-top:28px;padding-bottom:max(24px,env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.35)}
@@ -265,7 +268,7 @@ body.doc .sh .h1{font-size:25px;line-height:1.25;letter-spacing:-.5px}
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="hello" id="hello" role="dialog" aria-modal="true" aria-labelledby="helloT">
-  <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#2f6bef"/><circle cx="32" cy="50" r="15" fill="none" stroke="#fff" stroke-width="13"/><circle cx="32" cy="50" r="4" fill="#14161a"/><path d="M80 35.5H64Q57.5 35.5 57.5 42V58Q57.5 64.5 64 64.5H80" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 30L31 76L50 42L69 76L80 49" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="85" cy="30" r="9" fill="currentColor"/></svg>
   <h2 class="wm" id="helloT">Welcome to Busan</h2><p>歡迎來到釜山 · 釜山へようこそ · 부산에 오신 걸 환영해요</p><div id="helloOpts"></div><button class="hclose" id="hclose" aria-label="Close">✕</button>
 </div>
 
@@ -338,10 +341,11 @@ function openRate(pid,c){const R=t().R;rateP=pid;rateC=c;rateV={};
   $("rateQ").innerHTML=c==="toilet"?two("paper",R.has,R.none)+two("bidet",R.has,R.none)+`<div class="rq"><b>${esc(R.clean)}</b><div class="five">${[1,2,3,4,5].map(n=>`<button data-rv="clean:${n}">★${n}</button>`).join("")}</div></div>`:c==="food"?two("good",R.up,R.down)+two("kind",R.up,R.down)+two("hyg",R.up,R.down)+two("fmenu",R.has,R.none):two("sep",R.sepY,R.sepN);
   openS("rateSheet")}
 let TOI=[],REP=[],TOUR={},photoFile=null,me=null,map=null,mapReady=false,meMk=null,pinMk=null;
-const CI={toilet:"/icons/fe/toilet.svg",bin:"/icons/fe/bin.svg",food:"/icons/fe/food.svg",transit:"/icons/fe/transit.svg",shop:"/icons/fe/shop.svg"};let SHOP={};
+const CI={toilet:"/icons/tb/badge-wc.svg",bin:"/icons/tb/trash.svg",food:"/icons/tb/bowl-chopsticks.svg",transit:"/icons/tb/bus.svg",shop:"/icons/tb/shopping-bag.svg"},ic=k=>`<i class="ti" style="--i:url(${CI[k]})" aria-hidden="true"></i>`;let SHOP={};
 const FOODTAG=[["menu","card","solo"],["card","solo"],["menu"]];
 let lang="en",spot=WB.area||WB.near||(WB.doc?"seomyeon":"gps"),cat=(()=>{const u=new URLSearchParams(location.search).get("cat");if(["toilet","bin","food","transit","shop"].includes(u))return u;try{const v=localStorage.getItem("wb-cat");if(["toilet","transit","shop"].includes(v))return v}catch(x){}return"toilet"})(),skip=new Set((()=>{try{return JSON.parse(localStorage.getItem("wb-skip")||"[]")}catch(x){return[]}})()),extra=[],repType=null,photo=false,chosen=false;
 try{if(WB.lang){lang=WB.lang;chosen=true;throw 0}const s=localStorage.getItem("wb-lang");if(s&&T[s]){lang=s;chosen=true}else{const n=(navigator.language||"").toLowerCase();lang=n.startsWith("zh")?"zh-TW":n.startsWith("ja")?"ja":n.startsWith("ko")?"ko":"en"}}catch(e){}
+if(!WB.lang&&lang!=="en"){try{location.replace("/"+SLUG[lang]+"/"+location.search+location.hash)}catch(e){}}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const t=()=>T[lang];
@@ -380,7 +384,7 @@ function render(){document.body.classList.toggle("doc",!!WB.doc);if(WB.doc){$("h
   const tt=t();document.documentElement.lang=lang;
   $("langBtn").textContent=T[lang].short+" ▾";$("langBtn").setAttribute("aria-label","Language: "+T[lang].name);{let seen=false;try{seen=!!localStorage.getItem("wb-seen");localStorage.setItem("wb-seen","1")}catch(x){}if(seen&&!render.first)$("sampleNote").style.display="none";render.first=true}$("sampleNote").textContent=tt.sample;$("catT").textContent=tt.catT;
   $("here").innerHTML=`<span>${esc(tt.here)}</span><button data-spot="gps" class="gps ${spot==="gps"?"on":"off"}">◎ ${esc(spot==="gps"&&!me?tt.gpsWait:tt.gps)}</button>`+Object.keys(SPOTS).sort((x,y)=>((y===spot)*2+(y===WB.area))-((x===spot)*2+(x===WB.area))).map(k=>`<button data-spot="${k}" class="${k===spot?"on":""}">${esc(spName(k,lang))}${lang!=="ko"?` <small>${esc(spName(k,"ko"))}</small>`:""}</button>`).join("");
-  $("cats").innerHTML=["toilet","transit","shop","bin","food"].map(k=>`<button class="cat ${k===cat?"on":""} " data-cat="${k}" aria-pressed="${k===cat}"><span class="ico"><img src="${CI[k]}" alt=""></span><b>${esc(tt[k])}</b><small>${k==="transit"?esc(tt.guide):k==="shop"?esc(tt.shopS):esc(k==="toilet"&&!nearN(k)&&places(k)[0]?mins(places(k)[0].m)+tt.minU:k==="toilet"||nearN(k)?tt.near(nearN(k)):tt.soonS)}</small></button>`).join("");
+  $("cats").innerHTML=["toilet","transit","shop","bin","food"].map(k=>`<button class="cat ${k===cat?"on":""} " data-cat="${k}" aria-pressed="${k===cat}"><span class="ico">${ic(k)}</span><b>${esc(tt[k])}</b><small>${k==="transit"?esc(tt.guide):k==="shop"?esc(tt.shopS):esc(k==="toilet"&&!nearN(k)&&places(k)[0]?mins(places(k)[0].m)+tt.minU:k==="toilet"||nearN(k)?tt.near(nearN(k)):tt.soonS)}</small></button>`).join("");
   const gen=cat==="transit"||cat==="shop";$("fabIco").src=gen?EMO.pin:EMO.camera;$("fabTxt").textContent=gen?tt.report:tt.quick[cat];
   const h=$("here");if(h){const u=()=>h.classList.toggle("end",h.scrollLeft+h.clientWidth>=h.scrollWidth-4);u();if(!h.dataset.w){h.dataset.w=1;h.addEventListener("scroll",u,{passive:true});
     h.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&h.scrollWidth>h.clientWidth){h.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
@@ -415,7 +419,7 @@ function renderRes(){
      <div class="act two"><a class="go" href="${url}" target="_blank" rel="noopener"><img src="${EMO.pin}" alt="">${esc(tt.go)}</a><a class="km" href="https://map.naver.com/p/search/${encodeURIComponent(/[가-힣]/.test(b.local||"")?b.local:b.name)}" data-nmap="${b.lat},${b.lng}" data-nn="${esc(/[가-힣]/.test(b.local||"")?b.local:b.name)}" target="_blank" rel="noopener">${({ko:"네이버지도","zh-TW":"NAVER地圖",ja:"NAVERマップ",en:"NAVER Map"})[lang]} ↗</a>
      <div class="r2"><button data-found="${b.id}">♥ ${esc(tt.found)}</button><button data-nf="${b.id}">✕ ${esc(tt.nf)}</button></div>${cat==="food"?`<a class="gr" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.name+" "+b.local)}" target="_blank" rel="noopener">${esc(tt.R.gr)} ↗</a>`:""}</div></article>
    <div class="fig" id="fig"></div>
-   ${ps.length>1?`<div class="list"><div class="sh"><h2>${esc(tt.next)}</h2></div><div class="rows">${ps.slice(1,4).map(p=>`<button class="row" data-pick="${p.id}"><span class="ri"><img src="${CI[cat]}" alt=""></span><span class="rt"><b>${esc(p.name)}</b><small>${tagChips(p).map(x=>esc(x[1])).concat(hearts(p)?["♥ "+hearts(p)]:[]).concat([p.real||p.fixed?(p.kind?esc(p.kind)+" · ":"")+esc(p.typ):p.kto?esc(p.local):p.ok?"✓ "+esc(tt.ok):esc(tt.unok)]).join(" · ")}</small></span><span class="rn"><small>${p.m<1500?esc(tt.walkL):"&nbsp;"}</small><span class="num">${p.m<1500?mins(p.m)+(lang==="en"?" ":"")+esc(tt.minU):fm(p.m)}</span></span><span class="chev"></span></button>`).join("")}</div></div>`:""}`;
+   ${ps.length>1?`<div class="list"><div class="sh"><h2>${esc(tt.next)}</h2></div><div class="rows">${ps.slice(1,4).map(p=>`<button class="row" data-pick="${p.id}"><span class="ri">${ic(cat)}</span><span class="rt"><b>${esc(p.name)}</b><small>${tagChips(p).map(x=>esc(x[1])).concat(hearts(p)?["♥ "+hearts(p)]:[]).concat([p.real||p.fixed?(p.kind?esc(p.kind)+" · ":"")+esc(p.typ):p.kto?esc(p.local):p.ok?"✓ "+esc(tt.ok):esc(tt.unok)]).join(" · ")}</small></span><span class="rn"><small>${p.m<1500?esc(tt.walkL):"&nbsp;"}</small><span class="num">${p.m<1500?mins(p.m)+(lang==="en"?" ":"")+esc(tt.minU):fm(p.m)}</span></span><span class="chev"></span></button>`).join("")}</div></div>`:""}`;
   drawMap(ps);loadTags(ps);watchAct();
 }
 const NAMEKEY={ko:["name:ko","name"],"zh-TW":["name:zh-Hant","name:zh","name_int","name"],ja:["name:ja","name_int","name"],en:["name:en","name_en","name_int","name"]};
@@ -499,7 +503,7 @@ function openReport(){
   const tt=t();repType=cat!=="transit"&&cat!=="shop"?cat:null;photo=false;$("photoIn").value="";
   $("repT").textContent=tt.repT;$("repS").textContent=tt.repS;$("photoTxt").textContent=tt.photo;$("camIco").src=EMO.camera;
   $("repGo").textContent=tt.send;$("repClose").textContent=tt.cancel;$("repMsg").className="msg";
-  $("repOpts").innerHTML=["toilet","bin","food"].map(k=>`<button data-rt="${k}" class="${k===repType?"on":""}"><img src="${CI[k]}" alt="">${esc(tt[k])}</button>`).join("");
+  $("repOpts").innerHTML=["toilet","bin","food"].map(k=>`<button data-rt="${k}" class="${k===repType?"on":""}">${ic(k)}${esc(tt[k])}</button>`).join("");
   repReady();const lok=spot==="gps"&&me;$("repMsg").className=lok?"msg ok":"msg bad";$("repMsg").textContent=lok?({ko:"✓ 내 위치 확인됨","zh-TW":"✓ 已取得你的位置",ja:"✓ 現在地を確認しました",en:"✓ Your location is on"})[lang]:tt.needGps;if(!lok&&spot!=="gps"){spot="gps";locate()}
   openS("repSheet");
 }
@@ -529,7 +533,7 @@ document.addEventListener("click",e=>{
   if(el=q("[data-nf]")){const id=el.dataset.nf;skip.add(id);render();const e2=$("toast");e2.innerHTML=`${esc(tt.gone)} <button id="undo">${esc(({ko:"되돌리기","zh-TW":"復原",ja:"元に戻す",en:"Undo"})[lang])}</button>`;e2.classList.add("show","ux");toast.undo=id;clearTimeout(toast.h);clearTimeout(toast.v);
     toast.v=setTimeout(()=>{if(toast.undo===id){vote(id,-1);toast.undo=null;try{const a=JSON.parse(localStorage.getItem("wb-skip")||"[]");a.push(id);localStorage.setItem("wb-skip",JSON.stringify(a.slice(-200)))}catch(x){}}e2.classList.remove("show","ux")},5000);return}
   if(el=q("[data-pick]")){const ps=places(cat),i=ps.findIndex(p=>p.id===el.dataset.pick);ps.slice(0,i).forEach(p=>skip.add(p.id));render();window.scrollTo({top:0,behavior:"smooth"});return}
-  if(el=q("[data-lang]")){lang=el.dataset.lang;if(WB.lang){try{localStorage.setItem("wb-lang",lang)}catch(x){}location.href=`/${SLUG[lang]}/${WB.path||(WB.area?WB.area+"/":"")}`;return}try{localStorage.setItem("wb-lang",lang)}catch(x){}$("hello").classList.remove("open");render();return}
+  if(el=q("[data-lang]")){lang=el.dataset.lang;if(WB.lang||lang!=="en"){try{localStorage.setItem("wb-lang",lang)}catch(x){}location.href=`/${SLUG[lang]}/${WB.path||(WB.area?WB.area+"/":"")}`;return}try{localStorage.setItem("wb-lang",lang)}catch(x){}$("hello").classList.remove("open");render();return}
   if(q("#fab")||q("[data-report]")){let ok=false;try{ok=!!localStorage.getItem("wb-fab")}catch(x){}if(cat==="transit"||cat==="shop"||!ok||!(spot==="gps"&&me)){try{localStorage.setItem("wb-fab","1")}catch(x){}openReport()}else quickReport(cat);return}
   if(el=q("[data-rt]")){repType=el.dataset.rt;$("repOpts").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===el));repReady();return}
   if(q("#repGo")){const m=$("repMsg");
@@ -567,5 +571,6 @@ function openHello(){$("helloT").textContent="Language · 語言 · 言語 · �
 if(!chosen){$("helloOpts").innerHTML=["zh-TW","ja","en","ko"].map(k=>`<button data-lang="${k}" lang="${k}">${T[k].name}${k===lang?"<small>✓</small>":""}</button>`).join("");$("hello").classList.add("open")}
 }
 </script>
+<script>/* Show the floating report button only while the facility results are on screen, not over guides, areas or the footer. */(()=>{const r=document.getElementById("res");if(!r||!("IntersectionObserver" in window))return;new IntersectionObserver(e=>document.body.classList.toggle("offres",!e[0].isIntersecting)).observe(r)})();</script>
 </body>
 </html>
