@@ -217,6 +217,9 @@ def main():
                    f'<div class="sh"><h2>{e(tx["list"])}</h2></div><div class="rows">{"".join(rows)}</div></div>'
                    # Lodging link sits below the toilet list, never above it.
                    + (f'<div class="list"><div class="rows">{aff_row(lang, "hotel")}</div><p class="note">{e(AFF[lang])}</p></div>' if k in HOTEL_AREAS else '')
+                   + (f'<div class="list"><div class="sh"><h2>{e(guides.SEE_H[lang])}</h2></div><nav class="rows">'
+                      + ''.join(f'<a class="row" href="/{sl}/guide/{g}/"><span class="rt"><b>{e(guides.NAMES[g][lang])}</b></span><span class="chev"></span></a>' for g in guides.AREA_GUIDES.get(k, []))
+                      + '</nav></div>' if guides.AREA_GUIDES.get(k) else '')
                    + area_links(lang))
             page(f'{sl}/{k}', lang, head(lang, title, desc, url, f'{k}/', ld), {'lang': lang, 'area': k}, seo)
             urls.append(url)
