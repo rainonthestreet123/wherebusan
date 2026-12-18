@@ -376,10 +376,10 @@ AFFS = {
      'ko': ('부산 숙소 찾기 (Klook)', '가격·지역별로 부산 호텔을 비교해요. 해운대·서면·부산역 근처가 선택지가 제일 많아요.')}),
 }
 
-ORDER = {'ko': ['gimhae-airport-to-city', 'visit-busan-pass', 'gyeongju-day-trip', 'busan-esim', 'transit-card', 'luggage-storage', 'paying-by-card', 'taxi', 'restaurant-reservation'],
-         'zh-TW': ['visit-busan-pass', 'gyeongju-day-trip', 'transit-card', 'busan-esim', 'paying-by-card', 'taxi', 'gimhae-airport-to-city', 'luggage-storage', 'restaurant-reservation'],
-         'ja': ['restaurant-reservation', 'visit-busan-pass', 'transit-card', 'busan-esim', 'gyeongju-day-trip', 'paying-by-card', 'gimhae-airport-to-city', 'luggage-storage', 'taxi'],
-         'en': ['gimhae-airport-to-city', 'gyeongju-day-trip', 'busan-esim', 'visit-busan-pass', 'luggage-storage', 'paying-by-card', 'taxi', 'transit-card', 'restaurant-reservation']}
+ORDER = {'ko': ['gimhae-airport-to-city', 'gimhae-late-arrival', 'visit-busan-pass', 'gyeongju-day-trip', 'busan-esim', 'transit-card', 'luggage-storage', 'paying-by-card', 'taxi', 'restaurant-reservation'],
+         'zh-TW': ['visit-busan-pass', 'gyeongju-day-trip', 'transit-card', 'busan-esim', 'paying-by-card', 'taxi', 'gimhae-airport-to-city', 'gimhae-late-arrival', 'luggage-storage', 'restaurant-reservation'],
+         'ja': ['gimhae-late-arrival', 'restaurant-reservation', 'visit-busan-pass', 'transit-card', 'busan-esim', 'gyeongju-day-trip', 'paying-by-card', 'gimhae-airport-to-city', 'luggage-storage', 'taxi'],
+         'en': ['gimhae-airport-to-city', 'gyeongju-day-trip', 'gimhae-late-arrival', 'busan-esim', 'visit-busan-pass', 'luggage-storage', 'paying-by-card', 'taxi', 'transit-card', 'restaurant-reservation']}
 SEE_H = {'en': 'Related guides', 'zh-TW': '相關攻略', 'ja': '関連ガイド', 'ko': '같이 보면 좋은 가이드'}
 
 import guides_buy as _gb  # noqa: E402  buying-decision guides live in their own file
@@ -389,8 +389,12 @@ import guides_trip as _gt  # noqa: E402  day trips
 GUIDES += _gt.GUIDES
 NAMES.update(_gt.NAMES)
 AFFS.update(_gt.AFFS)
+import guides_late as _gl  # noqa: E402  late arrival
+GUIDES += _gl.GUIDES
+NAMES.update(_gl.NAMES)
 for _g in GUIDES:  # link the existing guides to the new ones
     if _g['slug'] == 'gimhae-airport-to-city':
         _g.setdefault('see', []).append('busan-esim')
+        _g['see'].append('gimhae-late-arrival')
     if _g['slug'] == 'transit-card':
         _g.setdefault('see', []).append('visit-busan-pass')
