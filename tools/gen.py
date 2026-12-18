@@ -177,6 +177,9 @@ def main():
                .replace('__WB__', json.dumps(wb, ensure_ascii=False)).replace('__SEO__', seo).replace('__DOC__', doc))
         p = ROOT / path / fname
         p.parent.mkdir(parents=True, exist_ok=True)
+        # Content fingerprint for tools/indexnow.py: Cloudflare injects its analytics beacon into served HTML,
+        # so byte comparison never matches; this tag survives injection and changes whenever the page does.
+        out = out.replace('<head>', '<head><meta name="wb-build" content="' + __import__('hashlib').sha256(out.encode()).hexdigest()[:16] + '">', 1)
         p.write_text(out, encoding='utf-8')
 
     # root: language picker + auto-detect, english SEO copy

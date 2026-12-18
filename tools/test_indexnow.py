@@ -38,7 +38,10 @@ def server(state):
             return 200, K.encode()
         return state[u]
     return get
-half = server({B + 'en/': (200, new[B + 'en/']), B + 'ja/': (200, b'<old version>')})
+beacon = b'<script defer src="https://static.cloudflareinsights.com/beacon.min.js"></script>'
+new = {u: b.replace(b'</body>', beacon + b'</body>') for u, b in new.items()}  # what Cloudflare actually serves
+old_ja = n.MARK.sub(b'<meta name="wb-build" content="0000000000000000">', new[B + 'ja/'])
+half = server({B + 'en/': (200, new[B + 'en/']), B + 'ja/': (200, old_ja)})
 assert n.live_ok(K, n.expected(pages), half)[0] is False
 try:
     n.wait_live(K, pages, tries=2, get=half, sleep=lambda s: None); raise AssertionError('must not succeed')
