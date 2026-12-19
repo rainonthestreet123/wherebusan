@@ -311,7 +311,7 @@ GUIDES = [
             ('Bags, kids, late arrival', [
               ('Three or more big suitcases', 'A regular taxi usually takes 2–3 suitcases, and Kakao T Venti (large van) bookings are not offered in Busan (checked 2026-12-18). Four people with four big suitcases: book a van pickup ahead.'),
               ('With kids', 'Children 6–12, foreigners included, ride buses and the metro free with a transport card registered with their birth date (ask at a convenience store such as CU, GS25, 7-Eleven or emart24 whether they can register yours). Single tickets are not free. Limousine: ₩4,800 (Line 1) or ₩3,000 (Line 2); one preschooler per paying adult rides free on a lap. Taxis usually have no child seat, so ask the pickup company.'),
-              ('Landing late', 'Last limousines leave the airport at 21:30 (Line 2) and 21:40 (Line 1). The light rail runs until about midnight, but the last Line 2 trains from Sasang can leave earlier, so check the last train in Naver Map or Kakao Map and allow about an hour for immigration and bags. Taxis add 20% 23:00–24:00 and 02:00–04:00, and 30% 00:00–02:00.'),
+              ('Landing late', 'Last limousines leave the airport at 21:30 (Line 2) and 21:40 (Line 1). The light rail runs until about midnight, but the last Line 2 trains from Sasang can leave earlier, so check the last train in Naver Map or Kakao Map and allow about an hour for immigration and bags. Taxis add 20% 23:00–24:00 and 02:00–04:00, and 30% 00:00–02:00. Last train by area and night taxi prices: [[gimhae-late-arrival|Landing late at Gimhae Airport]].'),
               ('Black taxis at the rank', 'Black deluxe taxis cost more than regular taxis. Take a regular one unless you want the extra space.')]),
             ('Light rail + metro', [
               ('Cheapest', 'Take the Busan–Gimhae Light Rail from the airport station and change to Metro Line 2 at Sasang or Line 3 at Daejeo. The base fare from the airport is ₩1,600.'),
@@ -341,7 +341,7 @@ GUIDES = [
             ('行李、小孩、晚到', [
               ('三件以上大行李箱', '一般計程車通常放 2~3 個行李箱，而 Kakao T Venti（大型廂型車）預約在釜山不提供（2026-12-18 確認）。4 個人 4 個大行李箱，請先預約廂型車接送。'),
               ('帶小孩', '6~12 歲兒童（含外國人）用登記生日的交通卡搭公車和地鐵免費（可在 CU、GS25、7-Eleven、emart24 等便利商店詢問能否幫你登記）。單程票不免費。機場巴士：1 號 4,800 韓元、2 號 3,000 韓元；每位付費大人可帶 1 名學齡前兒童抱著免費。計程車通常沒有兒童座椅，請向接送公司要。'),
-              ('晚到', '機場巴士末班 21:30（2 號）和 21:40（1 號）。輕軌開到半夜 12 點左右，但沙上站的 2 號線末班車可能更早開走，請先用 Naver Map 或 Kakao Map 查末班車，並預留約一小時入境和領行李。計程車 23:00~24:00 和 02:00~04:00 加成 20%，00:00~02:00 加成 30%。'),
+              ('晚到', '機場巴士末班 21:30（2 號）和 21:40（1 號）。輕軌開到半夜 12 點左右，但沙上站的 2 號線末班車可能更早開走，請先用 Naver Map 或 Kakao Map 查末班車，並預留約一小時入境和領行李。計程車 23:00~24:00 和 02:00~04:00 加成 20%，00:00~02:00 加成 30%。各區末班車與深夜計程車價格：[[gimhae-late-arrival|深夜抵達金海機場]]。'),
               ('排班的黑色計程車', '黑色模範計程車比一般計程車貴。除非需要大空間，搭一般的就好。')]),
             ('輕軌 + 地鐵', [
               ('最便宜', '在機場站搭釜山金海輕軌，到沙上站轉地鐵 2 號線，或到大渚站轉 3 號線。從機場出發的基本票價 1,600 韓元。'),
@@ -371,7 +371,7 @@ GUIDES = [
             ('荷物・子連れ・夜着', [
               ('大きなスーツケースが3個以上', '普通のタクシーは2〜3個ほど。Kakao T Venti（大型バン）の予約は釜山では使えません（2026-12-18確認）。4人で大きなスーツケース4個なら、バンの送迎を予約しておきましょう。'),
               ('子連れ', '6〜12歳（外国人も対象）は生年月日を登録した交通カードならバス・地下鉄が無料（CU、GS25、セブン-イレブン、emart24 などのコンビニで登録できるか確認を）。1回券は無料になりません。リムジンは1番4,800ウォン、2番3,000ウォン、大人1人につき未就学児1人までひざの上なら無料。タクシーには普通チャイルドシートがないので、送迎会社に頼みましょう。'),
-              ('夜遅く着く', 'リムジンの最終は空港発21:30（2番）と21:40（1番）。軽電鉄は夜12時ごろまでですが、沙上駅の2号線最終はそれより早いことがあるので Naver Map や Kakao Map で最終を確認し、入国と荷物受け取りに1時間ほど見ておきましょう。タクシーは23〜24時と2〜4時が20%、0〜2時が30%増し。'),
+              ('夜遅く着く', 'リムジンの最終は空港発21:30（2番）と21:40（1番）。軽電鉄は夜12時ごろまでですが、沙上駅の2号線最終はそれより早いことがあるので Naver Map や Kakao Map で最終を確認し、入国と荷物受け取りに1時間ほど見ておきましょう。タクシーは23〜24時と2〜4時が20%、0〜2時が30%増し。エリア別の終電と深夜タクシー料金は[[gimhae-late-arrival|金海空港に夜遅く着いたら]]へ。'),
               ('乗り場の黒いタクシー', '黒い模範タクシーは普通のタクシーより高めです。広さが必要でなければ普通のタクシーで十分。')]),
             ('軽電鉄＋地下鉄', [
               ('いちばん安い', '空港駅から釜山金海軽電鉄に乗り、沙上駅で地下鉄2号線、大渚駅で3号線に乗り換えます。空港からの基本運賃は 1,600ウォンです。'),
@@ -401,7 +401,7 @@ GUIDES = [
             ('짐·아이·늦은 도착', [
               ('큰 캐리어 3개 이상', '일반 택시는 보통 캐리어 2~3개고, 카카오T 벤티(대형 밴) 예약은 부산에서 안 돼요(2026-12-18 확인). 4명에 큰 캐리어 4개면 밴 픽업을 미리 예약하세요.'),
               ('아이와 함께', '만 6~12세는 외국인도 생년월일을 등록한 교통카드면 버스·지하철이 무료예요(CU·GS25·세븐일레븐·이마트24 같은 편의점에서 등록되는지 물어보세요). 1회용 승차권은 무료가 아니에요. 리무진은 1번 4,800원, 2번 3,000원, 어른 1명당 미취학 아동 1명은 무릎에 앉히면 무료. 택시엔 보통 카시트가 없어서 픽업 업체에 요청하세요.'),
-              ('늦게 도착하면', '리무진 공항 막차는 21:30(2번), 21:40(1번). 경전철은 자정 무렵까지 다니지만 사상역 2호선 막차는 그보다 먼저 끊길 수 있어요. 네이버지도·카카오맵에서 막차를 확인하고, 입국·짐 찾는 데 1시간쯤 잡으세요. 택시는 23~24시와 2~4시 20%, 0~2시 30% 할증이에요.'),
+              ('늦게 도착하면', '리무진 공항 막차는 21:30(2번), 21:40(1번). 경전철은 자정 무렵까지 다니지만 사상역 2호선 막차는 그보다 먼저 끊길 수 있어요. 네이버지도·카카오맵에서 막차를 확인하고, 입국·짐 찾는 데 1시간쯤 잡으세요. 택시는 23~24시와 2~4시 20%, 0~2시 30% 할증이에요. 동네별 막차와 심야 택시 요금은 [[gimhae-late-arrival|김해공항 밤늦게 도착했을 때]]를 보세요.'),
               ('승강장의 검은 택시', '검은색 모범택시는 일반 택시보다 비싸요. 넓은 차가 필요한 게 아니면 일반 택시를 타세요.')]),
             ('경전철 + 지하철', [
               ('제일 싸요', '공항역에서 부산김해경전철을 타고 사상역에서 2호선, 대저역에서 3호선으로 갈아타요. 공항 출발 기본요금은 1,600원이에요.'),
@@ -465,6 +465,31 @@ ORDER = {'ko': ['gimhae-airport-to-city', 'gimhae-late-arrival', 'visit-busan-pa
          'en': ['gimhae-airport-to-city', 'gyeongju-day-trip', 'gimhae-late-arrival', 'busan-esim', 'visit-busan-pass', 'luggage-storage', 'paying-by-card', 'taxi', 'transit-card', 'restaurant-reservation']}
 SEE_H = {'en': 'Related guides', 'zh-TW': '相關攻略', 'ja': '関連ガイド', 'ko': '같이 보면 좋은 가이드'}
 
+FAQ_H = {'en': 'Common questions', 'zh-TW': '常見問題', 'ja': 'よくある質問', 'ko': '자주 묻는 질문'}
+# Question-style FAQ for the airport guide (#29). Answers reuse only numbers already on this guide or the late-arrival guide (checked 2026-12-18).
+AIRPORT_FAQ = {
+  'en': [
+    ('What time is the last limousine from Gimhae Airport?', 'Limousine 2 (Seomyeon · Bujeon) leaves the airport at 21:30 at the latest and Limousine 1 (Haeundae · Gijang) at 21:40. After that, take the light rail and metro or a taxi.'),
+    ('I land late. Until what time can I still go by train?', 'It depends on your area: be on the airport light rail platform by about 22:55 for Busan Station or Nampo, 23:15 for Haeundae or Gwangalli, and 23:35 for Seomyeon. These are our safe estimates; see [[gimhae-late-arrival|Landing late at Gimhae Airport]] for how we counted.'),
+    ('How much is a taxi from Gimhae Airport to Haeundae or Seomyeon?', 'In the daytime without traffic, about ₩33,000–40,000 per car to Haeundae and about ₩18,000–24,000 to Seomyeon. At night the meter adds 20% (23:00–24:00 and 02:00–04:00) or 30% (00:00–02:00).'),
+    ('I have no Korean cash. How do I get into the city?', 'The limousine takes no cash: pay by card or transport card, or buy at the kiosk by Gate 4 on the 1st floor or in the Bustago app. Taxis take cards. For the light rail you need a transport card with balance; machines at light rail stations top up T-money with won cash.')],
+  'zh-TW': [
+    ('金海機場的機場巴士末班車是幾點？', '機場巴士 2 號（西面・釜田）最晚 21:30、1 號（海雲台・機張）最晚 21:40 從機場發車。之後請搭輕軌 + 地鐵或計程車。'),
+    ('晚上才到，最晚幾點還能搭鐵路？', '看你住哪一區：釜山站・南浦約 22:55、海雲台・廣安里約 23:15、西面約 23:35 前到機場輕軌月台。這是我們保守估計的時間，怎麼算的請看[[gimhae-late-arrival|深夜抵達金海機場]]。'),
+    ('從金海機場搭計程車到海雲台、西面要多少錢？', '白天不塞車時一台車到海雲台約 33,000~40,000 韓元、到西面約 18,000~24,000 韓元。晚上跳表會加成 20%（23:00~24:00 和 02:00~04:00）或 30%（00:00~02:00）。'),
+    ('沒有韓元現金，怎麼進市區？', '機場巴士不收現金：刷信用卡或交通卡，或在 1 樓 4 號門旁的售票機、Bustago App 購買。計程車可以刷卡。搭輕軌需要有餘額的交通卡，輕軌站的機器可以用韓元現金儲值 T-money。')],
+  'ja': [
+    ('金海空港のリムジン最終は何時？', 'リムジン2番（西面・釜田）は空港発21:30、1番（海雲台・機張）は21:40が最終です。それ以降は軽電鉄＋地下鉄かタクシーで。'),
+    ('夜遅く着いたら、何時まで電車で行ける？', 'エリアによります。空港の軽電鉄ホームに約22:55（釜山駅・南浦）、23:15（海雲台・広安里）、23:35（西面）まで。当サイトの安全側の目安で、計算方法は[[gimhae-late-arrival|金海空港に夜遅く着いたら]]にあります。'),
+    ('金海空港から海雲台・西面までタクシーはいくら？', '昼間・渋滞なしで1台あたり海雲台まで約33,000〜40,000ウォン、西面まで約18,000〜24,000ウォン。夜はメーターが20%（23〜24時と2〜4時）または30%（0〜2時）増しになります。'),
+    ('ウォンの現金がない。どうやって市内へ？', 'リムジンは現金不可：カードか交通カードで払うか、1階4番ゲート横のキオスクや Bustago アプリで買います。タクシーはカード払いOK。軽電鉄には残高のある交通カードが必要で、軽電鉄の駅の機械でウォン現金でT-moneyにチャージできます。')],
+  'ko': [
+    ('김해공항 리무진 막차는 몇 시예요?', '리무진 2번(서면·부전)은 21:30, 1번(해운대·기장)은 21:40이 공항 막차예요. 그 뒤엔 경전철+지하철이나 택시를 타세요.'),
+    ('늦게 도착하면 몇 시까지 철도로 갈 수 있어요?', '동네마다 달라요. 공항 경전철 승강장에 약 22:55(부산역·남포), 23:15(해운대·광안리), 23:35(서면)까지 가세요. 넉넉하게 잡은 추정치이고, 계산 방법은 [[gimhae-late-arrival|김해공항 밤늦게 도착했을 때]]에 있어요.'),
+    ('김해공항에서 해운대·서면까지 택시는 얼마예요?', '낮에 안 막히면 한 대에 해운대 약 33,000~40,000원, 서면 약 18,000~24,000원. 밤엔 미터기가 20%(23~24시·2~4시) 또는 30%(0~2시) 할증을 붙여요.'),
+    ('원화 현금이 없으면 시내까지 어떻게 가요?', '리무진은 현금이 안 돼요. 카드나 교통카드로 내거나 1층 4번 게이트 옆 키오스크·버스타고 앱에서 사세요. 택시는 카드 돼요. 경전철은 잔액 있는 교통카드가 필요하고, 경전철역 기계에서 원화 현금으로 티머니를 충전할 수 있어요.')],
+}
+
 import guides_buy as _gb  # noqa: E402  buying-decision guides live in their own file
 GUIDES += _gb.GUIDES
 NAMES.update(_gb.NAMES)
@@ -478,6 +503,8 @@ GUIDES += _gl.GUIDES
 NAMES.update(_gl.NAMES)
 for _g in GUIDES:  # link the existing guides to the new ones
     if _g['slug'] == 'gimhae-airport-to-city':
+        for _l, _f in AIRPORT_FAQ.items():
+            _g['tx'][_l]['faq'] = _f
         _g.setdefault('see', []).append('busan-esim')
         _g['see'].append('gimhae-late-arrival')
     if _g['slug'] == 'transit-card':
