@@ -31,13 +31,18 @@ UPD = {'en': 'Checked 2026-12-18. Official: last trains at Sasang and Seomyeon (
 GUIDES = [
   {'slug': 'gimhae-late-arrival', 'area': 'gimhae-airport', 'mod': '2026-12-18', 'upd': UPD,
    'src': [S_HUMT, S_BGL, S_LIMO_KO, S_KAC, S_BNK, S_TAXI, S_VENTI, S_MAKKA, S_MAKKA2, S_R2R_SEO, S_R2R_HAE, S_R2R_GWA, S_R2R_BUS, S_CRT, S_BGLC],
-   'aff': ['esim'], 'aff_at': {2: ['hotel'], 3: ['transfer']}, 'see': ['gimhae-airport-to-city', 'taxi', 'paying-by-card'], 'tx': {
+   'aff': ['esim'], 'aff_at': {3: ['hotel'], 4: ['transfer']}, 'see': ['gimhae-airport-to-city', 'taxi', 'paying-by-card'], 'tx': {
     'en': dict(
       title='Landing late at Gimhae Airport (2026): last train by area, night taxi prices, cash — Wherebusan',
       desc='Late arrival at Busan Gimhae: last limousine 21:40. To still make the metro, be on the airport light rail platform by about 22:55 (Busan Station, Nampo), 23:15 (Haeundae, Gwangalli) or 23:35 (Seomyeon). Night taxis add 20–30%.',
       h1='Landing late at Gimhae Airport',
-      lead='Short answer: to still reach your area by train, be on the airport light rail platform by about 22:55 for Busan Station or Nampo, 23:15 for Haeundae or Gwangalli, and 23:35 for Seomyeon. These are our safe estimates, not a guarantee: check the last train in Naver Map or Kakao Map, and if you miss it, take a taxi. Allow about an hour from landing for immigration and bags. With no won and no transport card balance, the light rail can be hard to use, so a taxi paid by card is the fallback.',
-      secs=[('10-second pick', [
+      lead='Short answer: find your area below. The times are when to be on the airport light rail platform, not when you land: allow about an hour from landing for immigration and bags. They are our safe estimates, not a guarantee, so check the last train in Naver Map or Kakao Map and take a taxi if you miss it.',
+      secs=[('Be on the airport light rail platform by', [
+              ('Busan Station or Nampo', 'about 22:55'),
+              ('Haeundae or Gwangalli', 'about 23:15'),
+              ('Seomyeon', 'about 23:35'),
+              ('No won, no card balance?', 'The light rail can be hard to use, so a taxi paid by card is the fallback.')]),
+            ('10-second pick', [
               ('Leaving the terminal before 21:30', 'Both limousines still run (last 21:30 to Seomyeon, 21:40 to Haeundae). Use the normal [[gimhae-airport-to-city|airport guide]].'),
               ('21:30 to 21:40', 'Only Limousine 1 to Haeundae is left (last at 21:40).'),
               ('After 21:40 until about 22:50', 'No limousine. Light rail + metro reaches all five areas for ₩1,600–1,800. With big bags, a taxi is easier.'),
@@ -71,8 +76,13 @@ GUIDES = [
       title='深夜抵達金海機場（2026）：各區末班車、深夜計程車價格、換錢｜Wherebusan',
       desc='晚上到釜山金海機場：機場巴士末班 21:40。想接上地鐵，請約 22:55（釜山站、南浦）、23:15（海雲台、廣安里）、23:35（西面）前到機場輕軌月台。深夜計程車加成 20~30%。',
       h1='深夜抵達金海機場',
-      lead='先說結論：想搭鐵路到住處，請在約 22:55（釜山站・南浦）、23:15（海雲台・廣安里）、23:35（西面）前到機場輕軌站月台。這是我們保守估計的時間，不保證連得上：請先用 Naver Map 或 Kakao Map 查末班車，錯過了就搭計程車。從落地到出機場請預留約一小時。沒有韓元、交通卡也沒餘額的話輕軌可能不好搭，刷卡搭計程車是備案。',
-      secs=[('10 秒決定', [
+      lead='先說結論：看下面你的區域。這些是要到機場輕軌月台的時間，不是落地時間：從落地到出機場（入境、領行李）請預留約一小時。這是我們保守估計的時間，不保證連得上，請先用 Naver Map 或 Kakao Map 查末班車，錯過了就搭計程車。',
+      secs=[('最晚到機場輕軌月台的時間', [
+              ('釜山站・南浦', '約 22:55'),
+              ('海雲台・廣安里', '約 23:15'),
+              ('西面', '約 23:35'),
+              ('沒有韓元、交通卡也沒餘額？', '輕軌可能不好搭，刷卡搭計程車是備案。')]),
+            ('10 秒決定', [
               ('21:30 以前離開航廈', '兩條機場巴士都還有（往西面末班 21:30、往海雲台 21:40）。照一般[[gimhae-airport-to-city|機場交通攻略]]。'),
               ('21:30 到 21:40', '只剩往海雲台的機場巴士 1 號（末班 21:40）。'),
               ('21:40 以後到約 22:50', '沒有機場巴士。輕軌 + 地鐵五個區域都到得了，1,600~1,800 韓元。行李大的話搭計程車比較輕鬆。'),
@@ -106,8 +116,13 @@ GUIDES = [
       title='金海空港に夜遅く着いたら（2026）：エリア別の終電、深夜タクシー料金、両替｜Wherebusan',
       desc='夜に釜山・金海空港に着く人へ。リムジン最終21:40。地下鉄に間に合わせるには空港の軽電鉄ホームに約22:55（釜山駅・南浦）、23:15（海雲台・広安里）、23:35（西面）までに。深夜タクシーは20〜30%増し。',
       h1='金海空港に夜遅く着いたら',
-      lead='結論：電車で宿まで行くなら、空港の軽電鉄ホームに約22:55（釜山駅・南浦）、23:15（海雲台・広安里）、23:35（西面）までに着いてください。当サイトの安全側の目安で、乗り継ぎは保証できません。Naver Map や Kakao Map で終電を確認し、乗り遅れたらタクシーへ。着陸から入国・荷物受け取りまで1時間ほど見ておきましょう。ウォンもなく交通カードの残高もない場合は軽電鉄に乗りにくいので、カード払いのタクシーが代わりになります。',
-      secs=[('10秒で決める', [
+      lead='結論：下で自分のエリアを見てください。時刻は着陸ではなく空港の軽電鉄ホームに着く目安です。着陸から入国・荷物受け取りまで1時間ほど見ておきましょう。当サイトの安全側の目安で保証はできないので、Naver Map や Kakao Map で終電を確認し、乗り遅れたらタクシーへ。',
+      secs=[('空港の軽電鉄ホームに着く目安', [
+              ('釜山駅・南浦', '約22:55'),
+              ('海雲台・広安里', '約23:15'),
+              ('西面', '約23:35'),
+              ('ウォンも交通カードの残高もない？', '軽電鉄に乗りにくいので、カード払いのタクシーが代わりになります。')]),
+            ('10秒で決める', [
               ('21:30より前にターミナルを出る', 'リムジンは2路線ともまだあります（西面行き最終21:30、海雲台行き21:40）。通常の[[gimhae-airport-to-city|空港アクセスガイド]]どおりで大丈夫。'),
               ('21:30〜21:40', '残っているのは海雲台行きのリムジン1番だけ（最終21:40）。'),
               ('21:40以降〜22:50ごろ', 'リムジンはありません。軽電鉄＋地下鉄で5エリアすべてに行けて1,600〜1,800ウォン。大きな荷物ならタクシーが楽。'),
@@ -141,8 +156,13 @@ GUIDES = [
       title='김해공항 밤늦게 도착했을 때 (2026): 동네별 막차, 심야 택시 요금, 환전 — Wherebusan',
       desc='밤에 김해공항 도착: 리무진 막차 21:40. 지하철까지 이어 타려면 공항 경전철 승강장에 약 22:55(부산역·남포), 23:15(해운대·광안리), 23:35(서면)까지 도착하세요. 심야 택시는 20~30% 할증.',
       h1='김해공항 밤늦게 도착했을 때',
-      lead='결론: 철도로 숙소까지 가려면 공항 경전철역 승강장에 약 22:55(부산역·남포), 23:15(해운대·광안리), 23:35(서면)까지 도착하세요. 넉넉하게 잡은 추정치라 연결을 보장하진 않아요. 네이버지도·카카오맵으로 막차를 확인하고, 놓치면 택시로 가세요. 착륙 후 입국·짐 찾는 데 1시간쯤 잡으세요. 원화도 없고 교통카드 잔액도 없으면 경전철 타기가 어려울 수 있으니 카드 되는 택시가 대안이에요.',
-      secs=[('10초 만에 고르기', [
+      lead='결론: 아래에서 숙소 지역을 보세요. 착륙 시각이 아니라 공항 경전철 승강장에 도착해야 하는 시각이에요. 착륙 후 입국·짐 찾는 데 1시간쯤 잡으세요. 넉넉하게 잡은 추정치라 연결을 보장하진 않으니, 네이버지도·카카오맵으로 막차를 확인하고 놓치면 택시로 가세요.',
+      secs=[('공항 경전철 승강장 도착 마지노선', [
+              ('부산역·남포', '약 22:55'),
+              ('해운대·광안리', '약 23:15'),
+              ('서면', '약 23:35'),
+              ('원화도 교통카드 잔액도 없으면?', '경전철 타기가 어려울 수 있으니 카드 되는 택시가 대안이에요.')]),
+            ('10초 만에 고르기', [
               ('21:30 전에 터미널을 나오면', '리무진 두 노선 다 있어요(서면 막차 21:30, 해운대 21:40). 일반 [[gimhae-airport-to-city|공항 가이드]]대로 가면 돼요.'),
               ('21:30~21:40', '해운대행 리무진 1번만 남아요(막차 21:40).'),
               ('21:40 이후~22:50쯤', '리무진은 끝. 경전철 + 지하철로 다섯 동네 다 갈 수 있고 1,600~1,800원. 짐이 크면 택시가 편해요.'),
