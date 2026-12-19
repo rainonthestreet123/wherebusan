@@ -67,7 +67,7 @@ CALC_TX = {
 
 GUIDES = [
   # ------------------------------------------------------------------ Visit Busan Pass
-  {'slug': 'visit-busan-pass', 'area': 'haeundae', 'src': [S_VBP, S_VBPA, S_VBPW, S_BUSAN, S_KLN], 'pass': True, 'mod': '2026-12-18', 'calc_at': 0, 'pass_at': 0,
+  {'slug': 'visit-busan-pass', 'area': 'haeundae', 'src': [S_VBP, S_VBPA, S_VBPW, S_BUSAN, S_KLN], 'pass': True, 'mod': '2026-12-18', 'calc_at': 0, 'pass_at': [3],
    'see': ['transit-card', 'busan-esim'], 'tx': {
     'en': dict(
       title='Is the Visit Busan Pass worth it? (2026) Prices, break-even math and which pass to pick — Wherebusan',
@@ -248,3 +248,46 @@ NAMES = {
   'visit-busan-pass': {'en': 'Is the Visit Busan Pass worth it?', 'zh-TW': 'Visit Busan Pass 值得買嗎？', 'ja': 'ビジット釜山パスはお得？', 'ko': '비짓부산패스 살 만할까?'},
   'busan-esim': {'en': 'eSIM: Airalo vs Yesim', 'zh-TW': 'eSIM：Airalo 還是 Yesim', 'ja': 'eSIM：AiraloかYesimか', 'ko': 'eSIM: Airalo vs Yesim'},
 }
+
+# Buy link under the calculator result and share button (#36). ko links to the official site (no commission), see gen.py PASSURL.
+CALC_BUY = {
+  'en': {'best': 'Buy the {n} pass on Klook', 'any': 'Visit Busan Pass on Klook', 'small': 'Pick the pass type the calculator shows when you buy.',
+         'share': 'Copy a link to this result', 'copied': 'Link copied.', 'copy': 'Copy this link:'},
+  'zh-TW': {'best': '在 KKday 買 {n} 通票', 'any': '在 KKday 看 Visit Busan Pass', 'small': '購買時選計算機顯示的通票種類。',
+            'share': '複製這個計算結果的連結', 'copied': '已複製連結。', 'copy': '請複製這個連結：'},
+  'ja': {'best': '{n}パスを Klook で買う', 'any': 'Klook でビジット釜山パスを見る', 'small': '購入時は計算機に出たパスの種類を選んでください。',
+         'share': 'この計算結果のリンクをコピー', 'copied': 'リンクをコピーしました。', 'copy': 'このリンクをコピーしてください：'},
+  'ko': {'best': '공식 사이트에서 {n} 패스 보기 (외국인 여행객용)', 'any': '비짓부산패스 공식 사이트 (외국인 여행객용)', 'small': '한국 여권 소지자는 살 수 없어요(클룩 판매 조건). 공식 사이트는 해외 발급 카드로만 결제돼요.',
+         'share': '이 계산 결과 링크 복사', 'copied': '링크를 복사했어요.', 'copy': '이 링크를 복사하세요:'},
+}
+# Question-style FAQ (#36). Answers reuse only facts already on this page (official site and Busan City, checked 2026-12-18).
+FAQ = {
+  'en': [
+    ('Is Lotte World alone enough to make the pass worth it?', 'Lotte World alone (₩49,000) already costs more than BIG3 (₩45,000), so BIG3 is the cheapest choice and your two Blue picks come on top. It is less than 24H (₩55,000), so 24H pays off only when that day adds up to more than ₩55,000: with the Museum of Movies (₩59,000) you save ₩4,000, with the Skyline Luge next door (₩83,000) ₩28,000. Tick your plan in the calculator to see which pass is cheapest.'),
+    ('Do children pay the same for the pass?', 'Yes, the pass costs the same at every age, while child tickets are cheaper (Lotte World ₩35,000). Compare child tickets before buying a pass for a child.'),
+    ('Can I buy it with a Korean passport?', 'No. It is sold to foreign visitors: Klook says it is not for Korean passport holders, and the official site takes only overseas-issued cards.'),
+    ('When do the 24 hours start?', 'At your first attraction, not when you buy. Start early and group attractions by area: Gijang (Lotte World, luge), Haeundae (BUSAN X the SKY, Beach Train, Spaland), Songdo and Nampo (Cable Car, Busan Tower).'),
+    ('How long can I use BIG3 and BIG5?', "Busan City's February 2024 notice says BIG3 and BIG5 stay valid for 180 days from the first day you use them. Check the current terms when you buy.")],
+  'zh-TW': [
+    ('只去樂天世界，買通票划算嗎？', '只去樂天世界（49,000 韓元）就已經比 BIG3（45,000 韓元）貴，所以 BIG3 最划算，還多兩個藍色景點。但比 24H（55,000 韓元）便宜，24H 要那一天合計超過 55,000 韓元才划算：加電影體驗博物館（59,000 韓元）省 4,000 韓元，加隔壁的斜坡滑車（83,000 韓元）省 28,000 韓元。用計算機勾選行程，看哪種通票最便宜。'),
+    ('小孩的通票也一樣價錢嗎？', '是，通票不分年齡同價，但兒童門票比較便宜（樂天世界 35,000 韓元）。幫小孩買之前請先比較兒童票。'),
+    ('持韓國護照可以買嗎？', '不行。這是給外國旅客的商品：Klook 註明韓國護照持有人不能購買，官方網站只收海外發行的信用卡。'),
+    ('24 小時從什麼時候開始算？', '從第一個景點入場開始，不是購買時。早點出發，按區域排：機張（樂天世界、斜坡滑車）、海雲台（BUSAN X the SKY、海邊列車、Spaland）、松島與南浦（纜車、釜山塔）。'),
+    ('BIG3、BIG5 可以用多久？', '根據釜山市 2024 年 2 月公告，BIG3 和 BIG5 從第一次使用那天起 180 天內有效。購買時請再確認最新條款。')],
+  'ja': [
+    ('ロッテワールドだけでも元は取れる？', 'ロッテワールドだけ（49,000ウォン）でBIG3（45,000ウォン）より高いので、いちばん安いのはBIG3で、ブルー2つが上乗せになります。24H（55,000ウォン）よりは安いので、24Hはその日の合計が55,000ウォンを超えたときだけお得：映画体験博物館を足すと59,000ウォンで4,000ウォン、隣のスカイラインリュージュなら83,000ウォンで28,000ウォンお得。どのパスが安いかは計算機で確認を。'),
+    ('子どもも同じ料金？', 'はい、パスは年齢に関係なく同じ料金ですが、子どものチケットは安い（ロッテワールド35,000ウォン）ので、子どもの分は個別チケットと比べてから。'),
+    ('韓国のパスポートで買える？', '買えません。外国人旅行者向けで、Klookは韓国のパスポート所持者は購入不可、公式サイトは海外発行カードのみです。'),
+    ('24時間はいつから数える？', '購入時ではなく最初の施設に入った時からです。早めに出て、エリアごとに回りましょう：機張（ロッテワールド、リュージュ）、海雲台（BUSAN X the SKY、海辺列車、スパランド）、松島・南浦（ケーブルカー、釜山タワー）。'),
+    ('BIG3・BIG5はどれくらい使える？', '釜山市の2024年2月の告知では、初めて使った日から180日間有効です。購入時に最新の条件も確認してください。')],
+  'ko': [
+    ('롯데월드 하나만 가도 본전이에요?', '롯데월드만(49,000원)으로도 BIG3(45,000원)보다 비싸서 제일 싼 건 BIG3이고, 파랑 2곳이 덤이에요. 24H(55,000원)보다는 싸서, 24H는 그날 합계가 55,000원을 넘을 때만 이득이에요: 영화체험박물관을 더하면 59,000원으로 4,000원, 바로 옆 스카이라인 루지면 83,000원으로 28,000원 이득. 어떤 패스가 제일 싼지는 계산기로 확인하세요.'),
+    ('아이도 패스 값이 같아요?', '네, 패스는 나이와 상관없이 같은 값인데 어린이 입장권은 더 싸요(롯데월드 35,000원). 아이 몫은 개별 입장권과 먼저 비교하세요.'),
+    ('한국 여권으로 살 수 있어요?', '못 사요. 외국인 여행객용 상품이라 클룩은 한국 여권 소지자는 구매 불가라고 하고, 공식 사이트는 해외 발급 카드로만 결제돼요.'),
+    ('24시간은 언제부터 세요?', '사는 때가 아니라 첫 시설에 입장할 때부터예요. 일찍 나가서 동네별로 묶으세요: 기장(롯데월드·루지), 해운대(부산엑스더스카이·해변열차·스파랜드), 송도·남포(케이블카·부산타워).'),
+    ('BIG3·BIG5는 얼마나 오래 쓸 수 있어요?', '부산시 2024년 2월 공지 기준으로 처음 쓴 날부터 180일 동안 유효해요. 살 때 최신 조건도 확인하세요.')],
+}
+for _g in GUIDES:
+    if _g['slug'] == 'visit-busan-pass':
+        for _l, _f in FAQ.items():
+            _g['tx'][_l]['faq'] = _f
