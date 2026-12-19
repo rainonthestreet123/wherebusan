@@ -461,7 +461,7 @@ def main():
             if u.startswith(pre):
                 tail = u[len(pre):]
                 alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{HREFLANG[x]}" href="{BASE}/{SLUG[x]}/{tail}"/>' for x in LANGS)
-                alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/en/{tail}"/>'
+                alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/{tail and "en/" + tail or ""}"/>'
                 break
         lm = f'<lastmod>{lastmod[u]}</lastmod>' if u in lastmod else ''  # no run-date stamps: Google ignores lastmod that changes every build
         sm.append(f'<url><loc>{u}</loc>{lm}{alts}</url>')
