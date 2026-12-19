@@ -315,26 +315,45 @@ def main():
               'D={"24H":[55000,0,0],"48H":[85000,0,0],"BIG3":[45000,1,2],"BIG5":[65000,2,3]},'
               'pp=sel.filter(x=>x.g=="P").map(x=>x.p).sort((a,b)=>b-a),bb=sel.filter(x=>x.g=="B").map(x=>x.p).sort((a,b)=>b-a),'
               'opts=A.map(n=>{const[c,np,nb]=D[n];let r=0;if(np+nb)r=t-pp.slice(0,np).reduce((a,x)=>a+x,0)-bb.slice(0,nb).reduce((a,x)=>a+x,0);return{n,cost:c+r,rest:r}});'
-              'let best=null;if(span!="unsure"&&sel.length){best="none";let m=t;for(const o of opts)if(o.cost<m){m=o.cost;best=o.n}}return{t,opts,best}}/*vbp*/')
+              'let best=null;if(span!="unsure"&&sel.length){best="none";let m=t;for(const o of opts)if(o.cost<m){m=o.cost;best=o.n}}return{t,opts,best}}'
+              # Share link state (#36): ?v=lotte,luge&s=24. Only known keys and spans are read back; nothing is stored or sent.
+              'function vbpQ(q,keys){const p=new URLSearchParams(q),v=(p.get("v")||"").split(",").filter((x,i,a)=>keys.includes(x)&&a.indexOf(x)==i),'
+              's=["24","48","long","unsure"].includes(p.get("s"))?p.get("s"):"unsure";return{v,s}}'
+              'function vbpS(v,s){if(!v.length&&s=="unsure")return"";const p=new URLSearchParams();if(v.length)p.set("v",v.join(","));if(s!="unsure")p.set("s",s);return"?"+p.toString().replace(/%2C/g,",")}/*vbp*/')
 
     def calc_html(lang):
         tx = guides.CALC_TX[lang]
         spans = ''.join(f'<label class="row"><input type="radio" name="vbps" value="{v}"{" checked" if v == "unsure" else ""}><span class="rt"><b>{e(tx[k])}</b></span></label>'
                         for v, k in (('24', 's24'), ('48', 's48'), ('long', 'slong'), ('unsure', 'sun')))
-        rows = ''.join(f'<label class="row"><input type="checkbox" data-g="{gp}" data-p="{pr}"><span class="rt"><b>{e(nm[lang])}</b><small>{e(tx[gp])}</small></span><span class="rn">₩{pr:,}</span></label>'
-                       for _, gp, pr, nm in guides.CALC_ITEMS)
-        js = ('<script>(()=>{' + VBP_JS + 'const T=' + json.dumps({k: v for k, v in tx.items() if k not in ('h', 'note')}, ensure_ascii=False) + ';'
-              'const box=document.getElementById("vbpc"),sp=document.getElementById("vbps"),out=document.getElementById("vbpr"),f=n=>n.toLocaleString("en-US");'
+        rows = ''.join(f'<label class="row"><input type="checkbox" data-k="{k}" data-g="{gp}" data-p="{pr}"><span class="rt"><b>{e(nm[lang])}</b><small>{e(tx[gp])}</small></span><span class="rn">₩{pr:,}</span></label>'
+                       for k, gp, pr, nm in guides.CALC_ITEMS)
+        bx = guides.CALC_BUY[lang]
+        spon = 'tpx.lt' in PASSURL[lang]
+        chip = f' <span class="chip">{e(SPON[lang])}</span>' if spon else ''
+        # Buy link right under the result (#36): names the pass the calculator picked, hidden when the answer is "skip the pass".
+        buy = (f'<div id="vbpb" hidden><div class="rows"><a class="row" href="{PASSURL[lang]}" target="_blank" rel="noopener{" sponsored" if spon else ""}">'
+               f'<span class="rt"><b><span id="vbpbt">{e(bx["any"])}</span>{chip}</b><small>{e(bx["small"])}</small></span><span class="chev"></span></a></div>'
+               + (f'<p class="note">{e(AFF[lang])}</p>' if spon else '') + '</div>')
+        share = f'<p class="note"><button type="button" id="vbpl" style="background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--brand);cursor:pointer;text-decoration:underline">{e(bx["share"])}</button> <span id="vbplm" aria-live="polite"></span></p>'
+        js = ('<script>(()=>{' + VBP_JS + 'const T=' + json.dumps({k: v for k, v in tx.items() if k not in ('h', 'note')}, ensure_ascii=False) + ','
+              'B=' + json.dumps({k: bx[k] for k in ('best', 'any', 'copied', 'copy')}, ensure_ascii=False) + ';'
+              'const box=document.getElementById("vbpc"),sp=document.getElementById("vbps"),out=document.getElementById("vbpr"),f=n=>n.toLocaleString("en-US"),'
+              'bb=document.getElementById("vbpb"),bt=document.getElementById("vbpbt"),ins=[...box.querySelectorAll("input")],keys=ins.map(i=>i.dataset.k);'
+              '{const q=vbpQ(location.search,keys);ins.forEach(i=>{i.checked=q.v.includes(i.dataset.k)});const r=sp.querySelector(`input[value="${q.s}"]`);if(r)r.checked=true}'
+              'function sync(span){try{history.replaceState(null,"",location.pathname+vbpS(ins.filter(i=>i.checked).map(i=>i.dataset.k),span)+location.hash)}catch(x){}}'
               'function run(){const sel=[...box.querySelectorAll("input:checked")].map(i=>({g:i.dataset.g,p:+i.dataset.p})),span=(sp.querySelector("input:checked")||{}).value||"unsure";'
-              'if(!sel.length){out.textContent=T.empty;return}const R=vbpCalc(sel,span),L=[T.sum.replace("{t}",f(R.t))];'
+              'sync(span);if(!sel.length){out.textContent=T.empty;bb.hidden=true;return}const R=vbpCalc(sel,span),L=[T.sum.replace("{t}",f(R.t))];'
+              'bb.hidden=R.best=="none";bt.textContent=R.best&&R.best!="none"?B.best.replace("{n}",R.best):B.any;'
               'for(const o of R.opts){const d=R.t-o.cost;L.push(T.opt.replace("{n}",o.n).replace("{c}",f(o.cost))+(o.rest?T.rest.replace("{r}",f(o.rest)):"")+" · "+(d>0?T.save.replace("{d}",f(d)):d<0?T.more.replace("{d}",f(-d)):T.same))}'
               'if(span=="24"&&sel.length>4)L.push(T.busy.replace("{n}",sel.length));'
               'L.push(R.best===null?T.unsure:R.best=="none"?T.none:T.best.replace("{n}",R.best));'
               'out.innerHTML="";L.forEach((x,i)=>{const b=document.createElement(i==L.length-1?"b":"span");b.textContent=x;out.append(b,document.createElement("br"))})}'
-              'box.addEventListener("change",run);sp.addEventListener("change",run);run()})()</script>')
+              'box.addEventListener("change",run);sp.addEventListener("change",run);run();'
+              'document.getElementById("vbpl").addEventListener("click",async()=>{const m=document.getElementById("vbplm");'
+              'try{await navigator.clipboard.writeText(location.href);m.textContent=B.copied}catch(x){m.textContent=B.copy+" "+location.href}})})()</script>')
         return (f'<div class="list"><div class="sh"><h2>{e(tx["h"])}</h2></div><p class="note">{e(tx["span"])}</p><div class="rows" id="vbps">{spans}</div>'
                 f'<div class="rows" id="vbpc" style="margin-top:12px">{rows}</div>'
-                f'<p class="lead" id="vbpr" aria-live="polite">{e(tx["empty"])}</p><p class="note">{e(tx["note"])}</p></div>' + js)
+                f'<p class="lead" id="vbpr" aria-live="polite">{e(tx["empty"])}</p>{buy}{share}<p class="note">{e(tx["note"])}</p></div>' + js)
 
     LINK_RE = re.compile(r'\[\[([a-z0-9-]+)\|(.+?)\]\]')  # [[guide-slug|text]] in guide copy → in-text link to that guide
 
@@ -358,7 +377,7 @@ def main():
                          + ''.join(f'<div class="row"><span class="rt"><b>{e(a)}</b><small>{rich(lang, b)}</small></span></div>' for a, b in rows) + '</div></div>')
                 if g.get('calc_at') == si:
                     body += calc_html(lang)
-                if g.get('pass_at') == si:
+                if si in (g['pass_at'] if isinstance(g.get('pass_at'), list) else [g.get('pass_at')]):
                     body += f'<div class="list"><div class="rows">{pass_row(lang)}</div>' + (f'<p class="note">{e(AFF[lang])}</p>' if 'tpx.lt' in PASSURL[lang] else '') + '</div>'
                 if g.get('aff_at', {}).get(si):  # an affiliate row right after the section that talks about it
                     body += f'<div class="list"><div class="rows">{"".join(aff_row(lang, k) for k in g["aff_at"][si])}</div><p class="note">{e(AFF[lang])}</p></div>'

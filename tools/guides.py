@@ -493,7 +493,7 @@ AIRPORT_FAQ = {
 import guides_buy as _gb  # noqa: E402  buying-decision guides live in their own file
 GUIDES += _gb.GUIDES
 NAMES.update(_gb.NAMES)
-CALC_ITEMS, CALC_TX = _gb.CALC_ITEMS, _gb.CALC_TX
+CALC_ITEMS, CALC_TX, CALC_BUY = _gb.CALC_ITEMS, _gb.CALC_TX, _gb.CALC_BUY
 import guides_trip as _gt  # noqa: E402  day trips
 GUIDES += _gt.GUIDES
 NAMES.update(_gt.NAMES)
