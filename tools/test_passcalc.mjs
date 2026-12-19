@@ -58,12 +58,20 @@ assert.equal(vbpS(['lotte', 'luge'], '24'), '?v=lotte,luge&s=24');
 assert.deepEqual(vbpQ(vbpS(['lotte', 'luge'], '24'), keys), { v: ['lotte', 'luge'], s: '24' });
 assert.deepEqual(vbpQ('?v=lotte,%3Cscript%3E,lotte,xsky&s=99', keys), { v: ['lotte', 'xsky'], s: 'unsure' }, 'unknown keys, repeats and spans are dropped');
 assert.deepEqual(vbpQ('', keys), { v: [], s: 'unsure' });
-n += 4;
+// Other parameters (campaign tags) survive the address update; the share query carries only v and s.
+assert.equal(vbpS(['lotte'], '24', '?utm_source=reddit&utm_medium=social&v=xsky&s=48'), '?utm_source=reddit&utm_medium=social&v=lotte&s=24');
+assert.equal(vbpS([], 'unsure', '?utm_source=reddit&v=lotte&s=24'), '?utm_source=reddit', 'unticking everything removes only v and s');
+assert.equal(vbpS([], 'unsure', '?utm_source=reddit'), '?utm_source=reddit', 'first load with no pick leaves the query alone');
+assert.equal(vbpS(['lotte'], '24'), '?v=lotte&s=24');
+// FAQ answer for Lotte World must agree with the calculator (BIG3 cheapest; 24H pays off from ₩55,001).
+t('Lotte World + Museum of Movies in 24 h: BIG3 cheapest, 24H still saves', [P(49000), B(10000)], '24', 'BIG3',
+  r => assert.equal(r.t - cost(r, '24H'), 4000));
+n += 7;
 // Buy link under the result: same link as the pass card, Sponsored only where the link is an affiliate link.
 for (const l of LANGS) {
-  const m = pages[l].match(/<div id="vbpb" hidden>.*?href="([^"]+)"/);
+  const m = pages[l].match(/<div id="vbpb">.*?href="([^"]+)"/);
   assert.ok(m, `buy link under the result missing in ${l}`);
-  assert.equal((pages[l].match(new RegExp(`href="${m[1].replace(/[.?]/g, '\\$&')}"`, 'g')) || []).length >= 3, true, `${l}: pass link should appear at least 3 times (result, card, break-even)`);
+  assert.equal((pages[l].match(new RegExp(`href="${m[1].replace(/[.?]/g, '\\$&')}"`, 'g')) || []).length >= 2, true, `${l}: pass link under the result and under break-even`);
   assert.ok(pages[l].includes('id="faq"'), `FAQ missing in ${l}`);
 }
 

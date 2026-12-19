@@ -319,7 +319,9 @@ def main():
               # Share link state (#36): ?v=lotte,luge&s=24. Only known keys and spans are read back; nothing is stored or sent.
               'function vbpQ(q,keys){const p=new URLSearchParams(q),v=(p.get("v")||"").split(",").filter((x,i,a)=>keys.includes(x)&&a.indexOf(x)==i),'
               's=["24","48","long","unsure"].includes(p.get("s"))?p.get("s"):"unsure";return{v,s}}'
-              'function vbpS(v,s){if(!v.length&&s=="unsure")return"";const p=new URLSearchParams();if(v.length)p.set("v",v.join(","));if(s!="unsure")p.set("s",s);return"?"+p.toString().replace(/%2C/g,",")}/*vbp*/')
+              # vbpS keeps every other parameter of base (utm_* etc.) and changes only v and s; without base it builds the share query.
+              'function vbpS(v,s,base){const p=new URLSearchParams(base||"");p.delete("v");p.delete("s");if(v.length)p.set("v",v.join(","));if(s!="unsure")p.set("s",s);'
+              'const q=p.toString().replace(/%2C/g,",");return q?"?"+q:""}/*vbp*/')
 
     def calc_html(lang):
         tx = guides.CALC_TX[lang]
@@ -330,8 +332,9 @@ def main():
         bx = guides.CALC_BUY[lang]
         spon = 'tpx.lt' in PASSURL[lang]
         chip = f' <span class="chip">{e(SPON[lang])}</span>' if spon else ''
-        # Buy link right under the result (#36): names the pass the calculator picked, hidden when the answer is "skip the pass".
-        buy = (f'<div id="vbpb" hidden><div class="rows"><a class="row" href="{PASSURL[lang]}" target="_blank" rel="noopener{" sponsored" if spon else ""}">'
+        # Buy link right under the result (#36): names the pass the calculator picked, neutral before any pick, hidden when the answer is "skip the pass".
+        # It replaces the separate pass card that used to follow the calculator; the neutral card stays under the break-even section.
+        buy = (f'<div id="vbpb"><div class="rows"><a class="row" href="{PASSURL[lang]}" target="_blank" rel="noopener{" sponsored" if spon else ""}">'
                f'<span class="rt"><b><span id="vbpbt">{e(bx["any"])}</span>{chip}</b><small>{e(bx["small"])}</small></span><span class="chev"></span></a></div>'
                + (f'<p class="note">{e(AFF[lang])}</p>' if spon else '') + '</div>')
         share = f'<p class="note"><button type="button" id="vbpl" style="background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--brand);cursor:pointer;text-decoration:underline">{e(bx["share"])}</button> <span id="vbplm" aria-live="polite"></span></p>'
@@ -340,9 +343,10 @@ def main():
               'const box=document.getElementById("vbpc"),sp=document.getElementById("vbps"),out=document.getElementById("vbpr"),f=n=>n.toLocaleString("en-US"),'
               'bb=document.getElementById("vbpb"),bt=document.getElementById("vbpbt"),ins=[...box.querySelectorAll("input")],keys=ins.map(i=>i.dataset.k);'
               '{const q=vbpQ(location.search,keys);ins.forEach(i=>{i.checked=q.v.includes(i.dataset.k)});const r=sp.querySelector(`input[value="${q.s}"]`);if(r)r.checked=true}'
-              'function sync(span){try{history.replaceState(null,"",location.pathname+vbpS(ins.filter(i=>i.checked).map(i=>i.dataset.k),span)+location.hash)}catch(x){}}'
+              'let share=location.pathname;function sync(span){const v=ins.filter(i=>i.checked).map(i=>i.dataset.k);share=location.origin+location.pathname+vbpS(v,span);'
+              'try{history.replaceState(history.state,"",location.pathname+vbpS(v,span,location.search)+location.hash)}catch(x){}}'
               'function run(){const sel=[...box.querySelectorAll("input:checked")].map(i=>({g:i.dataset.g,p:+i.dataset.p})),span=(sp.querySelector("input:checked")||{}).value||"unsure";'
-              'sync(span);if(!sel.length){out.textContent=T.empty;bb.hidden=true;return}const R=vbpCalc(sel,span),L=[T.sum.replace("{t}",f(R.t))];'
+              'sync(span);document.getElementById("vbplm").textContent="";if(!sel.length){out.textContent=T.empty;bb.hidden=false;bt.textContent=B.any;return}const R=vbpCalc(sel,span),L=[T.sum.replace("{t}",f(R.t))];'
               'bb.hidden=R.best=="none";bt.textContent=R.best&&R.best!="none"?B.best.replace("{n}",R.best):B.any;'
               'for(const o of R.opts){const d=R.t-o.cost;L.push(T.opt.replace("{n}",o.n).replace("{c}",f(o.cost))+(o.rest?T.rest.replace("{r}",f(o.rest)):"")+" · "+(d>0?T.save.replace("{d}",f(d)):d<0?T.more.replace("{d}",f(-d)):T.same))}'
               'if(span=="24"&&sel.length>4)L.push(T.busy.replace("{n}",sel.length));'
@@ -350,7 +354,7 @@ def main():
               'out.innerHTML="";L.forEach((x,i)=>{const b=document.createElement(i==L.length-1?"b":"span");b.textContent=x;out.append(b,document.createElement("br"))})}'
               'box.addEventListener("change",run);sp.addEventListener("change",run);run();'
               'document.getElementById("vbpl").addEventListener("click",async()=>{const m=document.getElementById("vbplm");'
-              'try{await navigator.clipboard.writeText(location.href);m.textContent=B.copied}catch(x){m.textContent=B.copy+" "+location.href}})})()</script>')
+              'try{await navigator.clipboard.writeText(share);m.textContent=B.copied}catch(x){m.textContent=B.copy+" "+share}})})()</script>')
         return (f'<div class="list"><div class="sh"><h2>{e(tx["h"])}</h2></div><p class="note">{e(tx["span"])}</p><div class="rows" id="vbps">{spans}</div>'
                 f'<div class="rows" id="vbpc" style="margin-top:12px">{rows}</div>'
                 f'<p class="lead" id="vbpr" aria-live="polite">{e(tx["empty"])}</p>{buy}{share}<p class="note">{e(tx["note"])}</p></div>' + js)
