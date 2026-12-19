@@ -115,6 +115,34 @@ for url in re.findall(r'<loc>https://wherebusan\.pages\.dev([^<]*)</loc>', open(
     if url != '/' and not (ROOT / url.lstrip('/') / 'index.html').is_file():
         errors.append(f'sitemap target missing: {url}')
 
+# 7. Guide FAQ (#29): the on-page questions and answers match the FAQPage JSON-LD, guides without an FAQ
+#    have no FAQPage, in-text guide links point to the same language, and every language links the same guides.
+import html as _html
+faq_links = collections.defaultdict(dict)
+for p in sorted(ROOT.glob('*/guide/*/index.html')):
+    lang, slug = p.parts[-4], p.parts[-2]
+    h = p.read_text(encoding='utf-8')
+    lds = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h)]
+    lds = [y for x in lds for y in (x if isinstance(x, list) else [x])]
+    faq = [x for x in lds if x.get('@type') == 'FAQPage']
+    m = re.search(r'<div class="list" id="faq">.*?<div class="rows guide">(.*?)</div></div>', h)
+    shown = [(_html.unescape(q), _html.unescape(re.sub(r'<[^>]+>', '', a))) for q, a in re.findall(r'<b>(.*?)</b><small>(.*?)</small>', m[1])] if m else []
+    if bool(faq) != bool(shown):
+        errors.append(f'{p.relative_to(ROOT)}: FAQ section and FAQPage disagree')
+    elif faq:
+        ld = [(q['name'], q['acceptedAnswer']['text']) for q in faq[0]['mainEntity']]
+        if ld != shown:
+            errors.append(f'{p.relative_to(ROOT)}: FAQPage text differs from the page')
+    if re.search(r'\[\[[a-z0-9-]+\|', h):
+        errors.append(f'{p.relative_to(ROOT)}: unrendered [[link]] markup')
+    links = re.findall(r'<small>[^<]*?<a href="/([^/"]+)/guide/([^/"]+)/">', h)
+    if any(lg != lang for lg, _ in links):
+        errors.append(f'{p.relative_to(ROOT)}: in-text guide link to another language')
+    faq_links[slug][lang] = sorted(g for _, g in links)
+for slug, by in faq_links.items():
+    if len({tuple(v) for v in by.values()}) > 1:
+        errors.append(f'guide {slug}: in-text links differ between languages {by}')
+
 for w in warnings:
     print(f'warning: {w}')
 print(f'audit: {len(site)} shown, {len(dropped)} unresolved, {sum(1 for s in site if not s[4])} without hours')

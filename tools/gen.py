@@ -336,6 +336,18 @@ def main():
                 f'<div class="rows" id="vbpc" style="margin-top:12px">{rows}</div>'
                 f'<p class="lead" id="vbpr" aria-live="polite">{e(tx["empty"])}</p><p class="note">{e(tx["note"])}</p></div>' + js)
 
+    LINK_RE = re.compile(r'\[\[([a-z0-9-]+)\|(.+?)\]\]')  # [[guide-slug|text]] in guide copy → in-text link to that guide
+
+    def rich(lang, s):
+        def a(m):
+            if m[1] not in guides.NAMES:
+                raise SystemExit(f'unknown guide link [[{m[1]}|…]]')
+            return f'<a href="/{SLUG[lang]}/guide/{m[1]}/">{m[2]}</a>'
+        return LINK_RE.sub(a, e(s))
+
+    def plain(s):
+        return LINK_RE.sub(lambda m: m[2], s)
+
     for g in guides.GUIDES:
         for lang in LANGS:
             gx, sl = g['tx'][lang], SLUG[lang]
@@ -343,13 +355,16 @@ def main():
             body = f'<div class="list"><div class="sh"><h1 class="h1">{e(gx["h1"])}</h1></div><p class="lead">{e(gx["lead"])}</p></div>'
             for si, (h2, rows) in enumerate(gx['secs']):
                 body += (f'<div class="list"><div class="sh"><h2>{e(h2)}</h2></div><div class="rows guide">'
-                         + ''.join(f'<div class="row"><span class="rt"><b>{e(a)}</b><small>{e(b)}</small></span></div>' for a, b in rows) + '</div></div>')
+                         + ''.join(f'<div class="row"><span class="rt"><b>{e(a)}</b><small>{rich(lang, b)}</small></span></div>' for a, b in rows) + '</div></div>')
                 if g.get('calc_at') == si:
                     body += calc_html(lang)
                 if g.get('pass_at') == si:
                     body += f'<div class="list"><div class="rows">{pass_row(lang)}</div>' + (f'<p class="note">{e(AFF[lang])}</p>' if 'tpx.lt' in PASSURL[lang] else '') + '</div>'
                 if g.get('aff_at', {}).get(si):  # an affiliate row right after the section that talks about it
                     body += f'<div class="list"><div class="rows">{"".join(aff_row(lang, k) for k in g["aff_at"][si])}</div><p class="note">{e(AFF[lang])}</p></div>'
+            if gx.get('faq'):  # real question-and-answer pairs, also sent as FAQPage below
+                body += (f'<div class="list" id="faq"><div class="sh"><h2>{e(guides.FAQ_H[lang])}</h2></div><div class="rows guide">'
+                         + ''.join(f'<div class="row"><span class="rt"><b>{e(q)}</b><small>{rich(lang, a)}</small></span></div>' for q, a in gx['faq']) + '</div></div>')
             extra = ''
             if g.get('pass') and 'pass_at' not in g:
                 extra += pass_row(lang)
@@ -363,11 +378,14 @@ def main():
             src = '<br>'.join(f'<a href="{u}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in g['src'])
             body += f'<p class="note">{e(g.get("upd", guides.UPD)[lang])}<br>{e(guides.SRC[lang])}:<br>{src}</p>' + area_links(lang)
             # Article with the sources as citations, so search and AI answer engines can see where the numbers come from.
-            # (No FAQPage: section headings are not real questions. Add FAQ markup only for real on-page Q&A later.)
+            # FAQPage only for guides with a real on-page question list (gx['faq']); section headings are not questions.
             ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': gx['h1'], 'inLanguage': HREFLANG[lang],
                   'dateModified': g.get('mod', '2026-12-11'), 'description': gx['desc'], 'url': url,
                   'publisher': {'@type': 'Organization', 'name': 'Wherebusan', 'url': BASE + '/'},
                   'citation': [u for _, u in g['src']]}
+            if gx.get('faq'):
+                ld = [ld, {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': HREFLANG[lang], 'url': url,
+                           'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': plain(a)}} for q, a in gx['faq']]}]
             LLMS.setdefault(lang, []).append((gx['h1'], url, gx['desc']))
             page(f'{sl}/guide/{g["slug"]}', lang, head(lang, gx['title'], gx['desc'], url, f'guide/{g["slug"]}/', ld), {'lang': lang, 'doc': 1, 'path': f'guide/{g["slug"]}/', 'near': g['area']}, body)
             urls.append(url)
