@@ -472,22 +472,22 @@ AIRPORT_FAQ = {
     ('What time is the last limousine from Gimhae Airport?', 'Limousine 2 (Seomyeon · Bujeon) leaves the airport at 21:30 at the latest and Limousine 1 (Haeundae · Gijang) at 21:40. After that, take the light rail and metro or a taxi.'),
     ('I land late. Until what time can I still go by train?', 'It depends on your area: be on the airport light rail platform by about 22:55 for Busan Station or Nampo, 23:15 for Haeundae or Gwangalli, and 23:35 for Seomyeon. These are our safe estimates; see [[gimhae-late-arrival|Landing late at Gimhae Airport]] for how we counted.'),
     ('How much is a taxi from Gimhae Airport to Haeundae or Seomyeon?', 'In the daytime without traffic, about ₩33,000–40,000 per car to Haeundae and about ₩18,000–24,000 to Seomyeon. At night the meter adds 20% (23:00–24:00 and 02:00–04:00) or 30% (00:00–02:00).'),
-    ('I have no Korean cash. How do I get into the city?', 'The limousine takes no cash: pay by card or transport card, or buy at the kiosk by Gate 4 on the 1st floor or in the Bustago app. Taxis take cards. For the light rail you need a transport card with balance; machines at light rail stations top up T-money with won cash.')],
+    ('I have no Korean cash. How do I get into the city?', 'The limousine takes no cash: pay by card or transport card, or buy at the kiosk by Gate 4 on the 1st floor or in the Bustago app. Taxis take cards. On the light rail, a transport card gives the official fare and the free transfer to the metro; machines at light rail stations top up T-money with won cash. Single-journey tickets also exist (higher fare, no transfer), so check at the station how to pay for one.')],
   'zh-TW': [
     ('金海機場的機場巴士末班車是幾點？', '機場巴士 2 號（西面・釜田）最晚 21:30、1 號（海雲台・機張）最晚 21:40 從機場發車。之後請搭輕軌 + 地鐵或計程車。'),
     ('晚上才到，最晚幾點還能搭鐵路？', '看你住哪一區：釜山站・南浦約 22:55、海雲台・廣安里約 23:15、西面約 23:35 前到機場輕軌月台。這是我們保守估計的時間，怎麼算的請看[[gimhae-late-arrival|深夜抵達金海機場]]。'),
     ('從金海機場搭計程車到海雲台、西面要多少錢？', '白天不塞車時一台車到海雲台約 33,000~40,000 韓元、到西面約 18,000~24,000 韓元。晚上跳表會加成 20%（23:00~24:00 和 02:00~04:00）或 30%（00:00~02:00）。'),
-    ('沒有韓元現金，怎麼進市區？', '機場巴士不收現金：刷信用卡或交通卡，或在 1 樓 4 號門旁的售票機、Bustago App 購買。計程車可以刷卡。搭輕軌需要有餘額的交通卡，輕軌站的機器可以用韓元現金儲值 T-money。')],
+    ('沒有韓元現金，怎麼進市區？', '機場巴士不收現金：刷信用卡或交通卡，或在 1 樓 4 號門旁的售票機、Bustago App 購買。計程車可以刷卡。搭輕軌用交通卡是官方票價、也有免費轉乘地鐵；輕軌站的機器可以用韓元現金儲值 T-money。也有單程票（比較貴、不能轉乘），怎麼付款請在車站確認。')],
   'ja': [
     ('金海空港のリムジン最終は何時？', 'リムジン2番（西面・釜田）は空港発21:30、1番（海雲台・機張）は21:40が最終です。それ以降は軽電鉄＋地下鉄かタクシーで。'),
     ('夜遅く着いたら、何時まで電車で行ける？', 'エリアによります。空港の軽電鉄ホームに約22:55（釜山駅・南浦）、23:15（海雲台・広安里）、23:35（西面）まで。当サイトの安全側の目安で、計算方法は[[gimhae-late-arrival|金海空港に夜遅く着いたら]]にあります。'),
     ('金海空港から海雲台・西面までタクシーはいくら？', '昼間・渋滞なしで1台あたり海雲台まで約33,000〜40,000ウォン、西面まで約18,000〜24,000ウォン。夜はメーターが20%（23〜24時と2〜4時）または30%（0〜2時）増しになります。'),
-    ('ウォンの現金がない。どうやって市内へ？', 'リムジンは現金不可：カードか交通カードで払うか、1階4番ゲート横のキオスクや Bustago アプリで買います。タクシーはカード払いOK。軽電鉄には残高のある交通カードが必要で、軽電鉄の駅の機械でウォン現金でT-moneyにチャージできます。')],
+    ('ウォンの現金がない。どうやって市内へ？', 'リムジンは現金不可：カードか交通カードで払うか、1階4番ゲート横のキオスクや Bustago アプリで買います。タクシーはカード払いOK。軽電鉄は交通カードなら公式運賃で地下鉄への乗り換えも無料。軽電鉄の駅の機械でウォン現金でT-moneyにチャージできます。1回券もあります（割高・乗り換えなし）が、支払い方法は駅で確認してください。')],
   'ko': [
     ('김해공항 리무진 막차는 몇 시예요?', '리무진 2번(서면·부전)은 21:30, 1번(해운대·기장)은 21:40이 공항 막차예요. 그 뒤엔 경전철+지하철이나 택시를 타세요.'),
     ('늦게 도착하면 몇 시까지 철도로 갈 수 있어요?', '동네마다 달라요. 공항 경전철 승강장에 약 22:55(부산역·남포), 23:15(해운대·광안리), 23:35(서면)까지 가세요. 넉넉하게 잡은 추정치이고, 계산 방법은 [[gimhae-late-arrival|김해공항 밤늦게 도착했을 때]]에 있어요.'),
     ('김해공항에서 해운대·서면까지 택시는 얼마예요?', '낮에 안 막히면 한 대에 해운대 약 33,000~40,000원, 서면 약 18,000~24,000원. 밤엔 미터기가 20%(23~24시·2~4시) 또는 30%(0~2시) 할증을 붙여요.'),
-    ('원화 현금이 없으면 시내까지 어떻게 가요?', '리무진은 현금이 안 돼요. 카드나 교통카드로 내거나 1층 4번 게이트 옆 키오스크·버스타고 앱에서 사세요. 택시는 카드 돼요. 경전철은 잔액 있는 교통카드가 필요하고, 경전철역 기계에서 원화 현금으로 티머니를 충전할 수 있어요.')],
+    ('원화 현금이 없으면 시내까지 어떻게 가요?', '리무진은 현금이 안 돼요. 카드나 교통카드로 내거나 1층 4번 게이트 옆 키오스크·버스타고 앱에서 사세요. 택시는 카드 돼요. 경전철은 교통카드로 타야 공식 요금에 지하철 환승이 무료고, 경전철역 기계에서 원화 현금으로 티머니를 충전할 수 있어요. 1회용 승차권도 있지만(더 비싸고 환승 없음) 결제 방법은 역에서 확인하세요.')],
 }
 
 import guides_buy as _gb  # noqa: E402  buying-decision guides live in their own file
