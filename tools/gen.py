@@ -371,6 +371,18 @@ def main():
     def plain(s):
         return LINK_RE.sub(lambda m: m[2], s)
 
+    LINK_RE = re.compile(r'\[\[([a-z0-9-]+)\|(.+?)\]\]')  # [[guide-slug|text]] in guide copy → in-text link to that guide
+
+    def rich(lang, s):
+        def a(m):
+            if m[1] not in guides.NAMES:
+                raise SystemExit(f'unknown guide link [[{m[1]}|…]]')
+            return f'<a href="/{SLUG[lang]}/guide/{m[1]}/">{m[2]}</a>'
+        return LINK_RE.sub(a, e(s))
+
+    def plain(s):
+        return LINK_RE.sub(lambda m: m[2], s)
+
     for g in guides.GUIDES:
         for lang in LANGS:
             gx, sl = g['tx'][lang], SLUG[lang]
