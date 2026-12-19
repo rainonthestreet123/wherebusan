@@ -355,7 +355,7 @@ def main():
               'box.addEventListener("change",run);sp.addEventListener("change",run);run();'
               'document.getElementById("vbpl").addEventListener("click",async()=>{const m=document.getElementById("vbplm");'
               'try{await navigator.clipboard.writeText(share);m.textContent=B.copied}catch(x){m.textContent=B.copy+" "+share}})})()</script>')
-        return (f'<div class="list"><div class="sh"><h2>{e(tx["h"])}</h2></div><p class="note">{e(tx["span"])}</p><div class="rows" id="vbps">{spans}</div>'
+        return (f'<div class="list" id="calc"><div class="sh"><h2>{e(tx["h"])}</h2></div><p class="note">{e(tx["span"])}</p><div class="rows" id="vbps">{spans}</div>'
                 f'<div class="rows" id="vbpc" style="margin-top:12px">{rows}</div>'
                 f'<p class="lead" id="vbpr" aria-live="polite">{e(tx["empty"])}</p>{buy}{share}<p class="note">{e(tx["note"])}</p></div>' + js)
 
@@ -387,7 +387,9 @@ def main():
         for lang in LANGS:
             gx, sl = g['tx'][lang], SLUG[lang]
             url = f'{BASE}/{sl}/guide/{g["slug"]}/'
-            body = f'<div class="list"><div class="sh"><h1 class="h1">{e(gx["h1"])}</h1></div><p class="lead">{e(gx["lead"])}</p></div>'
+            CALCJ = {'en': 'Calculate your savings ↓', 'zh-TW': '用計算機算算省多少 ↓', 'ja': '計算機で得か確かめる ↓', 'ko': '계산기로 바로 가기 ↓'}
+            jump = f'<p class="note"><a href="#calc">{e(CALCJ[lang])}</a></p>' if 'calc_at' in g else ''
+            body = f'<div class="list"><div class="sh"><h1 class="h1">{e(gx["h1"])}</h1></div><p class="lead">{e(gx["lead"])}</p>{jump}</div>'
             for si, (h2, rows) in enumerate(gx['secs']):
                 body += (f'<div class="list"><div class="sh"><h2>{e(h2)}</h2></div><div class="rows guide">'
                          + ''.join(f'<div class="row"><span class="rt"><b>{e(a)}</b><small>{rich(lang, b)}</small></span></div>' for a, b in rows) + '</div></div>')
