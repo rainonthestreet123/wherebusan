@@ -40,7 +40,7 @@ GUIDES = [
               ('Staying in Haeundae', 'Trains from Bujeon to Gyeongju Station (KTX-Eum, ITX-Maum); some also stop at Centum or Sinhaeundae, so check the timetable. Then bus 700 or a taxi.'),
               ('Before you go', 'The last bus and KTX back reach Busan late (KTX about 00:13). The subway from Nopo or Busan Station may already have stopped, so check the last train to your stay or budget a taxi.')]),
             ('Basic round-trip transport, 1, 2 and 4 adults', [
-              ('Not included', 'Getting to Nopo or Busan Station, city buses and taxis in Gyeongju, food and paid sights. Add these for each option.'),
+              ('Not included', 'Getting to Nopo or Busan Station, city buses and taxis in Gyeongju, food and paid sights, if you go by bus or KTX. For a tour, check what the package includes.'),
               ('Bus from Nopo', '₩16,800 / ₩33,600 / ₩67,200. The last bus back (22:40) costs ₩10,100, so add ₩1,700 per person if you take it.'),
               ('KTX from Busan Station', '₩20,200 / ₩40,400 / ₩80,800 in standard seats.'),
               ('Join-in tour', 'About US$36–42 / 72–84 / 144–168 on Klook (18 Dec), with pick-up in Busan. Check whether entry fees and lunch are included before comparing.'),
@@ -87,7 +87,7 @@ GUIDES = [
               ('住海雲台', '從釜田搭往慶州站的列車（KTX-Eum、ITX-Maum），部分班次也停 Centum 或新海雲台，請查時刻表。再轉 700 號或計程車。'),
               ('出發前', '回程末班巴士和 KTX 到釜山很晚（KTX 約 00:13）。老圃或釜山站的地鐵可能已經收班，請先查回住處的末班車，或預留計程車費。')]),
             ('1、2、4 位成人的基本來回交通費', [
-              ('不含', '到老圃或釜山站的交通、慶州市內公車與計程車、餐費、收費景點。每個方案都要另外加。'),
+              ('不含', '到老圃或釜山站的交通、慶州市內公車與計程車、餐費、收費景點（自己搭巴士或 KTX 時）。跟團的話請看方案含哪些。'),
               ('老圃巴士', '16,800 / 33,600 / 67,200 韓元。回程末班（22:40）是 10,100 韓元，搭末班每人多 1,700 韓元。'),
               ('釜山站 KTX', '一般座位 20,200 / 40,400 / 80,800 韓元。'),
               ('併團一日遊', 'Klook 約 36～42 / 72～84 / 144～168 美元（12/18），含釜山接送。比較前先看有沒有含門票和午餐。'),
@@ -134,7 +134,7 @@ GUIDES = [
               ('海雲台に泊まる', '釜田から慶州駅行きの列車（KTX-イウム、ITX-マウム）。センタム・新海雲台に停まる便もあるので時刻表で確認を。そこから700番かタクシー。'),
               ('出発前に', '帰りの最終バスとKTXは釜山に遅く着きます（KTXは約00:13）。老圃や釜山駅の地下鉄はもう終わっていることがあるので、宿までの最終を確認するか、タクシー代を見込んでおきましょう。')]),
             ('大人1・2・4人の往復の基本交通費', [
-              ('含まないもの', '老圃・釜山駅までの移動、慶州の市内バスとタクシー、食事、有料の見どころ。どの方法でも別にかかります。'),
+              ('含まないもの', '老圃・釜山駅までの移動、慶州の市内バスとタクシー、食事、有料の見どころ（バス・KTXで自分で行く場合）。ツアーはプランに何が含まれるか確認を。'),
               ('老圃からバス', '16,800 / 33,600 / 67,200ウォン。帰りの最終（22:40）は10,100ウォンなので、乗るなら1人1,700ウォン増し。'),
               ('釜山駅からKTX', '一般席 20,200 / 40,400 / 80,800ウォン。'),
               ('混載ツアー', 'Klookで約36〜42 / 72〜84 / 144〜168米ドル（12/18）、釜山での送迎付き。比べる前に入場料・昼食込みか確認を。'),
@@ -181,7 +181,7 @@ GUIDES = [
               ('해운대 숙소', '부전에서 경주역 가는 열차(KTX-이음·ITX-마음). 센텀·신해운대에 서는 편도 있으니 시간표 확인. 거기서 700번이나 택시.'),
               ('가기 전에', '돌아오는 막차 버스·KTX는 부산에 늦게 도착해요(KTX 약 00:13). 노포·부산역에서 지하철이 이미 끊겼을 수 있으니 숙소까지 막차를 따로 확인하거나 택시비를 잡아두세요.')]),
             ('어른 1·2·4명 왕복 기본 교통비', [
-              ('포함 안 된 것', '노포·부산역까지 가는 비용, 경주 시내버스·택시, 식사, 유료 명소. 어느 방법이든 따로 들어요.'),
+              ('포함 안 된 것', '노포·부산역까지 가는 비용, 경주 시내버스·택시, 식사, 유료 명소(버스·KTX로 직접 갈 때 기준). 투어는 상품별 포함 여부를 확인하세요.'),
               ('노포 버스', '16,800 / 33,600 / 67,200원. 돌아오는 막차(22:40)는 10,100원이라 막차를 타면 1인 1,700원 더.'),
               ('부산역 KTX', '일반실 20,200 / 40,400 / 80,800원.'),
               ('조인 투어', 'Klook 약 36~42 / 72~84 / 144~168달러(12/18), 부산 픽업 포함. 비교 전에 입장료·점심 포함인지 확인하세요.'),
