@@ -443,15 +443,15 @@ AFFS = {
      'ja': ('預け先をネットで予約（Radical Storage）', '釜山各地のお店やホテルで1日単位で荷物を預かってくれます。ロッカーが満杯のときに。'),
      'ko': ('보관 장소 온라인 예약 (Radical Storage)', '부산 곳곳의 가게·호텔이 하루 단위로 짐을 맡아줘요. 보관함이 꽉 찼을 때 미리 예약하세요.')}),
   'esim': ('https://airalo.tpx.lt/AEWnvfuB', {
-     'en': ('Unlimited data before you land (Airalo eSIM)', 'Taxi apps, maps and translation need data. A South Korea eSIM installs on your phone before you fly.'),
-     'zh-TW': ('落地前先準備吃到飽網路（Airalo eSIM）', '叫車 App、地圖、翻譯都需要網路。韓國 eSIM 可以出發前先裝好。'),
-     'ja': ('着く前に無制限データを（Airalo eSIM）', 'タクシーアプリ・地図・翻訳にはデータが必要です。韓国用 eSIM は出発前にスマホに入れておけます。'),
-     'ko': ('도착 전에 무제한 데이터 (Airalo eSIM)', '택시 앱·지도·번역은 데이터가 필요해요. 한국 eSIM은 출국 전에 폰에 깔아둘 수 있어요.')}),
+     'en': ('Data before you land (Airalo eSIM)', 'Taxi apps, maps and translation need data. Unlimited or fixed-GB South Korea plans install before you fly; check when the days start.'),
+     'zh-TW': ('落地前先準備網路（Airalo eSIM）', '叫車 App、地圖、翻譯都需要網路。韓國吃到飽或流量方案都能出發前先裝好，請先確認天數何時開始算。'),
+     'ja': ('着く前にデータを（Airalo eSIM）', 'タクシーアプリ・地図・翻訳にはデータが必要です。韓国の無制限・GBプランは出発前に入れておけます。日数がいつ始まるか確認を。'),
+     'ko': ('도착 전에 데이터 준비 (Airalo eSIM)', '택시 앱·지도·번역은 데이터가 필요해요. 한국 무제한·용량제 모두 출국 전에 깔아둘 수 있어요. 일수가 언제 시작되는지 확인하세요.')}),
   'yesim': ('https://yesim.tpx.lt/X3bNYSlq', {
-     'en': ('Data by the GB (Yesim eSIM)', 'Pay for the data you use instead of unlimited. Plans start at 1 GB, all valid for 30 days.'),
-     'zh-TW': ('按流量買網路（Yesim eSIM）', '用多少買多少，不必買吃到飽。從 1GB 起，有效期都是 30 天。'),
-     'ja': ('データ量で選ぶ（Yesim eSIM）', '無制限ではなく使う分だけ買えます。1GB から、どれも有効期間30日です。'),
-     'ko': ('용량만큼 사는 데이터 (Yesim eSIM)', '무제한 대신 쓸 만큼만 사요. 1GB부터 있고 기간은 모두 30일이에요.')}),
+     'en': ('30-day GB or unlimited (Yesim eSIM)', 'Fixed GB plans from 1 GB, all valid 30 days, or unlimited listed at 5–10 Mbps. Check the current price at checkout.'),
+     'zh-TW': ('30 天流量或吃到飽（Yesim eSIM）', '固定流量從 1GB 起、效期都是 30 天，或官方標示 5～10Mbps 的吃到飽。結帳時請確認目前價格。'),
+     'ja': ('30日GBか無制限（Yesim eSIM）', 'GBプランは1GBから、どれも30日有効。公式表示5〜10Mbpsの無制限もあります。購入時に今の料金を確認してください。'),
+     'ko': ('30일 용량제 또는 무제한 (Yesim eSIM)', '용량제는 1GB부터, 모두 30일. 공식 표기 5~10Mbps 무제한도 있어요. 결제할 때 현재 가격을 확인하세요.')}),
   'hotel': ({'en': 'https://klook.tpx.lt/zdn3eHQb', 'zh-TW': 'https://klook.tpx.lt/U8weix6R', 'ja': 'https://klook.tpx.lt/oqRJd7CO', 'ko': 'https://klook.tpx.lt/CtWNDbRb'}, {
      'en': ('Find a place to stay in Busan (Klook)', 'Compare Busan hotels by price and area. Haeundae, Seomyeon and Busan Station have the most choice.'),
      'zh-TW': ('找釜山住宿（Klook）', '依價格和區域比較釜山飯店。海雲臺、西面、釜山站一帶選擇最多。'),
