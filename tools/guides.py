@@ -498,6 +498,7 @@ import guides_trip as _gt  # noqa: E402  day trips
 GUIDES += _gt.GUIDES
 NAMES.update(_gt.NAMES)
 AFFS.update(_gt.AFFS)
+AFF_ALT = dict(_gt.AFF_ALT)
 import guides_late as _gl  # noqa: E402  late arrival
 GUIDES += _gl.GUIDES
 NAMES.update(_gl.NAMES)
