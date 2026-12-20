@@ -29,7 +29,7 @@ UPD = {'en': 'Checked 2026-12-18. Official: last trains at Sasang and Seomyeon (
        'ko': '2026-12-18 확인. 공식: 사상·서면역 막차(부산교통공사), 경전철 첫차·막차(부산김해경전철), 리무진 시간(부산시), 307번 버스(한국공항공사), 환전소 시간(부산은행), 택시 심야할증(부산택시조합). "승강장 도착 권장 시각"과 "약"이 붙은 택시 요금은 추정치이고 연결을 보장하지 않아요.'}
 
 GUIDES = [
-  {'slug': 'gimhae-late-arrival', 'area': 'gimhae-airport', 'mod': '2026-12-18', 'upd': UPD,
+  {'slug': 'gimhae-late-arrival', 'area': 'gimhae-airport', 'mod': '2026-12-20', 'upd': UPD,
    'src': [S_HUMT, S_BGL, S_LIMO_KO, S_KAC, S_BNK, S_TAXI, S_VENTI, S_MAKKA, S_MAKKA2, S_R2R_SEO, S_R2R_HAE, S_R2R_GWA, S_R2R_BUS, S_CRT, S_BGLC],
    'aff': ['esim'], 'aff_at': {3: ['hotel'], 4: ['transfer']}, 'see': ['gimhae-airport-to-city', 'taxi', 'paying-by-card'], 'tx': {
     'en': dict(
@@ -70,7 +70,7 @@ GUIDES = [
               ('Light rail', 'The last light rail from the airport leaves at 00:09 toward Sasang and 23:47 toward Gimhae. The operator publishes only first and last trains.'),
               ('Metro at Sasang', 'Line 2 last trains: 23:45 to Jangsan (via Seomyeon, Gwangan, Haeundae) and 00:02 via Seomyeon, terminating at Jeonpo. Same on weekdays and weekends.'),
               ('Metro at Seomyeon', 'The last Line 1 train south (Busan Station, Nampo) leaves at 00:00. The 23:45 train from Sasang reaches Seomyeon too late for it.'),
-              ('Taxi rank and apps', 'Use the official rank outside arrivals and check the meter is on. k.ride or Kakao T shows the route and takes cards; set it up before you fly. Black deluxe taxis cost more.'),
+              ('Taxi rank and apps', 'Use the official rank outside arrivals and check the meter is on. k.ride or Kakao T shows the route and takes cards; set it up before you fly. Black deluxe taxis cost more. The apps and the map check for the last train need data when you land: [[busan-esim|eSIM: Airalo vs Yesim]].'),
               ('Transport card top-up', 'Light rail stations have machines that top up a T-money card with Korean won cash.')])]),
     'zh-TW': dict(
       title='深夜抵達金海機場（2026）：各區末班車、深夜計程車價格、換錢｜Wherebusan',
@@ -110,7 +110,7 @@ GUIDES = [
               ('輕軌', '機場輕軌末班往沙上 00:09、往金海 23:47。營運公司只公布首末班。'),
               ('沙上站地鐵', '2 號線末班：23:45 往萇山（經西面、廣安、海雲台），00:02 經西面、開到田浦。平日和週末相同。'),
               ('西面站地鐵', '1 號線往南（釜山站、南浦）末班 00:00。沙上站 23:45 的班次到西面太晚，接不上。'),
-              ('計程車招呼站與 App', '到入境大廳外的正規招呼站，確認有跳表。k.ride 或 Kakao T 可看路線、刷卡，出發前先設定好。黑色模範計程車比較貴。'),
+              ('計程車招呼站與 App', '到入境大廳外的正規招呼站，確認有跳表。k.ride 或 Kakao T 可看路線、刷卡，出發前先設定好。黑色模範計程車比較貴。叫車 App 和查末班車的地圖，落地時都需要網路：[[busan-esim|eSIM：Airalo 還是 Yesim]]。'),
               ('交通卡儲值', '輕軌站有機器可以用韓元現金儲值 T-money。')])]),
     'ja': dict(
       title='金海空港に夜遅く着いたら（2026）：エリア別の終電、深夜タクシー料金、両替｜Wherebusan',
@@ -150,7 +150,7 @@ GUIDES = [
               ('軽電鉄', '空港発の最終は沙上方面00:09、金海方面23:47。運営会社は始発・終電だけを公表しています。'),
               ('沙上駅の地下鉄', '2号線の最終：23:45 萇山行き（西面・広安・海雲台経由）、00:02 西面経由・田浦止まり。平日・週末とも同じ。'),
               ('西面駅の地下鉄', '1号線の南行き（釜山駅・南浦）最終は00:00。沙上23:45発では西面到着が遅く、間に合いません。'),
-              ('タクシー乗り場とアプリ', '到着ロビーを出た正規の乗り場から乗り、メーターを確認。k.ride や Kakao T ならルートが見えてカード払いもできます。黒い模範タクシーは高め。'),
+              ('タクシー乗り場とアプリ', '到着ロビーを出た正規の乗り場から乗り、メーターを確認。k.ride や Kakao T ならルートが見えてカード払いもできます。黒い模範タクシーは高め。アプリも終電を調べる地図も、着いた時点でデータが必要です：[[busan-esim|eSIM：AiraloかYesimか]]。'),
               ('交通カードのチャージ', '軽電鉄の駅には、ウォン現金でT-moneyにチャージできる機械があります。')])]),
     'ko': dict(
       title='김해공항 밤늦게 도착했을 때 (2026): 동네별 막차, 심야 택시 요금, 환전 — Wherebusan',
@@ -190,7 +190,7 @@ GUIDES = [
               ('경전철', '공항역 막차는 사상 방면 00:09, 김해 방면 23:47. 운영사는 첫차·막차만 공개해요.'),
               ('사상역 지하철', '2호선 막차: 23:45 장산행(서면·광안·해운대 경유), 00:02 서면 경유 전포행. 평일·주말 같아요.'),
               ('서면역 지하철', '1호선 남쪽(부산역·남포) 막차 00:00. 사상역 23:45 열차는 서면에 늦게 도착해서 못 이어 타요.'),
-              ('택시 승강장과 앱', '입국장 밖 정식 승강장에서 타고 미터기를 확인하세요. k.ride나 카카오T는 경로가 보이고 카드로 낼 수 있어요. 검은 모범택시는 더 비싸요.'),
+              ('택시 승강장과 앱', '입국장 밖 정식 승강장에서 타고 미터기를 확인하세요. k.ride나 카카오T는 경로가 보이고 카드로 낼 수 있어요. 검은 모범택시는 더 비싸요. 앱도, 막차 확인할 지도도 내리자마자 데이터가 필요해요: [[busan-esim|eSIM: Airalo vs Yesim]].'),
               ('교통카드 충전', '경전철역에 원화 현금으로 티머니를 충전하는 기계가 있어요.')])]),
   }},
 ]
