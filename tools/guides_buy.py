@@ -196,7 +196,7 @@ GUIDES = [
               ('Unlimited 10 / 15 / 30 days', 'Airalo $29 / $42 / $59 · Yesim $32.93 / $42.90 / $62.70'),
               ('30 days 10 GB', 'Airalo $19 · Yesim $17.60'),
               ('30 days 20 GB', 'Airalo $25 · Yesim $25.63'),
-              ('The unlimited plans are not the same', 'Airalo: full speed up to 3 GB per 24 hours, then 1 Mbps until it resets. Yesim: 5–10 Mbps for the whole plan, no daily limit.'),
+              ('The unlimited plans are not the same', 'Airalo: full speed up to 3 GB per 24 hours, then 1 Mbps until it resets. Yesim: 5–10 Mbps for the whole plan by its official listing, no daily limit. Real speed depends on the network.'),
               ('Yesim discounts', 'On 20 Dec Yesim showed 10, 20 and 30 GB at 36%, 53% and 61% off ($27.50, $55.00, $82.50 before discount). Discounts can end.'),
               ('Which days and GB exist', 'Airalo GB plans come as 3, 7, 15 or 30 days; every Yesim GB plan is 30 days. Other combinations are on each site.')]),
             ('Before you buy', [
@@ -204,7 +204,8 @@ GUIDES = [
               ('When the days start', 'For most plans, when the eSIM connects to a network in Korea. A few Airalo packages start as soon as you install, so read the package’s validity policy first.'),
               ('Install before you fly', 'After checking the validity policy, install at home on Wi-Fi so data works when you land at Gimhae. Keep your home SIM in for bank codes by text.'),
               ('Does my phone support eSIM?', 'Dial *#06# in the phone app. If a 32-digit number labelled EID appears, it supports eSIM. The phone must not be locked to your carrier.'),
-              ('Running low', 'Both let you top up the same eSIM. Network speed and coverage are not guaranteed on either.')])]),
+              ('Running low', 'Many plans can be topped up on the same eSIM; check top-up support in the package details. Network speed and coverage are not guaranteed on either.'),
+              ('Phone settings on arrival', 'Turn off data roaming on your home SIM and set the travel eSIM as the line for mobile data, so you are not charged roaming for data.')])]),
     'zh-TW': dict(
       title='釜山 eSIM（2026）：Airalo 還是 Yesim？吃到飽與流量方案依天數比較｜Wherebusan',
       desc='Airalo 和 Yesim 都有韓國吃到飽和固定流量 eSIM。3 到 30 天同條件美元價格、兩家吃到飽差在哪、安裝前要確認的事。2026 年 12 月確認。',
@@ -220,7 +221,7 @@ GUIDES = [
               ('吃到飽 10 / 15 / 30 天', 'Airalo $29 / $42 / $59 · Yesim $32.93 / $42.90 / $62.70'),
               ('30 天 10GB', 'Airalo $19 · Yesim $17.60'),
               ('30 天 20GB', 'Airalo $25 · Yesim $25.63'),
-              ('兩家吃到飽不一樣', 'Airalo：每 24 小時高速到 3GB，之後 1Mbps 直到重置。Yesim：整個方案期間 5～10Mbps，沒有每日上限。'),
+              ('兩家吃到飽不一樣', 'Airalo：每 24 小時高速到 3GB，之後 1Mbps 直到重置。Yesim：官方標示整個方案期間 5～10Mbps，沒有每日上限。實際速度依網路狀況而定。'),
               ('Yesim 折扣', '12/20 Yesim 的 10、20、30GB 顯示 36%、53%、61% 折扣（原價 $27.50、$55.00、$82.50）。折扣可能會結束。'),
               ('有哪些天數和流量', 'Airalo 流量方案有 3、7、15、30 天；Yesim 流量方案全部 30 天。其他組合請看各家網站。')]),
             ('買之前', [
@@ -228,7 +229,8 @@ GUIDES = [
               ('天數什麼時候開始算', '大部分方案是 eSIM 在韓國連上網路時開始。少數 Airalo 方案一安裝就開始，請先看方案的效期規定。'),
               ('出發前安裝', '確認效期規定後，在家用 Wi-Fi 裝好，降落金海機場就能上網。原本的 SIM 留著，收銀行簡訊驗證碼用。'),
               ('手機支援 eSIM 嗎？', '在電話 App 撥 *#06#。出現標示 EID 的 32 位數字就支援。手機不能被電信商鎖定。'),
-              ('快用完時', '兩家都能在同一張 eSIM 加值。兩家都不保證網速和訊號範圍。')])]),
+              ('快用完時', '很多方案能在同一張 eSIM 加值，請在方案說明確認是否支援。兩家都不保證網速和訊號範圍。'),
+              ('落地後的手機設定', '把原本 SIM 的數據漫遊關掉，並把旅遊 eSIM 設為行動數據線路，數據就不會被收漫遊費。')])]),
     'ja': dict(
       title='釜山のeSIM（2026）：AiraloかYesimか、無制限とGBプランを日数で比較｜Wherebusan',
       desc='AiraloとYesimはどちらも韓国の無制限・データ量プランのeSIMがあります。3〜30日の同じ条件のドル料金、無制限の違い、インストール前の確認点。2026年12月確認。',
@@ -244,7 +246,7 @@ GUIDES = [
               ('無制限 10 / 15 / 30日', 'Airalo $29 / $42 / $59 · Yesim $32.93 / $42.90 / $62.70'),
               ('30日 10GB', 'Airalo $19 · Yesim $17.60'),
               ('30日 20GB', 'Airalo $25 · Yesim $25.63'),
-              ('無制限の中身は同じではない', 'Airalo：24時間ごとに3GBまで高速、その後リセットまで1Mbps。Yesim：期間中ずっと5〜10Mbps、1日の上限なし。'),
+              ('無制限の中身は同じではない', 'Airalo：24時間ごとに3GBまで高速、その後リセットまで1Mbps。Yesim：公式表示では期間中ずっと5〜10Mbps、1日の上限なし。実際の速度は回線状況しだいです。'),
               ('Yesimの割引', '12/20時点でYesimの10・20・30GBは36%・53%・61%引き（割引前 $27.50・$55.00・$82.50）。割引は終わることがあります。'),
               ('ある日数とGB', 'AiraloのGBプランは3・7・15・30日、YesimのGBプランはすべて30日。ほかの組み合わせは各社サイトで。')]),
             ('買う前に', [
@@ -252,7 +254,8 @@ GUIDES = [
               ('日数はいつから', 'ほとんどのプランはeSIMが韓国でネットワークにつながった時から。インストールした時点で始まるAiraloのプランもあるので、先に有効期間の規定を読みましょう。'),
               ('出発前にインストール', '有効期間の規定を確認したら、自宅のWi-Fiで入れておけば金海空港に着いてすぐ使えます。銀行のSMS認証用に、いつものSIMは入れたままに。'),
               ('スマホはeSIM対応？', '電話アプリで *#06# を押し、EIDと書かれた32桁の番号が出れば対応しています。キャリアのSIMロックがかかっていないことも必要です。'),
-              ('残りが少なくなったら', 'どちらも同じeSIMにチャージできます。どちらも通信速度やエリアは保証していません。')])]),
+              ('残りが少なくなったら', '同じeSIMにチャージできるプランが多いですが、対応しているかはプラン詳細で確認を。どちらも通信速度やエリアは保証していません。'),
+              ('着いたらスマホの設定', 'いつものSIMのデータローミングをオフにし、旅行用eSIMをモバイルデータの回線に設定すれば、データのローミング料金がかかりません。')])]),
     'ko': dict(
       title='부산 eSIM (2026): Airalo vs Yesim, 무제한·용량제를 일수별로 비교 — Wherebusan',
       desc='Airalo와 Yesim 둘 다 한국 무제한·용량제 eSIM이 있어요. 3~30일 같은 조건 달러 가격, 무제한이 어떻게 다른지, 설치 전에 확인할 것. 2026년 12월 확인.',
@@ -268,7 +271,7 @@ GUIDES = [
               ('무제한 10 / 15 / 30일', 'Airalo $29 / $42 / $59 · Yesim $32.93 / $42.90 / $62.70'),
               ('30일 10GB', 'Airalo $19 · Yesim $17.60'),
               ('30일 20GB', 'Airalo $25 · Yesim $25.63'),
-              ('무제한이라도 내용이 달라요', 'Airalo: 24시간마다 3GB까지 고속, 그다음 풀릴 때까지 1Mbps. Yesim: 요금제 기간 내내 5~10Mbps, 하루 한도 없음.'),
+              ('무제한이라도 내용이 달라요', 'Airalo: 24시간마다 3GB까지 고속, 그다음 풀릴 때까지 1Mbps. Yesim: 공식 표기로 요금제 기간 내내 5~10Mbps, 하루 한도 없음. 실제 속도는 망 상태에 따라 달라요.'),
               ('Yesim 할인', '12/20 기준 Yesim 10·20·30GB가 36%·53%·61% 할인으로 표시됐어요(할인 전 $27.50·$55.00·$82.50). 할인은 끝날 수 있어요.'),
               ('있는 일수와 용량', 'Airalo 용량제는 3·7·15·30일, Yesim 용량제는 모두 30일이에요. 다른 조합은 각 사이트에서 보세요.')]),
             ('사기 전에', [
@@ -276,7 +279,8 @@ GUIDES = [
               ('일수는 언제부터', '대부분 eSIM이 한국에서 네트워크에 연결될 때부터예요. 설치하자마자 시작하는 Airalo 상품도 있으니 상품의 유효기간 정책부터 읽으세요.'),
               ('출국 전에 설치', '유효기간 정책을 확인한 뒤 집 와이파이로 깔아두면 김해공항 내리자마자 돼요. 은행 문자 인증용으로 원래 유심은 그대로 두세요.'),
               ('내 폰이 eSIM 되나요?', '전화 앱에서 *#06#을 눌러 EID라는 32자리 번호가 나오면 돼요. 통신사 잠금이 없어야 해요.'),
-              ('다 써갈 때', '둘 다 같은 eSIM에 충전할 수 있어요. 두 곳 모두 속도·커버리지를 보장하진 않아요.')])]),
+              ('다 써갈 때', '같은 eSIM에 충전되는 상품이 많지만, 되는지는 상품 상세에서 확인하세요. 두 곳 모두 속도·커버리지를 보장하진 않아요.'),
+              ('도착하면 폰 설정', '원래 유심의 데이터 로밍을 끄고 여행용 eSIM을 모바일 데이터 회선으로 지정하면 데이터 로밍 요금이 안 나가요.')])]),
   }},
 ]
 
@@ -345,25 +349,25 @@ AFF_ALT = {
 # Question-style FAQ (#46). Answers use only the official pages above (Airalo, Yesim), read 2026-12-20.
 ESIM_FAQ = {
   'en': [
-    ('What happens on unlimited after 3 GB in a day?', 'On Airalo, speed drops to 1 Mbps until the 24-hour allowance resets, counted from activation, not midnight. Yesim unlimited has no daily limit but runs at 5–10 Mbps the whole time. Maps and messages work on both; video is slower.'),
+    ('What happens on unlimited after 3 GB in a day?', 'On Airalo, speed drops to 1 Mbps until the 24-hour allowance resets, counted from activation, not midnight. Yesim unlimited has no daily limit but is listed at 5–10 Mbps the whole time; real speed depends on the network. Maps and messages work on both; video is slower.'),
     ('When does the validity period start?', 'Not when you buy. For most Airalo packages it starts when the eSIM connects to a supported network in Korea; a few start as soon as you install, so check the package details. Yesim says validity begins on connection to a compatible network, and the plan must be activated within 90 days of purchase.'),
     ('Should I install it before I leave?', 'Usually, yes: install at home on Wi-Fi so data works when you land at Gimhae. First read the package’s validity policy, because a few Airalo packages start counting days as soon as you install; for those, install just before you fly.'),
     ('How do I know if my phone supports eSIM?', 'Dial *#06# in the phone app. If a 32-digit number labelled EID appears, the phone supports eSIM. It must also not be locked to your carrier; check your settings or ask your carrier.'),
     ('Do I get a Korean phone number or texts?', 'No. These plans give data only. Texts and calls on your home number go through your own SIM and its roaming rates, so keep it in for bank codes. App calls such as WhatsApp use the eSIM data.')],
   'zh-TW': [
-    ('吃到飽一天超過 3GB 會怎樣？', 'Airalo 會降到 1Mbps，直到 24 小時額度重置（從啟用時間起算，不是半夜）。Yesim 吃到飽沒有每日上限，但整段期間都是 5～10Mbps。兩家地圖、訊息都能用，影片會比較慢。'),
+    ('吃到飽一天超過 3GB 會怎樣？', 'Airalo 會降到 1Mbps，直到 24 小時額度重置（從啟用時間起算，不是半夜）。Yesim 吃到飽沒有每日上限，但官方標示整段期間 5～10Mbps，實際速度依網路而定。兩家地圖、訊息都能用，影片會比較慢。'),
     ('效期從什麼時候開始算？', '不是購買時。Airalo 大部分方案從 eSIM 在韓國連上支援的網路時開始算；少數方案一安裝就開始，請看方案說明。Yesim 表示效期從連上相容網路時開始，購買後 90 天內要啟用。'),
     ('要出發前先裝好嗎？', '通常要：在家用 Wi-Fi 裝好，降落金海機場就能上網。但請先看方案的效期規定，少數 Airalo 方案一安裝就開始算天數，這種請在出發前一刻再裝。'),
     ('怎麼知道我的手機支不支援 eSIM？', '在電話 App 撥 *#06#。出現標示 EID 的 32 位數字就支援 eSIM。手機也不能被電信商鎖定，請看設定或問你的電信商。'),
     ('會有韓國號碼或簡訊嗎？', '沒有。這些方案只有數據。原本號碼的簡訊和通話走你自己的 SIM 和漫遊費率，所以請留著它收銀行驗證碼。WhatsApp 等 App 通話用的是 eSIM 的網路。')],
   'ja': [
-    ('無制限で1日3GBを超えたら？', 'Airaloは24時間ごとのリセット（有効化した時刻から、午前0時ではない）まで1Mbpsに落ちます。Yesimの無制限は1日の上限がない代わりに、ずっと5〜10Mbpsです。どちらも地図・メッセージは使えますが、動画は遅めです。'),
+    ('無制限で1日3GBを超えたら？', 'Airaloは24時間ごとのリセット（有効化した時刻から、午前0時ではない）まで1Mbpsに落ちます。Yesimの無制限は1日の上限がない代わりに、公式表示ではずっと5〜10Mbps（実際の速度は回線しだい）です。どちらも地図・メッセージは使えますが、動画は遅めです。'),
     ('有効期間はいつから数える？', '購入時からではありません。Airaloのほとんどのプランは、eSIMが韓国で対応ネットワークにつながった時から。インストールした時点で始まるプランもまれにあるので、プランの説明を確認してください。Yesimは対応ネットワークに接続した時から始まり、購入から90日以内に有効化が必要としています。'),
     ('出発前にインストールすべき？', 'ふつうは、はい。自宅のWi-Fiで入れておけば金海空港に着いてすぐ使えます。ただし先にプランの有効期間の規定を読んでください。インストールした時点で日数が始まるAiraloのプランもあり、その場合は出発の直前に入れましょう。'),
     ('自分のスマホがeSIM対応か知るには？', '電話アプリで *#06# を押し、EIDと書かれた32桁の番号が出れば対応しています。キャリアのSIMロックがかかっていないことも必要なので、設定で確認するかキャリアに問い合わせを。'),
     ('韓国の電話番号やSMSは付く？', '付きません。これらのプランはデータだけです。自分の番号のSMSや通話はいつものSIMとローミング料金のままなので、銀行の認証用に入れたままに。WhatsAppなどのアプリ通話はeSIMのデータを使います。')],
   'ko': [
-    ('무제한에서 하루 3GB를 넘기면요?', 'Airalo는 24시간 한도가 풀릴 때까지(자정이 아니라 활성화 시점 기준) 1Mbps로 느려져요. Yesim 무제한은 하루 한도가 없는 대신 내내 5~10Mbps예요. 둘 다 지도·메신저는 되고 영상은 느려요.'),
+    ('무제한에서 하루 3GB를 넘기면요?', 'Airalo는 24시간 한도가 풀릴 때까지(자정이 아니라 활성화 시점 기준) 1Mbps로 느려져요. Yesim 무제한은 하루 한도가 없는 대신 공식 표기로 내내 5~10Mbps예요(실제 속도는 망 상태에 따라 달라요). 둘 다 지도·메신저는 되고 영상은 느려요.'),
     ('기간은 언제부터 세요?', '산 때부터가 아니에요. Airalo 대부분 상품은 eSIM이 한국에서 지원 네트워크에 연결될 때부터고, 설치하자마자 시작하는 상품도 드물게 있으니 상품 설명을 확인하세요. Yesim은 호환 네트워크에 연결될 때부터 기간이 시작되고, 산 뒤 90일 안에 활성화해야 한대요.'),
     ('출국 전에 설치해야 해요?', '보통은 네. 집 와이파이로 깔아두면 김해공항 내리자마자 돼요. 다만 상품의 유효기간 정책부터 보세요. 설치하자마자 일수가 시작되는 Airalo 상품도 있어서, 그런 건 출국 직전에 까세요.'),
     ('내 폰이 eSIM 되는지 어떻게 알아요?', '전화 앱에서 *#06#을 눌러 EID라는 32자리 번호가 나오면 eSIM이 돼요. 통신사 잠금도 없어야 하니 설정에서 보거나 통신사에 물어보세요.'),
