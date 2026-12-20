@@ -9,9 +9,11 @@ S_VBPA = ('Visit Busan Pass official site: attraction pages and regular adult pr
 S_VBPW = ('Visit Busan Pass official site: what the pass is (physical card = top-up transport card; mobile pass)', 'https://www.visitbusanpass.com/visitBusanPass')
 S_KLN = ('Klook Visit Busan Pass page: facility notice (Suyeongman yacht unavailable), checked 2026-12-18', 'https://www.klook.com/activity/81576-visit-busan-pass/')
 S_BUSAN = ('Busan City notice (16 Feb 2024): Visit Busan Pass types and BIG3/BIG5 validity', 'https://www.busan.go.kr/eng/bsnews01/1610727')
-S_FUP = ('Airalo: unlimited data plans fair use policy (checked 2026-12-16)', 'https://www.airalo.com/ko/m/resources/unlimited-data-plans-fair-use-policy')
-S_AIRALO = ('Airalo: South Korea eSIM plans (checked 2026-12-16)', 'https://www.airalo.com/south-korea-esim')
-S_YESIM = ('Yesim: South Korea eSIM plans (checked 2026-12-16)', 'https://yesim.app/country/south-korea/')
+S_FUP = ('Airalo: unlimited data plans fair use policy (checked 2026-12-20)', 'https://www.airalo.com/ko/m/resources/unlimited-data-plans-fair-use-policy')
+S_AIRALO = ('Airalo: South Korea eSIM plans (checked 2026-12-20)', 'https://www.airalo.com/south-korea-esim')
+S_YESIM = ('Yesim: South Korea eSIM plans, validity starts on first connection, *#06# check (checked 2026-12-20)', 'https://yesim.app/country/south-korea/')
+S_AIRALO_VAL = ('Airalo help: when validity starts (read 2026-12-20)', 'https://www.airalo.com/help/getting-started-with-airalo/when-can-i-install-my-esim/')
+S_AIRALO_DEV = ('Airalo: device compatibility and carrier lock (read 2026-12-20)', 'https://www.airalo.com/how-airalo-works/device-compatibility')
 
 
 # Calculator items: each one checked on the official Visit Busan Pass attractions data (2026-12-18):
@@ -170,76 +172,99 @@ GUIDES = [
               ('BIG3 (45,000원)', '세 곳 합이 45,000원을 넘어야 이득이에요. 부산엑스더스카이 + 케이블카 + 부산타워는 65,000원이라 20,000원 이득, 보라를 롯데월드로 고르면 85,000원이라 40,000원 이득. 싼 곳만 고르면 손해예요: 시티투어 + 부산타워 + 영화체험박물관 = 42,000원으로 패스보다 싸요.'),
               ('BIG5 (65,000원)', '이 조합이면 이득이에요: 롯데월드 + 루지 + 케이블카 + 부산타워 = 119,000원, 다섯 번째를 쓰기 전에 54,000원 이득. 싼 곳 위주면 계산기로 확인하세요.')])]),
   }},
-  # ------------------------------------------------------------------ eSIM comparison
-  {'slug': 'busan-esim', 'area': 'gimhae-airport', 'src': [S_AIRALO, S_FUP, S_YESIM], 'aff': ['esim', 'yesim'], 'mod': '2026-12-17',
+  # ------------------------------------------------------------------ eSIM comparison (#46: 10-second pick, same-condition rows, FAQ)
+  # Prices re-read on the official pages on 2026-12-20 (unchanged from 2026-12-16 except new rows):
+  #   Airalo South Korea unlimited: 3 d €10.50, 5 d €16.50, 7 d €21.00, 10 d €28.00, 15 d €40.00, 30 d €56.50.
+  #   Yesim South Korea, all 30 days: 1 GB $2.75, 10 GB $17.60 ($1.76/GB), 20 GB $25.63 ($1.29/GB), 30 GB $32.12 ($1.08/GB).
+  {'slug': 'busan-esim', 'area': 'gimhae-airport', 'src': [S_AIRALO, S_FUP, S_AIRALO_VAL, S_AIRALO_DEV, S_YESIM], 'aff': ['esim', 'yesim'], 'aff_at': {1: ['esim/plan', 'yesim/plan']}, 'mod': '2026-12-20',
    'see': ['gimhae-airport-to-city', 'taxi'], 'tx': {
     'en': dict(
       title='Busan eSIM (2026): Airalo unlimited vs Yesim by the GB, compared by trip length — Wherebusan',
-      desc='Airalo sells unlimited South Korea data by the day; Yesim sells fixed GB valid for 30 days. Prices side by side for 3, 5 and 7-day trips, checked December 2026.',
+      desc='Airalo sells unlimited South Korea data by the day; Yesim sells fixed GB valid for 30 days. A 10-second pick by how you use data, prices for 3 to 30 days side by side, checked December 2026.',
       h1='Busan eSIM: Airalo vs Yesim',
-      lead='Short answer: if you want data that never runs out, take Airalo unlimited (full speed up to 3 GB a day). If you only need maps and messages, a small Yesim plan costs less. Prices are from each site, checked on 16 December 2026. They change, so confirm at checkout.',
-      secs=[('How they differ', [
-              ('Airalo', 'Unlimited data, priced by the number of days: 3, 5, 7, 10, 15 or 30. After 3 GB in a day, speed drops to 1 Mbps until the 24-hour allowance resets (counted from activation). Maps, messages and browsing still work; video slows down.'),
-              ('Yesim', 'A fixed amount of data (1, 10, 20 or 30 GB). Every plan is valid for 30 days.')]),
-            ('Price by trip length', [
+      lead='Short answer: if you want data that never runs out, take Airalo unlimited (full speed up to 3 GB a day). If you only need maps and messages, a small Yesim plan costs less. Prices are from each site, checked on 20 December 2026. They change, so confirm at checkout.',
+      secs=[('10-second pick', [
+              ('Mostly maps, messages and translation', 'A small Yesim plan: 1 GB $2.75 or 10 GB $17.60. You pay for the GB, and every plan lasts 30 days.'),
+              ('Data all day, video or calls on the go', 'Airalo unlimited for your number of days: full speed up to 3 GB a day, then 1 Mbps until the 24-hour allowance resets.'),
+              ('Staying two weeks or more, light use', 'Yesim 20 GB $25.63 or 30 GB $32.12, still valid 30 days. Airalo unlimited is €40.00 for 15 days and €56.50 for 30.'),
+              ('Not sure how much you use', 'Airalo unlimited: you cannot run out, and after 3 GB in a day maps and messages still work at 1 Mbps.')]),
+            ('Price by trip length (checked 2026-12-20)', [
               ('3 days', 'Airalo unlimited €10.50 · Yesim 1 GB $2.75 or 10 GB $17.60.'),
               ('5 days', 'Airalo unlimited €16.50 · Yesim 10 GB $17.60.'),
               ('7 days', 'Airalo unlimited €21.00 · Yesim 10 GB $17.60 or 20 GB $25.63.'),
-              ('Currencies', 'Airalo showed euros and Yesim showed US dollars, so compare both in your own currency at checkout.')]),
-            ('Which to pick', [
-              ('Unlimited (Airalo)', 'You want data that never runs out and use up to about 3 GB a day at full speed.'),
-              ('By the GB (Yesim)', 'You mostly use maps, translation and messaging, or you stay more than a week and use little data.'),
+              ('10 days', 'Airalo unlimited €28.00 · Yesim 20 GB $25.63.'),
+              ('15 days', 'Airalo unlimited €40.00 · Yesim 30 GB $32.12.'),
+              ('Same 30 days', 'Airalo unlimited 30 days €56.50 (full speed up to 3 GB a day) · Yesim 30 GB for 30 days $32.12 (about $1.08 per GB; 10 GB is $1.76 per GB).'),
+              ('Currencies: € and $', 'Airalo showed euros (€) and Yesim showed US dollars ($). We did not convert them, so compare both in your own currency at checkout.')]),
+            ('How they differ', [
+              ('Airalo', 'Unlimited data, priced by the number of days: 3, 5, 7, 10, 15 or 30. After 3 GB in a day, speed drops to 1 Mbps until the 24-hour allowance resets (counted from activation). Maps, messages and browsing still work; video slows down.'),
+              ('Yesim', 'A fixed amount of data (1, 10, 20 or 30 GB). Every plan is valid for 30 days.'),
               ('Set it up before you fly', 'Both are eSIMs for phones that support them. Install at home on Wi-Fi so data works when you land at Gimhae.')])]),
     'zh-TW': dict(
       title='釜山 eSIM（2026）：Airalo 吃到飽 vs Yesim 按流量，依旅行天數比較｜Wherebusan',
-      desc='Airalo 依天數賣韓國吃到飽網路，Yesim 賣固定 GB、效期 30 天。3、5、7 天行程的價格並排比較，2026 年 12 月確認。',
+      desc='Airalo 依天數賣韓國吃到飽網路，Yesim 賣固定 GB、效期 30 天。依用量 10 秒決定，3 到 30 天的價格並排比較，2026 年 12 月確認。',
       h1='釜山 eSIM：Airalo 還是 Yesim',
-      lead='先說結論：想要網路不會用完，選 Airalo 吃到飽（每天高速到 3GB）；只用地圖和訊息的話，Yesim 小流量方案比較便宜。價格來自各家網站，2026 年 12 月 16 日確認。價格會變，結帳時請再確認。',
-      secs=[('兩者差在哪', [
-              ('Airalo', '吃到飽，依天數計價：3、5、7、10、15、30 天。一天用超過 3GB 後降速到 1Mbps，從啟用時間起每 24 小時重置。地圖、訊息、上網還能用，影片會變慢。'),
-              ('Yesim', '固定流量（1、10、20、30 GB），每個方案效期都是 30 天。')]),
-            ('依旅行天數比價格', [
+      lead='先說結論：想要網路不會用完，選 Airalo 吃到飽（每天高速到 3GB）；只用地圖和訊息的話，Yesim 小流量方案比較便宜。價格來自各家網站，2026 年 12 月 20 日確認。價格會變，結帳時請再確認。',
+      secs=[('10 秒決定', [
+              ('主要用地圖、訊息、翻譯', 'Yesim 小流量：1 GB $2.75 或 10 GB $17.60。按 GB 付費，每個方案效期都是 30 天。'),
+              ('整天都要上網、路上看影片或通話', '依天數買 Airalo 吃到飽：每天高速到 3GB，超過後降到 1Mbps，直到 24 小時額度重置。'),
+              ('待兩週以上、用量少', 'Yesim 20 GB $25.63 或 30 GB $32.12，效期一樣 30 天。Airalo 吃到飽 15 天 €40.00、30 天 €56.50。'),
+              ('不確定自己用多少', 'Airalo 吃到飽：不會用完，一天超過 3GB 後地圖、訊息還能用 1Mbps。')]),
+            ('依旅行天數比價格（2026-12-20 確認）', [
               ('3 天', 'Airalo 吃到飽 €10.50 · Yesim 1 GB $2.75 或 10 GB $17.60。'),
               ('5 天', 'Airalo 吃到飽 €16.50 · Yesim 10 GB $17.60。'),
               ('7 天', 'Airalo 吃到飽 €21.00 · Yesim 10 GB $17.60 或 20 GB $25.63。'),
-              ('幣別', 'Airalo 顯示歐元、Yesim 顯示美元，結帳時請換成自己的幣別再比較。')]),
-            ('怎麼選', [
-              ('吃到飽（Airalo）', '想要網路不會用完，每天高速用到約 3GB 就夠。'),
-              ('按流量（Yesim）', '主要用地圖、翻譯和訊息，或待超過一週但用量少。'),
+              ('10 天', 'Airalo 吃到飽 €28.00 · Yesim 20 GB $25.63。'),
+              ('15 天', 'Airalo 吃到飽 €40.00 · Yesim 30 GB $32.12。'),
+              ('同樣 30 天', 'Airalo 吃到飽 30 天 €56.50（每天高速到 3GB）· Yesim 30 GB、30 天 $32.12（每 GB 約 $1.08；10 GB 是每 GB $1.76）。'),
+              ('幣別：€ 和 $', 'Airalo 顯示歐元（€）、Yesim 顯示美元（$）。我們沒有換算，結帳時請換成自己的幣別再比較。')]),
+            ('兩者差在哪', [
+              ('Airalo', '吃到飽，依天數計價：3、5、7、10、15、30 天。一天用超過 3GB 後降速到 1Mbps，從啟用時間起每 24 小時重置。地圖、訊息、上網還能用，影片會變慢。'),
+              ('Yesim', '固定流量（1、10、20、30 GB），每個方案效期都是 30 天。'),
               ('出發前先裝好', '兩家都是 eSIM，手機要支援。在家用 Wi-Fi 先裝好，降落金海機場就能上網。')])]),
     'ja': dict(
       title='釜山のeSIM（2026）：Airaloの無制限とYesimのデータ量プランを日数別に比較｜Wherebusan',
-      desc='Airaloは韓国の無制限データを日数で、Yesimは30日有効の固定GBで販売。3日・5日・7日の旅行で料金を並べて比べます（2026年12月確認）。',
+      desc='Airaloは韓国の無制限データを日数で、Yesimは30日有効の固定GBで販売。使い方で10秒で選べて、3〜30日の料金を並べて比べます（2026年12月確認）。',
       h1='釜山のeSIM：AiraloかYesimか',
-      lead='結論：データ切れを気にしたくないならAiraloの無制限（高速は1日3GBまで）。地図とメッセージだけならYesimの小さいプランが安く済みます。料金は各社サイトで2026年12月16日に確認したものです。変わることがあるので購入時に確かめてください。',
-      secs=[('違い', [
-              ('Airalo', 'データ無制限で、日数で料金が決まります：3・5・7・10・15・30日。1日3GBを超えると、有効化した時刻から数えて24時間ごとのリセットまで1Mbpsに落ちます。地図・メッセージ・ネット検索は使えますが、動画は遅くなります。'),
-              ('Yesim', '決まったデータ量（1・10・20・30GB）。どのプランも有効期間30日。')]),
-            ('旅行日数で比べる', [
+      lead='結論：データ切れを気にしたくないならAiraloの無制限（高速は1日3GBまで）。地図とメッセージだけならYesimの小さいプランが安く済みます。料金は各社サイトで2026年12月20日に確認したものです。変わることがあるので購入時に確かめてください。',
+      secs=[('10秒で決める', [
+              ('地図・メッセージ・翻訳が中心', 'Yesimの小さいプラン：1GB $2.75 または 10GB $17.60。GB単位で払い、どのプランも30日有効。'),
+              ('一日中データを使う・移動中に動画や通話', '日数に合わせてAiraloの無制限：高速は1日3GBまで、超えると24時間ごとのリセットまで1Mbps。'),
+              ('2週間以上・使う量は少なめ', 'Yesim 20GB $25.63 または 30GB $32.12、どちらも30日有効。Airaloの無制限は15日 €40.00、30日 €56.50。'),
+              ('どれくらい使うか分からない', 'Airaloの無制限：使い切ることがなく、1日3GBを超えても地図とメッセージは1Mbpsで使えます。')]),
+            ('旅行日数で比べる（2026-12-20確認）', [
               ('3日', 'Airalo 無制限 €10.50 · Yesim 1GB $2.75 または 10GB $17.60。'),
               ('5日', 'Airalo 無制限 €16.50 · Yesim 10GB $17.60。'),
               ('7日', 'Airalo 無制限 €21.00 · Yesim 10GB $17.60 または 20GB $25.63。'),
-              ('通貨', 'Airaloはユーロ、Yesimは米ドルで表示されていたので、購入時に自分の通貨で比べてください。')]),
-            ('どちらを選ぶ？', [
-              ('無制限（Airalo）', 'データが切れる心配をしたくなくて、高速は1日3GBほどで足りる人に。'),
-              ('データ量（Yesim）', '地図・翻訳・メッセージが中心の人や、1週間以上でもあまり使わない人に。'),
+              ('10日', 'Airalo 無制限 €28.00 · Yesim 20GB $25.63。'),
+              ('15日', 'Airalo 無制限 €40.00 · Yesim 30GB $32.12。'),
+              ('同じ30日で', 'Airalo 無制限30日 €56.50（高速は1日3GBまで）· Yesim 30GB・30日 $32.12（1GBあたり約$1.08、10GBなら1GBあたり$1.76）。'),
+              ('通貨：€ と $', 'Airaloはユーロ（€）、Yesimは米ドル（$）で表示されていました。換算はしていないので、購入時に自分の通貨で比べてください。')]),
+            ('違い', [
+              ('Airalo', 'データ無制限で、日数で料金が決まります：3・5・7・10・15・30日。1日3GBを超えると、有効化した時刻から数えて24時間ごとのリセットまで1Mbpsに落ちます。地図・メッセージ・ネット検索は使えますが、動画は遅くなります。'),
+              ('Yesim', '決まったデータ量（1・10・20・30GB）。どのプランも有効期間30日。'),
               ('出発前に設定', 'どちらもeSIM対応のスマホで使えます。自宅のWi-Fiで入れておけば、金海空港に着いてすぐ使えます。')])]),
     'ko': dict(
       title='부산 eSIM (2026): Airalo 무제한 vs Yesim 용량제, 여행 기간별 비교 — Wherebusan',
-      desc='Airalo는 한국 무제한 데이터를 일수로, Yesim은 30일짜리 고정 용량으로 팔아요. 3·5·7일 여행 기준 가격을 나란히 비교했어요 (2026년 12월 확인).',
+      desc='Airalo는 한국 무제한 데이터를 일수로, Yesim은 30일짜리 고정 용량으로 팔아요. 쓰는 방식별 10초 선택과 3~30일 가격을 나란히 비교했어요 (2026년 12월 확인).',
       h1='부산 eSIM: Airalo vs Yesim',
-      lead='결론: 데이터 끊길 걱정 없이 쓰려면 Airalo 무제한(고속은 하루 3GB까지), 지도·메신저 정도만 쓰면 Yesim 소용량이 더 싸요. 가격은 각 사이트에서 2026년 12월 16일에 확인했어요. 바뀔 수 있으니 결제할 때 다시 확인하세요.',
-      secs=[('차이점', [
-              ('Airalo', '데이터 무제한, 일수로 가격이 정해져요: 3·5·7·10·15·30일. 하루 3GB를 넘기면 1Mbps로 느려지고, 활성화 시점부터 24시간마다 다시 풀려요. 지도·메신저·검색은 되지만 영상은 느려져요.'),
-              ('Yesim', '정해진 용량(1·10·20·30GB). 모든 요금제 기간은 30일.')]),
-            ('여행 기간별 가격', [
+      lead='결론: 데이터 끊길 걱정 없이 쓰려면 Airalo 무제한(고속은 하루 3GB까지), 지도·메신저 정도만 쓰면 Yesim 소용량이 더 싸요. 가격은 각 사이트에서 2026년 12월 20일에 확인했어요. 바뀔 수 있으니 결제할 때 다시 확인하세요.',
+      secs=[('10초 만에 고르기', [
+              ('지도·메신저·번역 위주', 'Yesim 소용량: 1GB $2.75 또는 10GB $17.60. 쓴 GB만큼 내고, 모든 요금제 기간은 30일.'),
+              ('하루 종일 데이터, 이동 중 영상·통화', '여행 일수만큼 Airalo 무제한: 고속은 하루 3GB까지, 넘으면 24시간 한도가 다시 풀릴 때까지 1Mbps.'),
+              ('2주 넘게 있고 데이터는 적게', 'Yesim 20GB $25.63 또는 30GB $32.12, 기간은 똑같이 30일. Airalo 무제한은 15일 €40.00, 30일 €56.50.'),
+              ('얼마나 쓸지 모르겠으면', 'Airalo 무제한: 다 쓸 일이 없고, 하루 3GB를 넘어도 지도·메신저는 1Mbps로 돼요.')]),
+            ('여행 기간별 가격 (2026-12-20 확인)', [
               ('3일', 'Airalo 무제한 €10.50 · Yesim 1GB $2.75 또는 10GB $17.60.'),
               ('5일', 'Airalo 무제한 €16.50 · Yesim 10GB $17.60.'),
               ('7일', 'Airalo 무제한 €21.00 · Yesim 10GB $17.60 또는 20GB $25.63.'),
-              ('통화', 'Airalo는 유로, Yesim은 달러로 나와서, 결제할 때 내 통화로 바꿔서 비교하세요.')]),
-            ('뭘 고를까', [
-              ('무제한 (Airalo)', '데이터가 끊길 걱정 없이 쓰고 싶고, 고속은 하루 3GB 정도면 되는 사람.'),
-              ('용량제 (Yesim)', '지도·번역·메신저 위주거나, 일주일 넘게 있어도 데이터를 적게 쓰는 사람.'),
+              ('10일', 'Airalo 무제한 €28.00 · Yesim 20GB $25.63.'),
+              ('15일', 'Airalo 무제한 €40.00 · Yesim 30GB $32.12.'),
+              ('같은 30일', 'Airalo 무제한 30일 €56.50(고속은 하루 3GB까지) · Yesim 30GB 30일 $32.12(1GB당 약 $1.08, 10GB는 1GB당 $1.76).'),
+              ('통화: €와 $', 'Airalo는 유로(€), Yesim은 달러($)로 나와요. 환산하지 않았으니 결제할 때 내 통화로 바꿔서 비교하세요.')]),
+            ('차이점', [
+              ('Airalo', '데이터 무제한, 일수로 가격이 정해져요: 3·5·7·10·15·30일. 하루 3GB를 넘기면 1Mbps로 느려지고, 활성화 시점부터 24시간마다 다시 풀려요. 지도·메신저·검색은 되지만 영상은 느려져요.'),
+              ('Yesim', '정해진 용량(1·10·20·30GB). 모든 요금제 기간은 30일.'),
               ('출국 전에 설치', '둘 다 eSIM 지원 폰에서 써요. 집 와이파이로 미리 깔아두면 김해공항 내리자마자 돼요.')])]),
   }},
 ]
@@ -290,4 +315,46 @@ FAQ = {
 for _g in GUIDES:
     if _g['slug'] == 'visit-busan-pass':
         for _l, _f in FAQ.items():
+            _g['tx'][_l]['faq'] = _f
+
+# Same eSIM links, conditional wording right under the price table (#46). Prices as checked 2026-12-20.
+AFF_ALT = {
+  ('esim', 'plan'): {
+     'en': ('Want data that never runs out? Airalo South Korea unlimited', 'Priced by days, from €10.50 for 3 days (20 Dec). Full speed up to 3 GB a day.'),
+     'zh-TW': ('想要不會用完的網路？Airalo 韓國吃到飽', '依天數計價，3 天 €10.50 起（12/20）。每天高速到 3GB。'),
+     'ja': ('データ切れが心配なら：Airalo 韓国無制限', '日数で料金が決まり、3日 €10.50 から（12/20）。高速は1日3GBまで。'),
+     'ko': ('데이터 끊길 걱정 없이: Airalo 한국 무제한', '일수로 가격이 정해지고 3일 €10.50부터(12/20). 고속은 하루 3GB까지.')},
+  ('yesim', 'plan'): {
+     'en': ('Only maps and messages? Yesim by the GB', 'From $2.75 for 1 GB (20 Dec). Every plan is valid for 30 days.'),
+     'zh-TW': ('只用地圖和訊息？Yesim 按流量', '1 GB $2.75 起（12/20），每個方案效期都是 30 天。'),
+     'ja': ('地図とメッセージだけなら：Yesim データ量プラン', '1GB $2.75 から（12/20）。どのプランも30日有効。'),
+     'ko': ('지도·메신저만 쓴다면: Yesim 용량제', '1GB $2.75부터(12/20). 모든 요금제 기간은 30일.')},
+}
+
+# Question-style FAQ (#46). Answers use only the official pages above (Airalo, Yesim), read 2026-12-20.
+ESIM_FAQ = {
+  'en': [
+    ('What happens on Airalo unlimited after 3 GB in a day?', 'Speed drops to 1 Mbps. The daily allowance resets every 24 hours, counted from when you activated the eSIM, not at midnight. Maps, messages and browsing still work; video slows down.'),
+    ('When does the validity period start?', 'Not when you buy. For most Airalo packages it starts when the eSIM connects to a supported network in Korea; a few start as soon as you install, so check the package details. Yesim says validity begins on connection to a compatible network, and the plan must be activated within 90 days of purchase.'),
+    ('Should I install it before I leave?', 'Yes. Install at home on Wi-Fi so data works when you land at Gimhae. Yesim recommends buying before the trip and activating when you arrive in Korea.'),
+    ('How do I know if my phone supports eSIM?', 'Look in the SIM section of your settings: on iPhone, Cellular or Mobile, then Add eSIM; on Samsung, SIM Manager; on Pixel, SIMs, then Download a new eSIM. Yesim also says dialling *#06# shows eSIM support. Your phone must not be locked to your carrier; check settings or ask your carrier.')],
+  'zh-TW': [
+    ('Airalo 吃到飽一天超過 3GB 會怎樣？', '降速到 1Mbps。每日額度從你啟用 eSIM 的時間起每 24 小時重置，不是半夜 12 點。地圖、訊息、上網還能用，影片會變慢。'),
+    ('效期從什麼時候開始算？', '不是購買時。Airalo 大部分方案從 eSIM 在韓國連上支援的網路時開始算；少數方案一安裝就開始，請看方案說明。Yesim 表示效期從連上相容網路時開始，購買後 90 天內要啟用。'),
+    ('要出發前先裝好嗎？', '要。在家用 Wi-Fi 先裝好，降落金海機場就能上網。Yesim 建議出發前購買，到韓國再啟用。'),
+    ('怎麼知道我的手機支不支援 eSIM？', '看設定裡的 SIM 卡項目：iPhone 是「行動服務」→「加入 eSIM」；三星是「SIM 卡管理員」；Pixel 是「SIM 卡」→「下載新的 eSIM」。Yesim 也說撥 *#06# 可以確認是否支援。手機不能被電信商鎖定，請看設定或問你的電信商。')],
+  'ja': [
+    ('Airaloの無制限で1日3GBを超えたら？', '1Mbpsに落ちます。1日の容量は午前0時ではなく、eSIMを有効化した時刻から24時間ごとにリセットされます。地図・メッセージ・ネット検索は使えますが、動画は遅くなります。'),
+    ('有効期間はいつから数える？', '購入時からではありません。Airaloのほとんどのプランは、eSIMが韓国で対応ネットワークにつながった時から。インストールした時点で始まるプランもまれにあるので、プランの説明を確認してください。Yesimは対応ネットワークに接続した時から始まり、購入から90日以内に有効化が必要としています。'),
+    ('出発前にインストールすべき？', 'はい。自宅のWi-Fiで入れておけば、金海空港に着いてすぐ使えます。Yesimは旅行前に買って、韓国に着いたら有効化するよう勧めています。'),
+    ('自分のスマホがeSIM対応か知るには？', '設定のSIMの項目を見てください。iPhoneは「モバイル通信」→「eSIMを追加」、Samsungは「SIMマネージャー」、Pixelは「SIM」→「新しいeSIMをダウンロード」。Yesimは *#06# に発信しても確認できるとしています。キャリアのSIMロックがかかっていないことも必要なので、設定で確認するかキャリアに問い合わせを。')],
+  'ko': [
+    ('Airalo 무제한에서 하루 3GB를 넘기면요?', '1Mbps로 느려져요. 하루 한도는 자정이 아니라 eSIM을 활성화한 시점부터 24시간마다 다시 풀려요. 지도·메신저·검색은 되지만 영상은 느려져요.'),
+    ('기간은 언제부터 세요?', '산 때부터가 아니에요. Airalo 대부분 상품은 eSIM이 한국에서 지원 네트워크에 연결될 때부터고, 설치하자마자 시작하는 상품도 드물게 있으니 상품 설명을 확인하세요. Yesim은 호환 네트워크에 연결될 때부터 기간이 시작되고, 산 뒤 90일 안에 활성화해야 한대요.'),
+    ('출국 전에 설치해야 해요?', '네. 집 와이파이로 미리 깔아두면 김해공항 내리자마자 돼요. Yesim은 여행 전에 사고 한국 도착 후 활성화하라고 권해요.'),
+    ('내 폰이 eSIM 되는지 어떻게 알아요?', '설정의 SIM 항목을 보세요. 아이폰은 「셀룰러」→「eSIM 추가」, 삼성은 「SIM 관리자」, 픽셀은 「SIM」→「새 eSIM 다운로드」. Yesim은 *#06#으로 전화를 걸어도 확인된대요. 통신사 잠금이 없어야 하니 설정에서 보거나 통신사에 물어보세요.')],
+}
+for _g in GUIDES:
+    if _g['slug'] == 'busan-esim':
+        for _l, _f in ESIM_FAQ.items():
             _g['tx'][_l]['faq'] = _f
