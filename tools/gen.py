@@ -135,9 +135,10 @@ AFF = {'ko': '일부 링크는 제휴 링크예요. 링크로 구매하면 Where
 SPON = {'ko': '제휴', 'zh-TW': '合作', 'ja': 'PR', 'en': 'Sponsored'}
 
 def aff_row(lang, k):
+    k, _, alt = k.partition('/')  # 'gjtour/plan': same link, wording from guides.AFF_ALT for that spot
     au, at = guides.AFFS[k]
     au = au[lang] if isinstance(au, dict) else au
-    n, d = at[lang]
+    n, d = guides.AFF_ALT[(k, alt)][lang] if alt else at[lang]
     return (f'<a class="row" href="{au}" target="_blank" rel="noopener sponsored"><span class="rt"><b>{e(n)} <span class="chip">{e(SPON[lang])}</span></b>'
             f'<small>{e(d)}</small></span><span class="chev"></span></a>')
 

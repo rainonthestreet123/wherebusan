@@ -22,12 +22,12 @@ S_TAXI_GJ = ('Gyeongju City (official): taxi fares from 2026-02-01, surcharges k
 S_KTXKID = ('Korail FAQ: child fares (ages 6–12)', 'https://www.korail.com/ticket/reserve/guide/faq')
 
 GUIDES = [
-  {'slug': 'gyeongju-day-trip', 'area': 'busan-station', 'src': [S_TXBUS, S_BUS, S_KTX, S_DH, S_BACK_BUS, S_BACK_KTX, S_KORAIL, S_GJBUS, S_BGS, S_SGR, S_KIDS, S_TAXI_GJ, S_KTXKID, S_R2R, S_KLOOK], 'mod': '2026-12-19',
+  {'slug': 'gyeongju-day-trip', 'area': 'busan-station', 'src': [S_TXBUS, S_BUS, S_KTX, S_DH, S_BACK_BUS, S_BACK_KTX, S_KORAIL, S_GJBUS, S_BGS, S_SGR, S_KIDS, S_TAXI_GJ, S_KTXKID, S_R2R, S_KLOOK], 'mod': '2026-12-20',
    'upd': {'en': 'Checked 2026-12-19. Bus fare from T-money Intercity Bus (official); train and bus times from timetable pages (2026-12-18); entry, opening and last-entry times from Bulguksa and Seokguram (official); tour prices from Klook (change often). Book or re-check on the official sites.',
            'zh-TW': '2026-12-19 確認。巴士票價來自 T-money 市外巴士（官方），列車與巴士時刻來自時刻表網站（2026-12-18），入場、開門與最後入場時間來自佛國寺、石窟庵官網，跟團價格來自 Klook（常變動）。請在官方網站訂票或再確認。',
            'ja': '2026-12-19 確認。バス運賃は T-money 市外バス（公式）、列車・バスの時刻は時刻表サイト（2026-12-18）、入場・開門・入場締切は仏国寺・石窟庵の公式サイト、ツアー料金は Klook（よく変わります）。公式サイトで予約・再確認してください。',
            'ko': '2026-12-19 확인. 버스 요금은 티머니 시외버스(공식), 열차·버스 시간은 시간표 사이트(2026-12-18), 입장·개문·입장마감은 불국사·석굴암 공식 사이트, 투어 가격은 Klook(자주 바뀜). 공식 사이트에서 예매하거나 다시 확인하세요.'},
-   'aff': [], 'aff_at': {8: ['gjtour']}, 'see': ['transit-card', 'luggage-storage'], 'tx': {
+   'aff': [], 'aff_at': {1: ['gjtour/plan'], 8: ['gjtour']}, 'see': ['transit-card', 'luggage-storage'], 'tx': {
     'en': dict(
       title='Busan to Gyeongju day trip (2026): bus, KTX or a tour? Times, fares and how to choose — Wherebusan',
       desc='Busan to Gyeongju by intercity bus (about 50 min, ₩8,400), KTX from Busan Station (about 30 min, ₩10,100) or a guided day tour. How to choose, and how to reach Bulguksa and Seokguram.',
@@ -230,3 +230,42 @@ AFFS = {
      'ja': ('釜山発・慶州日帰りツアー（Klook）', '釜山での送迎とガイド付き。入場料・食事が含まれるかはプランごとに確認を。'),
      'ko': ('부산 출발 경주 당일 투어 (Klook)', '부산 픽업과 가이드 포함. 입장료·식사 포함 여부는 옵션마다 확인하세요.')}),
 }
+
+# Conditional wording for the same tour link right under the cost table (#42): only for readers who already chose a tour.
+AFF_ALT = {
+  ('gjtour', 'plan'): {
+     'en': ('Going with a tour? See Gyeongju day tours from Busan (Klook)', 'About US$36–42 per person (18 Dec). Not every option includes Seokguram, entry fees or lunch, so check the one you pick. Bus or KTX suits you better? Skip this.'),
+     'zh-TW': ('決定跟團？看釜山出發的慶州一日遊（Klook）', '每人約 36～42 美元（12/18）。不是每個方案都含石窟庵、門票或午餐，請看你選的方案。搭巴士或 KTX 比較適合的話就不用看。'),
+     'ja': ('ツアーにするなら：釜山発の慶州日帰りツアー（Klook）', '1人約36〜42米ドル（12/18）。石窟庵・入場料・昼食が入るかはプランごとに違うので確認を。バスやKTXが合うなら不要です。'),
+     'ko': ('투어로 정했다면: 부산 출발 경주 당일 투어 (Klook)', '1인 약 36~42달러(12/18). 석굴암·입장료·점심 포함 여부는 옵션마다 달라요. 버스·KTX가 맞으면 건너뛰세요.')},
+}
+
+# Question-style FAQ (#42). Answers reuse only facts already on this page (checked 2026-12-18/19).
+FAQ = {
+  'en': [
+    ("What's the last bus or train from Gyeongju back to Busan?", 'The last bus leaves Gyeongju Intercity Bus Terminal for Nopo at 22:40 (₩10,100, about 50 min). The last KTX leaves Gyeongju Station at 23:46 and reaches Busan Station at 00:13. Gyeongju city buses stop earlier, and the Busan subway may have stopped when you arrive. Times are for the day we checked and change.'),
+    ('Is KTX Gyeongju Station in the city centre?', 'No. Gyeongju Station (formerly Singyeongju) is outside the centre, so add bus 700 or a taxi. Bus 700 to Bulguksa takes about an hour and runs roughly hourly; a taxi is about 30 minutes. The intercity bus from Nopo stops in the centre instead.'),
+    ('Can I see Bulguksa, Seokguram and the old town in one winter day?', 'Yes, if you start early. From November to January both temples open at 09:00 and stop entry at 17:00, so do the mountain in the morning and the old town and Woljeonggyo after dark. Bus 12 between Bulguksa and Seokguram is infrequent, so check the bus back first. A tour is easiest; Seokguram may close during weather warnings.'),
+    ('Do kids pay the same on buses, KTX and tours?', 'Since 1 April 2026, ages 6–18 ride Gyeongju city buses free with their own transport card registered with their birth date. Intercity buses and KTX use their own child fares (KTX child: ages 6–12). Tour child prices depend on the package, so check the option you pick.'),
+    ('Do Gyeongju tours from Busan include Seokguram?', 'Not always. Tours usually cover Bulguksa, Daereungwon tombs and Woljeonggyo Bridge; some packages add Seokguram or a night stop. Read the inclusions of the exact option.')],
+  'zh-TW': [
+    ('從慶州回釜山的末班巴士、火車是幾點？', '慶州市外巴士客運站往老圃的末班 22:40（10,100 韓元，約 50 分鐘）。慶州站末班 KTX 23:46 出發、00:13 到釜山站。慶州市內公車更早收班，到釜山時地鐵也可能停了。時間以我們查的當天為準，會變動。'),
+    ('KTX 慶州站在市區嗎？', '不在。慶州站（舊名新慶州）在市區外，要再轉 700 號或計程車。700 號到佛國寺約 1 小時、大約一小時一班；計程車約 30 分鐘。老圃出發的市外巴士則停在市中心。'),
+    ('冬天一天能走完佛國寺、石窟庵和舊城區嗎？', '早點出發就可以。11～1 月兩處都是 09:00 開門、17:00 停止入場，上午先上山，天黑後再逛市區和月精橋。佛國寺和石窟庵之間的 12 號公車班次少，請先查回程。跟團最輕鬆；氣象特報時石窟庵可能管制入場。'),
+    ('小孩搭巴士、KTX、跟團一樣價錢嗎？', '2026 年 4 月 1 日起，6～18 歲用自己登記生日的交通卡搭慶州市內公車免費。市外巴士和 KTX 依各自的兒童票（KTX 兒童：6～12 歲）。跟團的兒童價依方案而定，請看你選的方案。'),
+    ('釜山出發的慶州團有含石窟庵嗎？', '不一定。通常是佛國寺、大陵苑、月精橋；有些方案加石窟庵或夜景。請看清楚你選的方案的包含項目。')],
+  'ja': [
+    ('慶州から釜山へ帰る最終バス・最終列車は何時？', '慶州市外バスターミナル発・老圃行きの最終は22:40（10,100ウォン、約50分）。慶州駅の最終KTXは23:46発、釜山駅00:13着。慶州の市内バスはもっと早く終わり、釜山に着いたとき地下鉄も終わっていることがあります。時刻は確認した日のもので、変わります。'),
+    ('KTX慶州駅は市内にある？', 'ありません。慶州駅（旧・新慶州駅）は市街地の外なので、700番バスかタクシーを足します。700番で仏国寺まで約1時間・ほぼ1時間に1本、タクシーなら約30分。老圃からの市外バスは中心部に着きます。'),
+    ('冬に仏国寺・石窟庵・旧市街を1日で回れる？', '早めに出れば回れます。11〜1月はどちらも09:00開門・17:00入場締切なので、午前に山側、暗くなってから市内と月精橋へ。仏国寺と石窟庵を結ぶ12番は本数が少ないので帰りの便を先に確認を。ツアーがいちばん楽です。気象特報のときは石窟庵が入場規制されることがあります。'),
+    ('子どもはバス・KTX・ツアーで料金が同じ？', '2026年4月1日から、6〜18歳は生年月日を登録した自分の交通カードで慶州の市内バスが無料。市外バスとKTXはそれぞれの子ども料金です（KTXの子ども料金は6〜12歳）。ツアーの子ども料金はプランによるので、選ぶプランで確認を。'),
+    ('釜山発の慶州ツアーに石窟庵は入っている？', '入っていないこともあります。たいてい仏国寺・大陵苑・月精橋で、石窟庵や夜景を加えるプランもあります。選んだプランの「含まれるもの」を確認してください。')],
+  'ko': [
+    ('경주에서 부산 가는 막차는 몇 시예요?', '경주시외버스터미널 → 노포 막차 버스는 22:40(10,100원, 약 50분)이에요. 경주역 막차 KTX는 23:46 출발, 부산역 00:13 도착. 경주 시내버스는 더 일찍 끊기고, 부산 도착 때 지하철도 끊겼을 수 있어요. 시간은 확인한 날 기준이라 바뀔 수 있어요.'),
+    ('KTX 경주역은 시내에 있어요?', '아니요. 경주역(예전 신경주역)은 시내 밖이라 700번 버스나 택시를 더 타야 해요. 700번으로 불국사까지 약 1시간, 대략 1시간에 1대이고 택시는 약 30분. 노포에서 가는 시외버스는 시내 한가운데 내려요.'),
+    ('겨울에 불국사·석굴암·구시가지를 하루에 다 볼 수 있어요?', '일찍 출발하면 돼요. 11~1월엔 두 곳 다 09:00에 열고 17:00에 입장 마감이라 오전에 산 쪽, 해 진 뒤 시내와 월정교를 보세요. 불국사↔석굴암 12번 버스는 배차가 길어서 내려오는 편부터 확인하세요. 투어가 제일 편하고, 기상특보 때는 석굴암 출입이 통제될 수 있어요.'),
+    ('아이도 버스·KTX·투어 요금이 같아요?', '2026년 4월 1일부터 만 6~18세는 생년월일을 등록한 본인 교통카드로 경주 시내버스가 무료예요. 시외버스·KTX는 각자의 어린이 요금을 따라요(KTX 어린이: 만 6~12세). 투어 아동 요금은 상품마다 달라서 고른 옵션에서 확인하세요.'),
+    ('부산 출발 경주 투어에 석굴암이 들어 있어요?', '꼭 그렇진 않아요. 보통 불국사·대릉원·월정교이고, 석굴암이나 야경을 더한 상품도 있어요. 고른 옵션의 포함 사항을 확인하세요.')],
+}
+for _l, _f in FAQ.items():
+    GUIDES[0]['tx'][_l]['faq'] = _f
