@@ -40,6 +40,9 @@ assert.equal(moved('https://wherebusan.pages.dev/api/hit?a=x&p=/en/', 'POST'), n
 assert.equal(moved('https://wherebusan.pages.dev/api/spots', 'POST'), null);
 assert.equal(moved('https://wherebusan.pages.dev/api/stations', 'GET'), null);
 assert.equal(moved('https://wherebusan.pages.dev/sw.js', 'GET'), null);
+assert.equal(moved('https://wherebusan.pages.dev/toilets.json', 'GET'), null);
+assert.equal(moved('https://wherebusan.pages.dev/manifest.webmanifest', 'GET'), null);
+assert.equal(moved('https://wherebusan.pages.dev/toilets.json?x=1', 'GET'), null);
 assert.equal(moved('https://wherebusan.pages.dev/en/', 'POST'), null);
 assert.equal(moved('https://wherebusan.pages.dev/en/', 'HEAD'), 'https://wherebusan.com/en/');
 assert.equal(moved('https://evil.example/en/'), null);

@@ -49,14 +49,16 @@ async function count(env, path, cc) {
 // to the same URL on wherebusan.com with a permanent redirect. Preview hosts (<hash>.wherebusan.pages.dev) are left alone.
 export const CANON = 'wherebusan.com';
 const OLD = new Set(['wherebusan.pages.dev', 'www.wherebusan.com']);
+// App files an already-open old page fetches from its own origin (a cross-origin redirect would fail CORS / PWA rules).
+const STAY = new Set(['/sw.js', '/toilets.json', '/manifest.webmanifest']);
 // Only GET/HEAD of public files move. Tabs and installed PWAs opened on the old host keep posting to their own
 // origin (/api/hit, /api/spots, /api/vote, /api/tags, /api/notify…), and a service worker must be updated from its
-// own origin, so /api/* and /sw.js stay served on the old host by the same handlers and the same D1.
+// own origin, so /api/*, /sw.js, /toilets.json and the manifest stay served on the old host by the same handlers and the same D1.
 export function moved(url, method = 'GET') {
   const u = new URL(url);
   if (!OLD.has(u.hostname)) return null;
   if (method !== 'GET' && method !== 'HEAD') return null;
-  if (u.pathname.startsWith('/api/') || u.pathname === '/sw.js') return null;
+  if (u.pathname.startsWith('/api/') || STAY.has(u.pathname)) return null;
   return 'https://' + CANON + u.pathname + u.search;
 }
 
