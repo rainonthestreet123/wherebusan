@@ -1,6 +1,6 @@
 // Referrer categories for the weekly report. Run: node tools/test_ref.mjs
 import assert from 'node:assert/strict';
-import { ref, moved } from '../functions/_middleware.js';
+import { ref, moved, onRequest } from '../functions/_middleware.js';
 const t = (referer, url) => ref({ headers: new Headers(referer ? { referer } : {}) }, new URL(url));
 const S = 'https://wherebusan.com';
 assert.equal(t('https://chatgpt.com/', S + '/en/'), 'chatgpt');
@@ -35,4 +35,36 @@ assert.equal(moved('https://wherebusan.pages.dev/1cf3cfd7a3bb2d9274ff4dc79199ae7
 assert.equal(moved('https://abc123.wherebusan.pages.dev/en/'), null);
 assert.equal(moved('https://wherebusan.com/en/'), null);
 assert.equal(t('https://wherebusan.pages.dev/en/', S + '/en/guide/taxi/'), '');
+// old host: API and service worker are never redirected, whatever the method
+assert.equal(moved('https://wherebusan.pages.dev/api/hit?a=x&p=/en/', 'POST'), null);
+assert.equal(moved('https://wherebusan.pages.dev/api/spots', 'POST'), null);
+assert.equal(moved('https://wherebusan.pages.dev/api/stations', 'GET'), null);
+assert.equal(moved('https://wherebusan.pages.dev/sw.js', 'GET'), null);
+assert.equal(moved('https://wherebusan.pages.dev/en/', 'POST'), null);
+assert.equal(moved('https://wherebusan.pages.dev/en/', 'HEAD'), 'https://wherebusan.com/en/');
+assert.equal(moved('https://evil.example/en/'), null);
+
+// whole handler with stubs: old GET page -> 301 without counting; old API POST -> passes to next unchanged
+async function run(url, init = {}) {
+  const seen = { next: null, counted: 0 };
+  const request = new Request(url, init);
+  const res = await onRequest({
+    request, env: { DB: { prepare: () => ({ run: async () => {}, bind: () => ({ run: async () => { seen.counted++; } }) }) } },
+    next: async () => { seen.next = request; return new Response('ok', { status: 200, headers: { 'content-type': 'application/json' } }); },
+    waitUntil: p => p,
+  });
+  return { res, seen };
+}
+let r = await run('https://wherebusan.pages.dev/zh-tw/gwangalli/?q=1', { headers: { accept: 'text/html' } });
+assert.equal(r.res.status, 301); assert.equal(r.res.headers.get('location'), 'https://wherebusan.com/zh-tw/gwangalli/?q=1');
+assert.equal(r.seen.next, null); assert.equal(r.seen.counted, 0);
+r = await run('https://wherebusan.pages.dev/api/hit?a=klook.com%2Fx&p=%2Fen%2F', { method: 'POST', body: 'x' });
+assert.equal(r.res.status, 200); assert.equal(r.seen.next.method, 'POST'); assert.equal(new URL(r.seen.next.url).search, '?a=klook.com%2Fx&p=%2Fen%2F');
+assert.equal(await r.seen.next.text(), 'x');
+r = await run('https://wherebusan.pages.dev/sw.js');
+assert.equal(r.res.status, 200); assert.ok(r.seen.next);
+r = await run('https://abc1.wherebusan.pages.dev/en/');
+assert.equal(r.res.status, 200);
+r = await run('https://wherebusan.com/en/');
+assert.equal(r.res.status, 200);
 console.log('moved ok');
