@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><meta name="wb-build" content="bf893a1311565672">
+<head><meta name="wb-build" content="8f4efb811c83830d">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>/* Root "/" is English. A reader who chose or uses another language goes to that language's page before anything paints; crawlers stay. */if(location.pathname==="/"){try{var s=localStorage.getItem("wb-lang"),n=(navigator.language||"").toLowerCase(),l=s||(n.startsWith("zh")?"zh-TW":n.startsWith("ja")?"ja":n.startsWith("ko")?"ko":"en"),m={ko:"ko","zh-TW":"zh-tw",ja:"ja"};if(m[l])location.replace("/"+m[l]+"/"+location.search+location.hash)}catch(e){}}</script>
@@ -533,12 +533,14 @@ document.addEventListener("click",e=>{
   if(el=q("[data-cat]")){cat=el.dataset.cat;try{localStorage.setItem("wb-cat",cat)}catch(x){}render();return}
   if(el=q("[data-found]")){vote(el.dataset.found,1);const b=places(cat).find(p=>p.id===el.dataset.found);
     if(b&&(b.real||b.kto||b.fixed||/^r\d+$/.test(b.id))){const pd=pidOf(b),key="wb-h-"+pd;let done=false;try{done=!!localStorage.getItem(key);localStorage.setItem(key,"1")}catch(x){}
-      if(!done){const g=TAGS[pd]||(TAGS[pd]={});g.heart=[(g.heart?g.heart[0]:0)+1,0];renderRes();fetch("/api/tags",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p:pd,heart:1})}).catch(()=>{})}}if(b&&tt.R.btn[cat]&&(b.real||b.kto||/^r\d+$/.test(b.id)))openRate(pidOf(b),cat);else donate();return}
+      if(!done){const g=TAGS[pd]||(TAGS[pd]={});g.heart=[(g.heart?g.heart[0]:0)+1,0];renderRes();fetch("/api/tags",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p:pd,heart:1})}).then(r=>{if(!r.ok)throw 0}).catch(()=>{g.heart=[Math.max(0,g.heart[0]-1),0];try{localStorage.removeItem(key)}catch(x){}renderRes()})}}if(b&&tt.R.btn[cat]&&(b.real||b.kto||/^r\d+$/.test(b.id)))openRate(pidOf(b),cat);else donate();return}
   if(el=q("[data-rate]")){openRate(el.dataset.rate,cat);return}
   if(el=q("[data-rv]")){const [k,v]=el.dataset.rv.split(":");rateV[k]=+v;el.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===el));return}
   if(q("#rateGo")){if(!Object.keys(rateV).length){toast(tt.R.pick);return}const p=rateP;
-    fetch("/api/tags",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p,...rateV})}).then(r=>{if(r.ok){delete TAGS[p];renderRes()}}).catch(()=>{});
-    $("rateSheet").classList.remove("open");toast(tt.R.thx);setTimeout(donate,1600);return}
+    const go=$("rateGo");if(go.disabled)return;go.disabled=true;
+    fetch("/api/tags",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p,...rateV})})
+      .then(r=>{go.disabled=false;if(!r.ok)throw 0;delete TAGS[p];renderRes();$("rateSheet").classList.remove("open");toast(tt.R.thx);setTimeout(donate,1600)})
+      .catch(()=>{go.disabled=false;toast(tt.failR)});return}
   if(q("#undo")){const u=toast.undo;toast.undo=null;clearTimeout(toast.v);$("toast").classList.remove("show","ux");if(u){skip.delete(u);render()}return}
   if(el=q("[data-nf]")){const id=el.dataset.nf;skip.add(id);render();const e2=$("toast");e2.innerHTML=`${esc(tt.gone)} <button id="undo">${esc(({ko:"되돌리기","zh-TW":"復原",ja:"元に戻す",en:"Undo"})[lang])}</button>`;e2.classList.add("show","ux");toast.undo=id;clearTimeout(toast.h);clearTimeout(toast.v);
     toast.v=setTimeout(()=>{if(toast.undo===id){vote(id,-1);toast.undo=null;try{const a=JSON.parse(localStorage.getItem("wb-skip")||"[]");a.push(id);localStorage.setItem("wb-skip",JSON.stringify(a.slice(-200)))}catch(x){}}e2.classList.remove("show","ux")},5000);return}
