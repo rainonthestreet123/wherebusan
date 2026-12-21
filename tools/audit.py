@@ -111,9 +111,19 @@ for p in ROOT.rglob('*.html'):
         f = ROOT / href.split('?')[0].lstrip('/')
         if href != '/' and not (f.is_file() or (f / 'index.html').is_file()):
             errors.append(f'broken internal link {href} in {p.relative_to(ROOT)}')
-for url in re.findall(r'<loc>https://wherebusan\.pages\.dev([^<]*)</loc>', open(ROOT / 'sitemap.xml', encoding='utf-8').read()):
+_sm = open(ROOT / 'sitemap.xml', encoding='utf-8').read()
+_locs = re.findall(r'<loc>([^<]*)</loc>', _sm)
+if not _locs or any(not u.startswith('https://wherebusan.com/') for u in _locs):
+    errors.append('sitemap.xml must list only https://wherebusan.com/ URLs')
+for url in (u[len('https://wherebusan.com'):] for u in _locs):
     if url != '/' and not (ROOT / url.lstrip('/') / 'index.html').is_file():
         errors.append(f'sitemap target missing: {url}')
+# Domain move (2026-12-21): no generated public file may still name the old host.
+for p in [*ROOT.glob('**/*.html'), ROOT / 'sitemap.xml', ROOT / 'sitemap.txt', ROOT / 'robots.txt', ROOT / 'llms.txt']:
+    if '.git' in p.parts or 'tools' in p.parts or 'vendor' in p.parts:
+        continue
+    if 'wherebusan.pages.dev' in p.read_text(encoding='utf-8', errors='ignore'):
+        errors.append(f'old host wherebusan.pages.dev still in {p.relative_to(ROOT)}')
 
 # 7. Guide FAQ (#29): the on-page questions and answers match the FAQPage JSON-LD, guides without an FAQ
 #    have no FAQPage, in-text guide links point to the same language, and every language links the same guides.

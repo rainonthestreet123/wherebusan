@@ -10,7 +10,7 @@ import shopping, oliveyoung, guides, pages_extra as px
 from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BASE = 'https://wherebusan.pages.dev'
+BASE = 'https://wherebusan.com'
 LANGS = ['en', 'zh-TW', 'ja', 'ko']
 SLUG = {'en': 'en', 'zh-TW': 'zh-tw', 'ja': 'ja', 'ko': 'ko'}
 HREFLANG = {'en': 'en', 'zh-TW': 'zh-Hant', 'ja': 'ja', 'ko': 'ko'}

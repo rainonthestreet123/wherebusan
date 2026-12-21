@@ -509,7 +509,7 @@ document.addEventListener("click",e=>{
   if(q("#hclose")){$("hello").classList.remove("open");$("langBtn").focus();return}
   if(e.target.id==="hello"&&chosen){$("hello").classList.remove("open");return}
   if((el=q("[data-nmap]"))&&/Android|iPhone|iPad/i.test(navigator.userAgent)){e.preventDefault();const[la,lo]=el.dataset.nmap.split(","),
-    qs=`route/walk?dlat=${la}&dlng=${lo}&dname=${encodeURIComponent(el.dataset.nn)}&appname=wherebusan.pages.dev`;
+    qs=`route/walk?dlat=${la}&dlng=${lo}&dname=${encodeURIComponent(el.dataset.nn)}&appname=wherebusan.com`;
     if(/Android/i.test(navigator.userAgent)){location.href=`intent://${qs}#Intent;scheme=nmap;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.nhn.android.nmap;S.browser_fallback_url=${encodeURIComponent(el.href)};end`;return}
     const t0=Date.now();location.href="nmap://"+qs;setTimeout(()=>{if(!document.hidden&&Date.now()-t0<2500)location.href=el.href},1500);return}
   if(el=q("[data-spot]")){spot=el.dataset.spot;skip.clear();if(spot==="gps")locate();render();return}

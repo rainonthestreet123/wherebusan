@@ -10,7 +10,7 @@ async function load(env, log) {
   if (row && row.v) return row.v;
   for (const u of SERVERS) {
     try {
-      const r = await fetch(u + '?data=' + encodeURIComponent(Q), { headers: { 'user-agent': 'wherebusan.pages.dev (contact page)', accept: 'application/json' } });
+      const r = await fetch(u + '?data=' + encodeURIComponent(Q), { headers: { 'user-agent': 'wherebusan.com (contact page)', accept: 'application/json' } });
       if (!r.ok) { log.push(u + ' ' + r.status); continue; }
       const txt = await r.text();
       if (txt[0] !== '{') { log.push(u + ' ' + txt.slice(0, 160).replace(/\s+/g, ' ')); continue; }
@@ -27,7 +27,7 @@ async function load(env, log) {
 }
 
 export async function onRequestGet({ env, waitUntil }) {
-  const cache = caches.default, key = new Request('https://wherebusan.pages.dev/__stations_v1');
+  const cache = caches.default, key = new Request('https://wherebusan.com/__stations_v1');
   const hit = await cache.match(key);
   if (hit) return hit;
   const log = [], v = await load(env, log);

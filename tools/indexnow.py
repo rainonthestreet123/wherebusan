@@ -13,7 +13,7 @@ received and accepted the list — not that anything was indexed or will be cite
 """
 import hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 
-HOST = 'wherebusan.pages.dev'
+HOST = 'wherebusan.com'
 BASE = f'https://{HOST}/'
 ENDPOINT = 'https://api.indexnow.org/indexnow'
 
@@ -70,10 +70,10 @@ def strip_mark(b):
 
 def guides():
     sm = open('sitemap.xml', encoding='utf-8').read()
-    return sorted(set(re.findall(r'<loc>(https://wherebusan\.pages\.dev/[a-z-]+/guide/[a-z0-9-]+/)</loc>', sm)))
+    return sorted(set(re.findall(r'<loc>(https://wherebusan\.com/[a-z-]+/guide/[a-z0-9-]+/)</loc>', sm)))
 
 
-PUBLIC = re.compile(r'https://wherebusan\.pages\.dev/(?:(?:en|zh-tw|ja|ko)/(?:[a-z0-9-]+/){0,2})?')
+PUBLIC = re.compile(r'https://wherebusan\.com/(?:(?:en|zh-tw|ja|ko)/(?:[a-z0-9-]+/){0,2})?')
 
 
 def manual(text):

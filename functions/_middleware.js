@@ -32,7 +32,7 @@ function classify(host) {
 function ref(request, u) {
   let host = '';
   try { host = new URL(request.headers.get('referer') || '').hostname.toLowerCase(); } catch (e) { /* none or malformed */ }
-  if (host === u.hostname) return '';                 // moving inside the site
+  if (host === u.hostname || OLD.has(host)) return '';  // moving inside the site (old hosts redirect here)
   if (host) return classify(host) || 'other';
   return TAGS.get((u.searchParams.get('utm_source') || '').toLowerCase()) || '';
 }
@@ -45,7 +45,19 @@ async function count(env, path, cc) {
   } catch (e) { /* counting never breaks the page */ }
 }
 
+// The site moved to its own domain on 2026-12-21. Old production host and www send every path and query, unchanged,
+// to the same URL on wherebusan.com with a permanent redirect. Preview hosts (<hash>.wherebusan.pages.dev) are left alone.
+export const CANON = 'wherebusan.com';
+const OLD = new Set(['wherebusan.pages.dev', 'www.wherebusan.com']);
+export function moved(url) {
+  const u = new URL(url);
+  if (!OLD.has(u.hostname)) return null;
+  return 'https://' + CANON + u.pathname + u.search;
+}
+
 export async function onRequest({ request, env, next, waitUntil }) {
+  const to = moved(request.url);
+  if (to) return new Response(null, { status: 301, headers: { location: to, 'cache-control': 'public, max-age=86400' } });
   const res = await next();
   try {
     const u = new URL(request.url), p = u.pathname;
