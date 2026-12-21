@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://wherebusan.pages.dev/sitemap.xml
-Sitemap: https://wherebusan.pages.dev/sitemap.txt
+Sitemap: https://wherebusan.com/sitemap.xml
+Sitemap: https://wherebusan.com/sitemap.txt

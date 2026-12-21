@@ -96,7 +96,7 @@ export async function onRequestGet({ env }) {
     `(아래는 최근 7×24시간) 하트 ${hearts} · 평가 ${rates} · 알림 신청 ${subs} (누적 ${subsAll})`,
     `제보 이번 주 ${spW} (누적 ${spAll}) · 검수 대기 ${spWait} · 숨김 ${spHid} · 투표 누적 ${votes}`,
     t ? (t.err ? `Travelpayouts 조회 실패: ${t.err}` : `Travelpayouts 잔고 $${t.bal} · 최근 7일 +$${t.week} (잔고 변동 ${t.n}건, 구매 건수 아님)`) : 'Travelpayouts: 토큰 미등록',
-    '서치콘솔: https://search.google.com/search-console?resource_id=https://wherebusan.pages.dev/',
+    '서치콘솔: https://search.google.com/search-console?resource_id=https://wherebusan.com/',
   ].filter(Boolean);
   await tg(env, lines.join('\n'));
   await db.prepare("INSERT OR REPLACE INTO kv (k, v) VALUES ('rep_last', ?)").bind(String(Date.now())).run();

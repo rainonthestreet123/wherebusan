@@ -7,4 +7,4 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - run: curl -fsS https://wherebusan.pages.dev/api/report
+      - run: curl -fsS https://wherebusan.com/api/report

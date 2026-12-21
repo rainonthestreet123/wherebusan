@@ -32,7 +32,7 @@ function classify(host) {
 function ref(request, u) {
   let host = '';
   try { host = new URL(request.headers.get('referer') || '').hostname.toLowerCase(); } catch (e) { /* none or malformed */ }
-  if (host === u.hostname) return '';                 // moving inside the site
+  if (host === u.hostname || OLD.has(host)) return '';  // moving inside the site (old hosts redirect here)
   if (host) return classify(host) || 'other';
   return TAGS.get((u.searchParams.get('utm_source') || '').toLowerCase()) || '';
 }
@@ -45,7 +45,27 @@ async function count(env, path, cc) {
   } catch (e) { /* counting never breaks the page */ }
 }
 
+// The site moved to its own domain on 2026-12-21. Old production host and www send every path and query, unchanged,
+// to the same URL on wherebusan.com with a permanent redirect. Preview hosts (<hash>.wherebusan.pages.dev) are left alone.
+export const CANON = 'wherebusan.com';
+const OLD = new Set(['wherebusan.pages.dev', 'www.wherebusan.com']);
+// App files an already-open old page fetches from its own origin (a cross-origin redirect would fail CORS / PWA rules).
+const STAY = new Set(['/sw.js', '/toilets.json', '/manifest.webmanifest']);
+// Only GET/HEAD of public files move. Tabs and installed PWAs opened on the old host keep posting to their own
+// origin (/api/hit, /api/spots, /api/vote, /api/tags, /api/notify…), and a service worker must be updated from its
+// own origin, so /api/*, /sw.js, /toilets.json and the manifest stay served on the old host by the same handlers and the same D1.
+export function moved(url, method = 'GET') {
+  const u = new URL(url);
+  if (!OLD.has(u.hostname)) return null;
+  if (method !== 'GET' && method !== 'HEAD') return null;
+  if (u.pathname.startsWith('/api/') || STAY.has(u.pathname)) return null;
+  return 'https://' + CANON + u.pathname + u.search;
+}
+
 export async function onRequest({ request, env, next, waitUntil }) {
+  const to = moved(request.url, request.method);
+  // Short cache while the move is new, so a mistake can still be rolled back; lengthen after verification.
+  if (to) return new Response(null, { status: 301, headers: { location: to, 'cache-control': 'public, max-age=600' } });
   const res = await next();
   try {
     const u = new URL(request.url), p = u.pathname;
