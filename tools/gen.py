@@ -273,7 +273,7 @@ def main():
                        f'<div class="rows" style="margin-bottom:14px">{rows}</div>')
         aw = oliveyoung.AW[lang]
         awr = ''.join(f'<div class="row"><span class="rt"><b>{e(nm)}</b><small>{e(tag)} · {e(aw["size"])} {e(sz)}{"" if lang == "ko" else f' · <span lang="ko">{e(ko)}</span>'}</small></span>'
-                      f'<button class="lbtn" type="button" data-copyko="{e(ko)}" data-label="{e(aw["copy"])}">{e(aw["copy"])}</button></div>'
+                      f'<button class="lbtn" style="flex:none;margin-left:10px" type="button" data-copyko="{e(ko)}" data-label="{e(aw["copy"])}">{e(aw["copy"])}</button></div>'
                       for ko, _u, names in oliveyoung.AWARDS for nm, tag, sz in [names[lang]])
         awards = (f'<div class="list"><div class="sh"><h2>{e(aw["h"])}</h2></div><p class="note" style="margin:0 0 8px">{e(aw["lead"])}</p>'
                   f'<div class="rows guide">{awr}</div><p class="note" id="oyAm" aria-live="polite"></p>'
