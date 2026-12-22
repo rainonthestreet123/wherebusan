@@ -150,8 +150,11 @@ export async function migrate(env, now = Date.now(), opts = {}) {
       for (const t of TABLES) { const c = await cols(t); if (c.includes('who') || want[t].some(x => !c.includes(x))) return fail('schema', { table: t }); }
       const idx = (await db.prepare("SELECT name FROM sqlite_master WHERE type = 'index'").all()).results.map(r => r.name);
       if (!['spots_rl', 'tags_rl'].every(n => idx.includes(n)) || idx.some(n => /_who$/.test(n))) return fail('indexes');
-      const codes = (await db.prepare('SELECT own c FROM spots WHERE own IS NOT NULL UNION ALL SELECT rl FROM spots WHERE rl IS NOT NULL UNION ALL SELECT dk FROM votes UNION ALL SELECT dk FROM tags UNION ALL SELECT rl FROM tags WHERE rl IS NOT NULL UNION ALL SELECT rl FROM subs WHERE rl IS NOT NULL UNION ALL SELECT rl FROM contacts WHERE rl IS NOT NULL').all()).results;
-      if (codes.some(r => !HEX32.test(r.c))) return fail('codes');
+      // one query per column: D1 caps the number of terms in a compound SELECT (found in the local D1 rehearsal)
+      for (const [t, c] of [['spots', 'own'], ['spots', 'rl'], ['votes', 'dk'], ['tags', 'dk'], ['tags', 'rl'], ['subs', 'rl'], ['contacts', 'rl']]) {
+        const vals = (await db.prepare(`SELECT ${c} AS c FROM ${t} WHERE ${c} IS NOT NULL`).all()).results;
+        if (vals.some(r => !HEX32.test(r.c))) return fail('codes', { table: t, column: c });
+      }
       const owned = await db.prepare('SELECT COUNT(*) c FROM spots WHERE own IS NOT NULL').first('c');
       if (owned < (before.withWho || 0)) return fail('owners', { want: before.withWho, have: owned });
       if (await kvGet(db, 'ident_key') !== chk) return json({ error: 'key_changed' }, 503);
