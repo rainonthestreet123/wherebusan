@@ -273,13 +273,17 @@ def main():
                        f'<div class="rows" style="margin-bottom:14px">{rows}</div>')
         aw = oliveyoung.AW[lang]
         awr = ''.join(f'<div class="row"><span class="rt"><b>{e(nm)}</b><small>{e(tag)} · {e(aw["size"])} {e(sz)}{"" if lang == "ko" else f' · <span lang="ko">{e(ko)}</span>'}</small></span>'
-                      f'<button class="lbtn" type="button" data-copyko="{e(ko)}">{e(aw["copy"])}</button></div>'
-                      for ko, sz, names in oliveyoung.AWARDS for nm, tag in [names[lang]])
+                      f'<button class="lbtn" type="button" data-copyko="{e(ko)}" data-label="{e(aw["copy"])}">{e(aw["copy"])}</button></div>'
+                      for ko, _u, names in oliveyoung.AWARDS for nm, tag, sz in [names[lang]])
         awards = (f'<div class="list"><div class="sh"><h2>{e(aw["h"])}</h2></div><p class="note" style="margin:0 0 8px">{e(aw["lead"])}</p>'
-                  f'<div class="rows guide">{awr}</div><p class="note">{e(aw["src"])}</p></div>'
-                  '<script>document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-copyko]");if(!b)return;'
-                  f'const t={json.dumps(aw["copied"], ensure_ascii=False)},o=b.textContent;'
-                  'try{await navigator.clipboard.writeText(b.dataset.copyko);b.textContent=t;setTimeout(()=>{b.textContent=o},1500)}catch(x){}});</script>')
+                  f'<div class="rows guide">{awr}</div><p class="note" id="oyAm" aria-live="polite"></p>'
+                  f'<p class="note">{e(aw["src"])} <a href="{e(oliveyoung.AWARD_URL)}" target="_blank" rel="noopener">{e(aw["l1"])}</a> · '
+                  f'<a href="{e(oliveyoung.BASIS_URL)}" target="_blank" rel="noopener">{e(aw["l2"])}</a></p></div>'
+                  '<script>(()=>{const T=' + json.dumps({"ok": aw["copied"], "no": aw["fail"]}, ensure_ascii=False) + ',m=document.getElementById("oyAm"),tm=new WeakMap();'
+                  'document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-copyko]");if(!b)return;clearTimeout(tm.get(b));'
+                  'let ok=false;try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(b.dataset.copyko);ok=true}}catch(x){}'
+                  'b.textContent=ok?T.ok:b.dataset.label;m.textContent=ok?"":T.no+": "+b.dataset.copyko;'
+                  'tm.set(b,setTimeout(()=>{b.textContent=b.dataset.label},1500))})})();</script>')
         buy = ''.join(f'<div class="row"><span class="rt"><b>{e(a)}</b><small>{e(b)}</small></span></div>' for a, b in ox['buy'])
         tax = ''.join(f'<div class="row"><span class="rt"><b>{e(a)}</b><small>{e(b)}</small></span></div>' for a, b in ox['tax'])
         seo = (f'<div class="list"><div class="sh"><h1 class="h1">{e(ox["h1"])}</h1></div><p class="lead">{e(ox["lead"])}</p></div>'
