@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><meta name="wb-build" content="24876570f0cbdae2">
+<head><meta name="wb-build" content="4963441806bcbd4b">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>/* Root "/" is English. A reader who chose or uses another language goes to that language's page before anything paints; crawlers stay. */if(location.pathname==="/"){try{var s=localStorage.getItem("wb-lang"),n=(navigator.language||"").toLowerCase(),l=s||(n.startsWith("zh")?"zh-TW":n.startsWith("ja")?"ja":n.startsWith("ko")?"ko":"en"),m={ko:"ko","zh-TW":"zh-tw",ja:"ja"};if(m[l])location.replace("/"+m[l]+"/"+location.search+location.hash)}catch(e){}}</script>
@@ -587,6 +587,7 @@ function openHello(){$("helloT").textContent="Language · 語言 · 言語 · �
 if(!chosen){$("helloOpts").innerHTML=["zh-TW","ja","en","ko"].map(k=>`<button data-lang="${k}" lang="${k}">${T[k].name}${k===lang?"<small>✓</small>":""}</button>`).join("");$("hello").classList.add("open")}
 }
 </script>
+<script>/* Dated blocks (#50): gone from the day in data-until (Korea time), even before the HTML is rebuilt. */document.querySelectorAll("[data-until]").forEach(x=>{if(Date.now()>=Date.parse(x.dataset.until+"T00:00:00+09:00"))x.remove()});</script>
 <script>/* Show the floating report button only while the facility results are on screen, not over guides, areas or the footer. */(()=>{const r=document.getElementById("res");if(!r||!("IntersectionObserver" in window))return;new IntersectionObserver(e=>document.body.classList.toggle("offres",!e[0].isIntersecting),{rootMargin:"-57px 0px -35% 0px"}).observe(r)})();</script>
 </body>
 </html>

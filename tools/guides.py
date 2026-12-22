@@ -500,6 +500,8 @@ NAMES.update(_gt.NAMES)
 AFFS.update(_gt.AFFS)
 AFF_ALT = dict(_gt.AFF_ALT)
 AFF_ALT.update(_gb.AFF_ALT)
+import winter as _wi
+AFF_ALT.update({('hotel', k): v for k, v in _wi.HOTEL_ALT.items()})
 import guides_late as _gl  # noqa: E402  late arrival
 GUIDES += _gl.GUIDES
 NAMES.update(_gl.NAMES)

@@ -6,7 +6,7 @@ Reads tools/index.src.html, tools/icons.json, toilets.json. Writes index.html,
 """
 import html, json, math, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import shopping, oliveyoung, guides, pages_extra as px
+import shopping, oliveyoung, guides, winter, pages_extra as px
 from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -221,11 +221,19 @@ def main():
                                'geo': {'@type': 'GeoCoordinates', 'latitude': r[0], 'longitude': r[1]}})
             ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': title,
                   'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': p} for i, p in enumerate(places)]}
+            wn = ''
+            if k in winter.WINTER:  # dated block (#50): hidden in the browser from `until`, audit fails after it
+                until, src, wt = winter.WINTER[k]
+                ev, when, where = wt[lang]
+                wn = (f'<div data-until="{until}"><div class="sh"><h2>{e(winter.H[lang])}</h2></div><div class="rows">'
+                      f'<a class="row" href="{e(src)}" target="_blank" rel="noopener"><span class="rt"><b>{e(ev)}</b><small>{e(when)} · {e(where)}</small></span><span class="chev"></span></a></div>'
+                      f'<p class="note">{e(winter.TOILET[lang])}</p></div>')
             seo = (f'<div class="list"><div class="sh"><h1 class="h1">{e(tx["h1"].format(a=a))}</h1></div>'
                    f'<p class="lead">{e(AIRNOTE[lang] if k == "gimhae-airport" else tx["intro"].format(a=a, n=n, m=m))}</p>'
+                   + wn +
                    f'<div class="sh"><h2>{e(tx["list"])}</h2></div><div class="rows">{"".join(rows)}</div></div>'
                    # Lodging link sits below the toilet list, never above it.
-                   + (f'<div class="list"><div class="rows">{aff_row(lang, "hotel")}</div><p class="note">{e(AFF[lang])}</p></div>' if k in HOTEL_AREAS else '')
+                   + (f'<div class="list"><div class="rows">{aff_row(lang, "hotel/" + k if k in winter.HOTEL_ALT else "hotel")}</div><p class="note">{e(AFF[lang])}</p></div>' if k in HOTEL_AREAS else '')
                    + (f'<div class="list"><div class="sh"><h2>{e(guides.SEE_H[lang])}</h2></div><nav class="rows">'
                       + ''.join(f'<a class="row" href="/{sl}/guide/{g}/"><span class="rt"><b>{e(guides.NAMES[g][lang])}</b></span><span class="chev"></span></a>' for g in guides.AREA_GUIDES.get(k, []))
                       + '</nav></div>' if guides.AREA_GUIDES.get(k) else '')
