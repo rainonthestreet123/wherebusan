@@ -143,3 +143,63 @@ TX = {
         sub='海外配送のショッピングを始めたらメールでお知らせします。', ph='メールアドレス', go='通知を受け取る', ok='登録しました！', bad='メールアドレスを確認してください。',
         src='2026年12月に確認。営業時間と即時還付は店舗によって変わることがあります。'),
 }
+
+# 2026 Olive Young Awards picks shown on the page (checked 2026-12-22).
+# Category and rank: Olive Young's official 2026 award list (AWARD_URL; cross-checked by GPT review on PR #56).
+# Selection basis: CJ Olive Young newsroom (BASIS_URL): purchase data 2025-07-01 ~ 2026-06-30, about 190 million
+# receipts incl. Olive Young Global, 38 categories (32 classic, 5 trend, 1 global), 158 products.
+# Sizes are one main product, not the award gift set. No prices, images or affiliate links.
+AWARD_URL = 'https://www.oliveyoung.co.kr/store/amusement/award.do?awardedYear=2026'
+BASIS_URL = 'https://corp.oliveyoung.com/ko/newsroom/editorial/387'
+# (korean name to copy, official product page, {lang: (display name, award, size)})
+AWARDS = [
+    ('메디힐 마데카소사이드 흔적 패드', 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004450', {
+        'ko': ('메디힐 마데카소사이드 흔적 패드', '패드 1위', '100매'),
+        'en': ('Mediheal Madecassoside Blemish Pad', 'No. 1 in pads', '100 pads'),
+        'zh-TW': ('Mediheal 積雪草舒緩去印棉片', '棉片類第 1 名', '100 片'),
+        'ja': ('メディヒール マデカソサイド ブレミッシュパッド', 'パッド部門1位', '100枚')}),
+    ('비플레인 녹두 약산성 클렌징폼', 'https://www.oliveyoung.co.kr/store/amusement/award.do?awardedYear=2026', {
+        'ko': ('비플레인 녹두 약산성 클렌징폼', '클렌징 1위', '160ml'),
+        'en': ('beplain Mung Bean pH-Balanced Cleansing Foam', 'No. 1 in cleansing', '160 ml'),
+        'zh-TW': ('beplain 綠豆弱酸性洗面乳', '洗臉類第 1 名', '160 ml'),
+        'ja': ('ビープレーン 緑豆弱酸性クレンジングフォーム', 'クレンジング部門1位', '160ml')}),
+    ('달바 화이트 트러플 퍼스트 스프레이 세럼 펩타이드', 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004341', {
+        'ko': ('달바 화이트 트러플 퍼스트 스프레이 세럼 (펩타이드)', '토너/미스트 1위', '100ml'),
+        'en': ("d'Alba White Truffle First Spray Serum (Peptide)", 'No. 1 in toners & mists', '100 ml'),
+        'zh-TW': ("d'Alba 白松露噴霧精華（Peptide）", '化妝水/噴霧類第 1 名', '100 ml'),
+        'ja': ("ダルバ ホワイトトリュフ ファーストスプレーセラム（ペプチド）", 'トナー/ミスト部門1位', '100ml')}),
+    ('토리든 솔리드인 세라마이드 립 에센스', 'https://www.oliveyoung.co.kr/store/amusement/award.do?awardedYear=2026', {
+        'ko': ('토리든 솔리드인 세라마이드 립 에센스', '립케어 1위', '11ml'),
+        'en': ('Torriden Solid-in Ceramide Lip Essence', 'No. 1 in lip care', '11 ml'),
+        'zh-TW': ('Torriden 神經醯胺護唇精華', '護唇類第 1 名', '11 ml'),
+        'ja': ('トリデン ソリッドイン セラミド リップエッセンス', 'リップケア部門1位', '11ml')}),
+    ('라네즈 립 슬리핑 마스크', 'https://www.oliveyoung.co.kr/store/amusement/award.do?awardedYear=2026', {
+        'ko': ('라네즈 립 슬리핑 마스크', '립케어 3위', '20g'),
+        'en': ('LANEIGE Lip Sleeping Mask', 'No. 3 in lip care', '20 g'),
+        'zh-TW': ('LANEIGE 睡美人晚安唇膜', '護唇類第 3 名', '20 g'),
+        'ja': ('ラネージュ リップスリーピングマスク', 'リップケア部門3位', '20g')}),
+    ('달바 워터풀 톤업 선크림 퍼플', 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004727', {
+        'ko': ('달바 워터풀 톤업 선크림 (퍼플)', '선케어 2위', '50ml'),
+        'en': ("d'Alba Waterfull Tone-up Sun Cream (Purple)", 'No. 2 in sun care', '50 ml'),
+        'zh-TW': ("d'Alba 水潤提亮防曬霜（紫色）", '防曬類第 2 名', '50 ml'),
+        'ja': ("ダルバ ウォーターフル トーンアップ サンクリーム（パープル）", 'サンケア部門2位', '50ml')}),
+]
+
+AW = {
+    'ko': dict(h='2026 올리브영 어워즈 수상템', lead='올리브영 고객 구매 데이터(국내 매장·온라인·글로벌몰)로 뽑은 올해 부문별 수상 제품 중 여행 중에 사기 좋은 것만 골랐어요. 한국인만의 순위는 아니에요. 매장에서 한글 이름을 보여주면 찾기 쉬워요. 재고는 매장마다 달라요.',
+               copy='한글 이름 복사', copied='복사됐어요', fail='복사가 안 돼요. 위 한글 이름을 보여주세요', size='본품',
+               src='부문·순위는 올리브영 공식 2026 어워즈 수상 목록 기준(2026년 12월 22일 확인). 2025년 7월~2026년 6월 구매 데이터 약 1.9억 건으로 38개 부문 158개 상품을 뽑았어요. 용량은 본품 1개 기준이고, 가격과 어워즈 한정 기획은 매장·시기마다 달라요.',
+               l1='공식 수상 목록', l2='선정 기준'),
+    'en': dict(h='2026 Olive Young Awards: picks worth finding', lead='A few of this year\'s category winners, picked from Olive Young\'s own customer purchase data (stores in Korea, online and Olive Young Global), that are easy to buy on a trip. It is not a Koreans-only ranking. Showing the Korean name in store makes them easier to find. Stock varies by store.',
+               copy='Copy Korean name', copied='Copied', fail='Could not copy. Show the Korean name above', size='Single item',
+               src='Categories and ranks are from Olive Young\'s official 2026 award list, checked 22 December 2026. The awards used about 190 million purchases from July 2025 to June 2026 to pick 158 products in 38 categories. Sizes are for one main item. Prices and award gift sets vary by store and week.',
+               l1='Official award list', l2='How winners were chosen'),
+    'zh-TW': dict(h='2026 Olive Young 年度大賞：值得找的得獎品', lead='從 Olive Young 自家顧客購買數據（韓國門市、線上與 Olive Young Global）選出的今年各類得獎品中，挑了旅行時好買的幾樣。不是只看韓國人的排名。在門市出示韓文名稱比較好找，各門市庫存不同。',
+                  copy='複製韓文名稱', copied='已複製', fail='無法複製，請出示上方的韓文名稱', size='單品',
+                  src='類別與名次依 Olive Young 官方 2026 年度大賞得獎名單（2026 年 12 月 22 日確認）。大賞以 2025 年 7 月至 2026 年 6 月約 1.9 億筆購買數據，選出 38 個類別 158 項商品。容量為單一本品，價格與得獎限定組合依門市與時期而異。',
+                  l1='官方得獎名單', l2='評選標準'),
+    'ja': dict(h='2026 オリーブヤングアワード：探す価値のある受賞アイテム', lead='オリーブヤング自身の購買データ（韓国の店舗・オンライン・Olive Young Global）で選ばれた今年の部門別受賞アイテムから、旅行中に買いやすいものを選びました。韓国人だけのランキングではありません。店頭で韓国語名を見せると探しやすいです。在庫は店舗によって異なります。',
+               copy='韓国語名をコピー', copied='コピーしました', fail='コピーできません。上の韓国語名を見せてください', size='本品',
+               src='部門・順位はオリーブヤング公式の2026アワード受賞リストより（2026年12月22日確認）。2025年7月〜2026年6月の購買データ約1.9億件から、38部門158商品を選出。容量は本品1個、価格とアワード限定セットは店舗・時期によって異なります。',
+               l1='公式受賞リスト', l2='選定基準'),
+}

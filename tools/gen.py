@@ -271,10 +271,24 @@ def main():
                 items.append({'@type': 'Store', 'name': nm, 'brand': 'Olive Young', 'address': {'@type': 'PostalAddress', 'addressLocality': 'Busan', 'addressCountry': 'KR'}})
             stores += (f'<div class="sh"><h2>{e(oliveyoung.AREA[area][lang])} <small style="font-weight:700;font-size:13px;margin-left:6px"><a style="color:var(--p);text-decoration:none" href="/{sl}/{area}/">{e(ox["toilets"])} →</a></small></h2></div>'
                        f'<div class="rows" style="margin-bottom:14px">{rows}</div>')
+        aw = oliveyoung.AW[lang]
+        awr = ''.join(f'<div class="row"><span class="rt"><b>{e(nm)}</b><small>{e(tag)} · {e(aw["size"])} {e(sz)}{"" if lang == "ko" else f' · <span lang="ko">{e(ko)}</span>'}</small></span>'
+                      f'<button class="lbtn" style="flex:none;margin-left:10px" type="button" data-copyko="{e(ko)}" data-label="{e(aw["copy"])}">{e(aw["copy"])}</button></div>'
+                      for ko, _u, names in oliveyoung.AWARDS for nm, tag, sz in [names[lang]])
+        awards = (f'<div class="list"><div class="sh"><h2>{e(aw["h"])}</h2></div><p class="note" style="margin:0 0 8px">{e(aw["lead"])}</p>'
+                  f'<div class="rows guide">{awr}</div><p class="note" id="oyAm" aria-live="polite"></p>'
+                  f'<p class="note">{e(aw["src"])} <a href="{e(oliveyoung.AWARD_URL)}" target="_blank" rel="noopener">{e(aw["l1"])}</a> · '
+                  f'<a href="{e(oliveyoung.BASIS_URL)}" target="_blank" rel="noopener">{e(aw["l2"])}</a></p></div>'
+                  '<script>(()=>{const T=' + json.dumps({"ok": aw["copied"], "no": aw["fail"]}, ensure_ascii=False) + ',m=document.getElementById("oyAm"),tm=new WeakMap();'
+                  'document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-copyko]");if(!b)return;clearTimeout(tm.get(b));'
+                  'let ok=false;try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(b.dataset.copyko);ok=true}}catch(x){}'
+                  'b.textContent=ok?T.ok:b.dataset.label;m.textContent=ok?"":T.no+": "+b.dataset.copyko;'
+                  'tm.set(b,setTimeout(()=>{b.textContent=b.dataset.label},1500))})})();</script>')
         buy = ''.join(f'<div class="row"><span class="rt"><b>{e(a)}</b><small>{e(b)}</small></span></div>' for a, b in ox['buy'])
         tax = ''.join(f'<div class="row"><span class="rt"><b>{e(a)}</b><small>{e(b)}</small></span></div>' for a, b in ox['tax'])
         seo = (f'<div class="list"><div class="sh"><h1 class="h1">{e(ox["h1"])}</h1></div><p class="lead">{e(ox["lead"])}</p></div>'
                f'<div class="list"><div class="sh"><h2>{e(ox["stores_h"])}</h2></div>{stores}</div>'
+               + awards +
                f'<div class="list"><div class="sh"><h2>{e(ox["buy_h"])}</h2></div><div class="rows guide">{buy}</div></div>'
                f'<div class="list"><div class="sh"><h2>{e(ox["tax_h"])}</h2></div><div class="rows guide">{tax}'
                f'<a class="row" href="/{sl}/shopping/"><span class="rt"><b>{e(ox["more"])}</b></span><span class="chev"></span></a></div></div>'
@@ -285,7 +299,7 @@ def main():
                f'T={json.dumps({"ok": ox["ok"], "bad": ox["bad"]}, ensure_ascii=False)};'
                'try{const r=await fetch("/api/notify",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:i.value.trim(),lang:(window.WB||{}).lang,topic:"shop"})});'
                'const m=document.getElementById("oyM");m.className=r.ok?"msg ok":"msg bad";m.textContent=r.ok?T.ok:T.bad;if(r.ok)i.value=""}catch(x){}},true);</script>' + area_links(lang))
-        ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': ox['h1'], 'inLanguage': HREFLANG[lang], 'dateModified': '2026-12-11',
+        ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': ox['h1'], 'inLanguage': HREFLANG[lang], 'dateModified': '2026-12-22',
               'about': items}
         page(f'{sl}/olive-young', lang, head(lang, ox['title'], ox['desc'], url, 'olive-young/', ld), {'lang': lang, 'doc': 1, 'path': 'olive-young/'}, seo)
         urls.append(url)
