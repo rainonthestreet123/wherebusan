@@ -1,0 +1,16 @@
+name: maint
+# Daily clean-up of short-lived abuse-limit codes, old report photos and half-written reports (functions/api/maint.js).
+on:
+  schedule:
+    - cron: '23 18 * * *'   # 03:23 KST
+  workflow_dispatch:
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call /api/maint
+        env:
+          TOKEN: ${{ secrets.MAINT_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "::notice::MAINT_TOKEN is not set yet (identifier v1 not switched on). Nothing to do."; exit 0; fi
+          curl -fsS -X POST -H "x-maint-token: $TOKEN" https://wherebusan.com/api/maint
