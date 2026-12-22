@@ -271,10 +271,20 @@ def main():
                 items.append({'@type': 'Store', 'name': nm, 'brand': 'Olive Young', 'address': {'@type': 'PostalAddress', 'addressLocality': 'Busan', 'addressCountry': 'KR'}})
             stores += (f'<div class="sh"><h2>{e(oliveyoung.AREA[area][lang])} <small style="font-weight:700;font-size:13px;margin-left:6px"><a style="color:var(--p);text-decoration:none" href="/{sl}/{area}/">{e(ox["toilets"])} →</a></small></h2></div>'
                        f'<div class="rows" style="margin-bottom:14px">{rows}</div>')
+        aw = oliveyoung.AW[lang]
+        awr = ''.join(f'<div class="row"><span class="rt"><b>{e(nm)}</b><small>{e(tag)} · {e(aw["size"])} {e(sz)}{"" if lang == "ko" else f' · <span lang="ko">{e(ko)}</span>'}</small></span>'
+                      f'<button class="tbtn" type="button" data-copyko="{e(ko)}">{e(aw["copy"])}</button></div>'
+                      for ko, sz, names in oliveyoung.AWARDS for nm, tag in [names[lang]])
+        awards = (f'<div class="list"><div class="sh"><h2>{e(aw["h"])}</h2></div><p class="note" style="margin:0 0 8px">{e(aw["lead"])}</p>'
+                  f'<div class="rows guide">{awr}</div><p class="note">{e(aw["src"])}</p></div>'
+                  '<script>document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-copyko]");if(!b)return;'
+                  f'const t={json.dumps(aw["copied"], ensure_ascii=False)},o=b.textContent;'
+                  'try{await navigator.clipboard.writeText(b.dataset.copyko);b.textContent=t;setTimeout(()=>{b.textContent=o},1500)}catch(x){}});</script>')
         buy = ''.join(f'<div class="row"><span class="rt"><b>{e(a)}</b><small>{e(b)}</small></span></div>' for a, b in ox['buy'])
         tax = ''.join(f'<div class="row"><span class="rt"><b>{e(a)}</b><small>{e(b)}</small></span></div>' for a, b in ox['tax'])
         seo = (f'<div class="list"><div class="sh"><h1 class="h1">{e(ox["h1"])}</h1></div><p class="lead">{e(ox["lead"])}</p></div>'
                f'<div class="list"><div class="sh"><h2>{e(ox["stores_h"])}</h2></div>{stores}</div>'
+               + awards +
                f'<div class="list"><div class="sh"><h2>{e(ox["buy_h"])}</h2></div><div class="rows guide">{buy}</div></div>'
                f'<div class="list"><div class="sh"><h2>{e(ox["tax_h"])}</h2></div><div class="rows guide">{tax}'
                f'<a class="row" href="/{sl}/shopping/"><span class="rt"><b>{e(ox["more"])}</b></span><span class="chev"></span></a></div></div>'
@@ -285,7 +295,7 @@ def main():
                f'T={json.dumps({"ok": ox["ok"], "bad": ox["bad"]}, ensure_ascii=False)};'
                'try{const r=await fetch("/api/notify",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:i.value.trim(),lang:(window.WB||{}).lang,topic:"shop"})});'
                'const m=document.getElementById("oyM");m.className=r.ok?"msg ok":"msg bad";m.textContent=r.ok?T.ok:T.bad;if(r.ok)i.value=""}catch(x){}},true);</script>' + area_links(lang))
-        ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': ox['h1'], 'inLanguage': HREFLANG[lang], 'dateModified': '2026-12-11',
+        ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': ox['h1'], 'inLanguage': HREFLANG[lang], 'dateModified': '2026-12-22',
               'about': items}
         page(f'{sl}/olive-young', lang, head(lang, ox['title'], ox['desc'], url, 'olive-young/', ld), {'lang': lang, 'doc': 1, 'path': 'olive-young/'}, seo)
         urls.append(url)
