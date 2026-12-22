@@ -1,15 +1,18 @@
 import { tg } from './_tg.js';
 import { TYPES, inBusan, json, ensure, sig } from './_lib.js';
-import { ident, migrating } from './_ident.js';
+import { ident } from './_ident.js';
 
 // GET /api/spots -> every visible reported spot (no photos). Read-only apart from the 90-day photo clean-up,
 // which is skipped while the identifier migration runs (the daily /api/maint job also does it).
 export async function onRequestGet({ env }) {
   try {
-    if (!await migrating(env)) await env.DB.prepare('UPDATE spots SET photo = NULL WHERE photo IS NOT NULL AND created < ?').bind(Date.now() - 90 * 864e5).run();
+    // the condition makes the clean-up a no-op if the migration starts in between (same statement, no race)
+    await env.DB.prepare("UPDATE spots SET photo = NULL WHERE photo IS NOT NULL AND created < ? AND NOT EXISTS (SELECT 1 FROM kv WHERE k = 'ident' AND v = 'migrating')").bind(Date.now() - 90 * 864e5).run();
+  } catch (e) { /* best effort; the daily /api/maint job does it too */ }
+  try {
     const { results } = await env.DB.prepare('SELECT id, type, lat, lng, created, yes, no FROM spots WHERE ok = 1 AND no < yes + 3 ORDER BY id DESC LIMIT 5000').all();
     return json(results);
-  } catch { return json([]); }
+  } catch (e) { return /no such table/.test(String(e && e.message)) ? json([]) : json({ error: 'db' }, 503); }
 }
 
 // A new spot is written hidden (ok = -9) without its owner code, then gets the code (needs the id) and moves to review
@@ -20,7 +23,8 @@ const PENDING_SCAN = 20;
 
 // POST /api/spots (multipart: type, lat, lng, photo) -> new spot, hidden until the operator approves it in Telegram
 export async function onRequestPost({ request, env, waitUntil }) {
-  const g = await ident(request, env, 'spot');
+  const now = Date.now();
+  const g = await ident(request, env, 'spot', now);
   if (g instanceof Response) return g;
   await ensure(env.DB);
   let f;
@@ -29,7 +33,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (!TYPES.includes(type)) return json({ error: 'type' }, 400);
   if (!inBusan(lat, lng)) return json({ error: 'outside' }, 400);
   if (!photo || typeof photo === 'string' || photo.size < 2000 || photo.size > 400000 || !/^image\//.test(photo.type)) return json({ error: 'photo' }, 400);
-  const now = Date.now(), since = now - 864e5;
+  const since = now - 864e5;
   // limit: 10 reports per visitor per 24 h (rows, as before). rl changes at UTC midnight, so check today's and yesterday's code.
   const n = await env.DB.prepare('SELECT COUNT(*) AS c FROM spots WHERE rl IN (?, ?) AND created > ?').bind(...g.rlBoth, since).first('c');
   if (n >= 10) return json({ error: 'limit' }, 429);

@@ -12,7 +12,9 @@ export async function maint(env, now = Date.now()) {
   const db = env.DB, st = await kvGet(db, 'ident');
   if (st === 'migrating') return json({ skipped: 'migrating' }, 409);
   const out = {};
-  const run = async (name, q, ...a) => { try { out[name] = (await db.prepare(q).bind(...a).run()).meta.changes; } catch { out[name] = null; } };
+  // every statement carries the guard, so a migration starting mid-run makes the rest no-ops
+  const G = " AND NOT EXISTS (SELECT 1 FROM kv WHERE k = 'ident' AND v = 'migrating')";
+  const run = async (name, q, ...a) => { try { out[name] = (await db.prepare(q + G).bind(...a).run()).meta.changes; } catch { out[name] = null; } };
   await run('photos', 'UPDATE spots SET photo = NULL WHERE photo IS NOT NULL AND created < ?', now - 90 * 864e5);
   if (st === 'v1') {
     const old = now - 48 * 3600e3;
@@ -24,6 +26,11 @@ export async function maint(env, now = Date.now()) {
   }
   const failed = Object.values(out).some(v => v === null);
   return json({ ident: st || 'none', ...out }, failed ? 500 : 200);
+}
+
+// GET /api/maint -> only whether identifier v1 is on (no data), so the workflow can fail loudly when the token is missing.
+export async function onRequestGet({ env }) {
+  return json({ ident: (await kvGet(env.DB, 'ident')) === 'v1' ? 'v1' : 'off' });
 }
 
 export async function onRequestPost({ request, env }) {

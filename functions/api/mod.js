@@ -40,8 +40,10 @@ export async function onRequestPost({ request, env }) {
   const c = await check(request, env, ['ok', 'no']);
   if (!c) return page('링크가 맞지 않아요.', 403);
   if (await migrating(env)) return page('점검 중이에요. 몇 분 뒤에 다시 눌러 주세요.', 503);
-  const sql = c.a === 'ok' ? 'UPDATE spots SET ok = 1 WHERE id = ? AND ok IN (0, 1, -1)' : 'UPDATE spots SET ok = -1, photo = NULL WHERE id = ? AND ok IN (0, 1, -1)';
+  // the NOT EXISTS makes the change a no-op if the migration started after the check above (same statement, no race)
+  const guard = " AND NOT EXISTS (SELECT 1 FROM kv WHERE k = 'ident' AND v = 'migrating')";
+  const sql = (c.a === 'ok' ? 'UPDATE spots SET ok = 1 WHERE id = ? AND ok IN (0, 1, -1)' : 'UPDATE spots SET ok = -1, photo = NULL WHERE id = ? AND ok IN (0, 1, -1)') + guard;
   const r = await env.DB.prepare(sql).bind(c.id).run();
-  if (!r.meta.changes) return page('없는 제보예요.', 404);
+  if (!r.meta.changes) return await migrating(env) ? page('점검 중이에요. 몇 분 뒤에 다시 눌러 주세요.', 503) : page('없는 제보예요.', 404);
   return page(c.a === 'ok' ? `제보 #${c.id} 공개했어요.` : `제보 #${c.id} 거절하고 사진을 지웠어요.`);
 }

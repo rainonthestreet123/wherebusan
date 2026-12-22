@@ -23,6 +23,7 @@ function d1() {
   const exec = (q, a) => {
     db.log.push(q);
     if (db.failOn && db.failOn.test(q)) { db.failOn = null; throw new Error('injected failure'); }
+    if (db.onQuery) db.onQuery(q);
     return s.prepare(q);
   };
   const stmt = (q, a = []) => ({
@@ -210,6 +211,48 @@ assert.equal(one(db, "SELECT v FROM kv WHERE k = 'ident'").v, 'migrating');
 db = await seeded(); env = envOf(db);
 const [x1, x2] = await Promise.all([migrate(env), migrate(env)]);
 assert.deepEqual([x1.status, x2.status].sort(), [200, 409]);
+
+// ---- 7b. GPT regression cases (PR #57 review) ----
+// A: reading the old votes fails once -> stop, original votes untouched
+db = await seeded(); env = envOf(db);
+db.failOn = /SELECT spot, who, v FROM votes/;
+await assert.rejects(migrate(env));
+assert.equal(one(db, 'SELECT COUNT(*) c FROM votes').c, 2); assert.ok(allRows(db, 'PRAGMA table_info(votes)').some(c => c.name === 'who'));
+assert.equal((await body(await migrate(env))).s, 200, 'resumes fine');
+// B: PRAGMA on an existing table fails once -> stop, never 'v1' with the old layout
+db = await seeded(); env = envOf(db);
+db.failOn = /PRAGMA table_info\(votes\)/;
+await assert.rejects(migrate(env));
+assert.notEqual(one(db, "SELECT v FROM kv WHERE k = 'ident'").v, 'v1');
+m = await body(await migrate(env)); assert.equal(m.s, 200);
+assert.ok(!allRows(db, 'PRAGMA table_info(votes)').some(c => c.name === 'who'));
+// C: resume with a different key -> refused, nothing changes; resume with the first key -> ok
+db = await seeded(); env = envOf(db);
+db.failOn = /ALTER TABLE tags_v1 RENAME/;
+await assert.rejects(migrate(env));
+const envB = envOf(db, { WB_ID_KEY: 'q'.repeat(48) });
+const stepBefore = one(db, "SELECT v FROM kv WHERE k = 'ident_step'").v, dumpBefore = JSON.stringify(allRows(db, 'SELECT * FROM votes'));
+m = await body(await migrate(envB)); assert.equal(m.s, 503); assert.equal(m.j.error, 'key_changed');
+assert.equal(one(db, "SELECT v FROM kv WHERE k = 'ident_step'").v, stepBefore); assert.equal(JSON.stringify(allRows(db, 'SELECT * FROM votes')), dumpBefore);
+assert.equal((await body(await migrate(env))).s, 200);
+await call(vote.onRequestPost, env, J('/x', IP.B, { id: 1, v: 1 })); assert.equal(yes1(), 1, 'B recognised with the original key');
+assert.equal((await call(vote.onRequestPost, envB, J('/x', IP.C, { id: 1, v: 1 }))).s, 503, 'other key cannot write after the switch');
+// D: a lock is never taken over by time; only the operator unlock clears it; a run that lost its lock can't write
+db = await seeded(); env = envOf(db);
+db.s.exec("CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)");
+db.s.prepare("INSERT INTO kv (k, v) VALUES ('ident_lock', 'someone-else')").run();
+assert.equal((await body(await migrate(env, Date.now() + 3600e3))).s, 409, 'old lock still blocks an hour later');
+assert.equal((await body(await migrate(env, Date.now(), { unlock: true }))).s, 200);
+db.onQuery = q => { if (/SELECT spot, who, v FROM votes/.test(q)) { db.onQuery = null; db.s.prepare("UPDATE kv SET v = 'other-run' WHERE k = 'ident_lock'").run(); } };
+await assert.rejects(migrate(env), /CHECK/);
+assert.equal(one(db, 'SELECT COUNT(*) c FROM votes').c, 2); assert.ok(allRows(db, 'PRAGMA table_info(votes)').some(c => c.name === 'who'), 'fenced: no change after losing the lock');
+assert.equal(one(db, "SELECT v FROM kv WHERE k = 'ident_lock'").v, 'other-run', 'did not delete the other run\'s lock');
+// E: GET spots reports a real DB error as an error, an absent table as empty
+{
+  const bad = { DB: { prepare: () => ({ bind: () => ({ run: async () => { throw new Error('disk I/O error'); } }), all: async () => { throw new Error('disk I/O error'); } }) } };
+  assert.equal((await spots.onRequestGet({ env: bad })).status, 503);
+  const fresh = d1(); assert.deepEqual(await (await spots.onRequestGet({ env: { DB: fresh } })).json(), []);
+}
 
 // ---- 8. empty database ----
 db = d1(); env = envOf(db);

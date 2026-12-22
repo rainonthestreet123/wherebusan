@@ -12,7 +12,7 @@ export async function onRequestGet({ request, env }) {
   if (!ps.length) return json({});
   const q = `SELECT pid, k, SUM(CASE WHEN v>0 THEN 1 ELSE 0 END) y, SUM(CASE WHEN v=0 THEN 1 ELSE 0 END) n, SUM(v) s, COUNT(*) c FROM tags WHERE pid IN (${ps.map(() => '?').join(',')}) GROUP BY pid, k`;
   let results;
-  try { ({ results } = await env.DB.prepare(q).bind(...ps).all()); } catch { return json({}); }
+  try { ({ results } = await env.DB.prepare(q).bind(...ps).all()); } catch (e) { return /no such table/.test(String(e && e.message)) ? json({}) : json({ error: 'db' }, 503); }
   const out = {};
   for (const r of results) {
     const o = (out[r.pid] ||= {});
@@ -23,13 +23,14 @@ export async function onRequestGet({ request, env }) {
 
 // POST /api/tags { p, paper?, bidet?, sep?, clean? }
 export async function onRequestPost({ request, env }) {
-  const g = await ident(request, env, 'tag');
+  const now = Date.now();
+  const g = await ident(request, env, 'tag', now);
   if (g instanceof Response) return g;
   await ensure(env.DB);
   let b;
   try { b = await request.json(); } catch { return json({ error: 'bad_json' }, 400); }
   if (!PID.test(b.p || '')) return json({ error: 'pid' }, 400);
-  const now = Date.now(), since = now - 864e5, dk = await g.dk('tag', b.p);
+  const since = now - 864e5, dk = await g.dk('tag', b.p);
   // limit: 80 answers (rows) per visitor in 24 h, as before; changing an answer rewrites the same row
   const used = await env.DB.prepare('SELECT COUNT(*) c FROM tags WHERE rl IN (?, ?) AND ts > ?').bind(...g.rlBoth, since).first();
   if (used.c >= 80) return json({ error: 'limit' }, 429);

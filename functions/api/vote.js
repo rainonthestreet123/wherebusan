@@ -3,7 +3,7 @@ import { ident } from './_ident.js';
 
 // POST /api/vote {id, v: 1 | -1} -> one vote per visitor per spot; reporters can't vote on their own spot
 export async function onRequestPost({ request, env }) {
-  const g = await ident(request, env, 'vote');
+  const g = await ident(request, env, 'vote', Date.now());
   if (g instanceof Response) return g;
   await ensure(env.DB);
   let b;
