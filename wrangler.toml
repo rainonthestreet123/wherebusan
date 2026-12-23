@@ -6,3 +6,11 @@ compatibility_date = "2026-12-01"
 binding = "DB"
 database_name = "wherebusan"
 database_id = "2a849d9a-54f8-452e-8551-4968c2cfa94a"
+
+# Preview deployments (every non-main branch) get the throwaway test database, never production.
+# Each branch's own wrangler.toml decides, so branches cut before this change still bind production until rebased.
+[env.preview]
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "wb-rehearsal"
+database_id = "e08c8848-5ec6-4089-a27d-fe28245a7ac0"
