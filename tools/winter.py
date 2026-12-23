@@ -1,7 +1,7 @@
 """Winter light festivals on the Gwangalli, Haeundae and Nampo area pages (issue #50, Muse 12/22).
 
-Facts checked 2026-12-22 on official pages only (Visit Busan / Busan city calendar). No countdown times or last trains:
-those are not confirmed yet. Each block carries its own end date: pages hide it in the browser from that day on
+Facts checked 2026-12-22 on official pages only (Visit Busan / Busan city calendar). Countdown Busan added from its official site on
+2026-12-23 (EXTRA). No last trains or road closures: those are not confirmed. Each block carries its own end date: pages hide it in the browser from that day on
 (script in index.src.html), and tools/audit.py fails once the date has passed so the block is removed from the HTML.
 """
 
@@ -22,6 +22,17 @@ WINTER = {
      'zh-TW': ('光復路冬季燈光樹節', '至 2027/1/31 · 每天 17:30–22:30 · 免費', '光復路及周邊街道'),
      'ja': ('光復路冬の光ツリー祭り', '2027年1月31日まで · 毎日17:30〜22:30 · 無料', '光復路とその周辺'),
      'ko': ('광복로 겨울빛 트리축제', '2027년 1월 31일까지 · 매일 17:30~22:30 · 무료', '광복로·광복중앙로 일원')}),
+}
+
+# Extra dated rows inside an area's block (#50, Muse 12/23). Same end date as the block it sits in.
+# Countdown Busan: checked 2026-12-23 on https://www.countdownbusan.co.kr/ (organizer KNN). Drone count, road closures and
+# last trains are not on the official page, so they are not written here.
+EXTRA = {
+  'gwangalli': [('https://www.countdownbusan.co.kr/', {
+     'en': ("Countdown Busan (New Year's Eve)", 'Dec 31, 22:00–00:20 · countdown 23:50, drone & multimedia show 00:00', 'Gwangalli Beach · entry from 19:00 (first 1,200) · times may change'),
+     'zh-TW': ('釜山跨年倒數（除夕）', '12/31 22:00–00:20 · 23:50 倒數、00:00 無人機與多媒體秀', '廣安里海灘 · 19:00 起入場（先到 1,200 人）· 時間可能變動'),
+     'ja': ('カウントダウン釜山（大みそか）', '12月31日 22:00〜0:20 · 23:50 カウントダウン、0:00 ドローン・マルチメディアショー', '広安里ビーチ · 19:00から入場（先着1,200人）· 時間は変更の場合あり'),
+     'ko': ('카운트다운 부산 (12월 31일)', '12월 31일 22:00~00:20 · 23:50 카운트다운, 00:00 드론·멀티미디어쇼', '광안리 해수욕장 · 19:00부터 입장 (선착순 1,200명) · 시간 변동 가능')})],
 }
 
 H = {'en': 'On now: winter lights', 'zh-TW': '正在舉辦：冬季燈飾', 'ja': '開催中：冬のイルミネーション', 'ko': '지금 열리는 겨울 빛축제'}
