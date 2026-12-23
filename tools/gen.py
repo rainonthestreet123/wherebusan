@@ -222,14 +222,11 @@ def main():
             ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': title,
                   'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': p} for i, p in enumerate(places)]}
             wn = ''
-            if k in winter.WINTER:  # dated block (#50): hidden in the browser from `until`, audit fails after it
-                until, src, wt = winter.WINTER[k]
-                ev, when, where = wt[lang]
-                wn = (f'<div data-until="{until}"><div class="sh"><h2>{e(winter.H[lang])}</h2></div><div class="rows">'
-                      f'<a class="row" href="{e(src)}" target="_blank" rel="noopener"><span class="rt"><b>{e(ev)}</b><small>{e(when)} · {e(where)}</small></span><span class="chev"></span></a>'
-                      + ''.join(f'<a class="row" href="{e(xs)}" target="_blank" rel="noopener"><span class="rt"><b>{e(xt[lang][0])}</b><small>{e(xt[lang][1])} · {e(xt[lang][2])}</small></span><span class="chev"></span></a>'
-                                for xs, xt in winter.EXTRA.get(k, []))
-                      + f'</div><p class="note">{e(winter.TOILET[lang])}</p></div>')
+            if k in winter.WINTER:  # dated rows (#50): each hidden in the browser from its `until`, audit fails 3 days later
+                wrows = winter.WINTER[k]
+                rr = ''.join(f'<a class="row" data-until="{u}" href="{e(src)}" target="_blank" rel="noopener"><span class="rt"><b>{e(wt[lang][0])}</b><small>{e(wt[lang][1])} · {e(wt[lang][2])}</small></span><span class="chev"></span></a>' for u, src, wt in wrows)
+                wn = (f'<div data-until="{max(u for u, _, _ in wrows)}"><div class="sh"><h2>{e(winter.H[lang])}</h2></div><div class="rows">{rr}</div>'
+                      f'<p class="note">{e(winter.TOILET[lang])}</p></div>')
             seo = (f'<div class="list"><div class="sh"><h1 class="h1">{e(tx["h1"].format(a=a))}</h1></div>'
                    f'<p class="lead">{e(AIRNOTE[lang] if k == "gimhae-airport" else tx["intro"].format(a=a, n=n, m=m))}</p>'
                    + wn +

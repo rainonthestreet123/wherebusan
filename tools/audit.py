@@ -101,15 +101,15 @@ for s in site:
     if not (34.85 < s[0] < 35.45 and 128.7 < s[1] < 129.35):
         errors.append(f'coord outside Busan: {s[2]} ({s[0]},{s[1]})')
 
-# 5b. Dated blocks (#50): once the Korea-time end date is reached the block must be taken out of the HTML, not only hidden.
+# 5b. Dated rows (#50): hidden in the browser at their Korea-time end; 3 days later they must be out of the HTML too.
 import datetime as _dt
-_today = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=9)).date().isoformat()
+_today = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=9)).date()
 for p in ROOT.rglob('index.html'):
     if '.git' in p.parts or 'tools' in p.parts:
         continue
-    for until in re.findall(r'data-until="(\d{4}-\d\d-\d\d)"', p.read_text(encoding='utf-8', errors='ignore')):
-        if until <= _today:
-            errors.append(f'{p.relative_to(ROOT)}: dated block ended {until}, remove it (tools/winter.py)')
+    for until in set(re.findall(r'data-until="(\d{4}-\d\d-\d\d)', p.read_text(encoding='utf-8', errors='ignore'))):
+        if _dt.date.fromisoformat(until) + _dt.timedelta(days=3) <= _today:
+            errors.append(f'{p.relative_to(ROOT)}: dated row ended {until}, remove it from tools/winter.py')
 
 # 6. Internal links and sitemap targets exist.
 for p in ROOT.rglob('*.html'):
