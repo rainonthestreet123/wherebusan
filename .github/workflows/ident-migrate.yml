@@ -1,0 +1,20 @@
+name: ident-migrate
+# One-off switch to identifier v1 (PR #57), started by hand after the deploy. The token stays in GitHub secrets,
+# so nobody pastes it into a browser or a chat. Safe to run again: a finished switch answers 409 "done",
+# a half-finished one resumes from the step it stopped at.
+on:
+  workflow_dispatch:
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: POST /api/ident-migrate
+        env:
+          TOKEN: ${{ secrets.MIGRATE_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "::error::MIGRATE_TOKEN secret is not set"; exit 1; fi
+          code=$(curl -sS -o out.json -w '%{http_code}' -X POST -H "x-migrate-token: $TOKEN" https://wherebusan.com/api/ident-migrate)
+          cat out.json; echo; echo "HTTP $code"
+          if [ "$code" = 409 ] && grep -q '"done"' out.json; then echo "::notice::Already switched."; exit 0; fi
+          [ "$code" = 200 ] || exit 1
+          curl -fsS https://wherebusan.com/api/maint
