@@ -23,6 +23,10 @@ S_CRT_AP = ('Creatrip estimate: taxi to Nampo (2026-07)', 'https://creatrip.com/
 S_UBER = ('Uber: a taxi usually holds 2–3 suitcases', 'https://www.uber.com/global/en/r/airports/pus/taxi')
 S_RDT = ('r/KoreaTravelHelp: three large suitcases may not fit a normal taxi', 'https://www.reddit.com/r/KoreaTravelHelp/comments/1j5liwr/getting_from_busan_to_incheon')
 S_CT = ('VisitKorea: CATCHTABLE GLOBAL', 'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1590988')
+S_CT_IOS = ('App Store: CATCHTABLE: Book Restaurants (WAD corp), checked 2026-12-24', 'https://apps.apple.com/app/id1639046576')
+S_RAD = ('Radical Storage: Busan storage spots, from ₩5,100/day (checked 2026-12-24)', 'https://radicalstorage.com/storage-list/busan')
+URL_CT_IOS = 'https://apps.apple.com/app/id1639046576'
+URL_CT_AND = 'https://play.google.com/store/apps/details?id=kr.co.catchtable.global.catchtable_global'  # Play link as given by VisitKorea
 
 LINK = {'en': 'Guides for getting around Busan', 'zh-TW': '釜山旅遊實用攻略', 'ja': '釜山旅行お役立ちガイド', 'ko': '부산 여행 실용 가이드'}
 UPD = {'en': 'Checked December 2026. Rules and prices change, so check the sign on site.',
@@ -133,7 +137,7 @@ GUIDES = [
               ('길에서 잡기', '부산은 길에서 택시를 잡을 수 있어요. 목적지 한글 이름이나 주소를 폰으로 보여주세요.'),
               ('내릴 때 결제', '도착하면 택시 안 카드 단말기로 결제해요. 통행료는 미터 요금에 더해져요.')])])}},
   # ------------------------------------------------------------------ luggage
-  {'slug': 'luggage-storage', 'area': 'busan-station', 'src': [S_LUG], 'aff': ['storage', 'hotel'], 'tx': {
+  {'slug': 'luggage-storage', 'area': 'busan-station', 'mod': '2026-12-24', 'src': [S_LUG, S_RAD], 'aff': ['storage', 'hotel'], 'tx': {
     'en': dict(
       title='Luggage storage in Busan (2026): Busan Station, Gimhae Airport, metro lockers and prices — Wherebusan',
       desc='Where to leave your bags in Busan: Zim Carry at Busan Station and Gimhae Airport, metro station lockers from ₩2,000, and other storage spots.',
@@ -245,7 +249,17 @@ GUIDES = [
               ('전통시장', '현금만 받는 가게가 아직 많아요.'),
               ('교통카드 충전', '티머니·캐시비·이즐 실물 카드는 현금으로 충전해요.')])])}},
   # ------------------------------------------------------------------ reservations
-  {'slug': 'restaurant-reservation', 'area': 'seomyeon', 'src': [S_CT], 'tx': {
+  {'slug': 'restaurant-reservation', 'area': 'seomyeon', 'mod': '2026-12-24', 'src': [S_CT, S_CT_IOS],
+   # Official app store links (not affiliate). Which app: the global one, not the Korean-only listing 캐치테이블 (id1485193566).
+   'ext': [(URL_CT_IOS, {'en': ('Get CATCHTABLE GLOBAL (App Store)', 'iPhone: "CATCHTABLE: Book Restaurants" by WAD corp. Not the Korean app called 캐치테이블.'),
+                         'zh-TW': ('下載 CATCHTABLE GLOBAL（App Store）', 'iPhone：WAD corp 的「CATCHTABLE: Book Restaurants」。不是名為「캐치테이블」的韓文版 App。'),
+                         'ja': ('CATCHTABLE GLOBAL を入れる（App Store）', 'iPhone：WAD corp の「CATCHTABLE: Book Restaurants」。「캐치테이블」という韓国語版アプリとは別です。'),
+                         'ko': ('캐치테이블 글로벌 받기 (App Store)', '아이폰: WAD corp의 "CATCHTABLE: Book Restaurants". 한국어 앱 "캐치테이블"과는 다른 앱이에요.')}),
+           (URL_CT_AND, {'en': ('Get CATCHTABLE GLOBAL (Google Play)', 'Android: the global app, as linked by VisitKorea.'),
+                         'zh-TW': ('下載 CATCHTABLE GLOBAL（Google Play）', 'Android：韓國觀光公社 VisitKorea 介紹的國際版 App。'),
+                         'ja': ('CATCHTABLE GLOBAL を入れる（Google Play）', 'Android：VisitKorea が案内しているグローバル版アプリ。'),
+                         'ko': ('캐치테이블 글로벌 받기 (Google Play)', '안드로이드: VisitKorea가 안내하는 글로벌 앱이에요.')})],
+   'tx': {
     'en': dict(
       title='Booking Busan restaurants without a Korean phone number (2026): CATCHTABLE GLOBAL — Wherebusan',
       desc='How tourists book restaurants and join waitlists in Busan without a Korean number: CATCHTABLE GLOBAL sign-up, foreign card deposits, remote waitlists.',
@@ -438,10 +452,10 @@ AFFS = {
      'ja': ('空港送迎（Klook）', 'ドライバーが到着ロビーで出迎え、ホテルまで送ってくれます。荷物が多いときや遅い便に便利です。'),
      'ko': ('공항 픽업 (Klook)', '기사가 입국장에서 기다렸다가 호텔까지 데려다줘요. 짐이 많거나 늦은 비행기일 때 편해요.')}),
   'storage': ('https://radicalstorage.tpx.lt/nn2f1WvT', {
-     'en': ('Book a storage spot online (Radical Storage)', 'Shops and hotels around Busan that keep bags by the day. Book ahead when lockers are full.'),
-     'zh-TW': ('線上預約寄放點（Radical Storage）', '釜山各地按天寄放行李的商店與飯店。置物櫃滿了可以先預約。'),
-     'ja': ('預け先をネットで予約（Radical Storage）', '釜山各地のお店やホテルで1日単位で荷物を預かってくれます。ロッカーが満杯のときに。'),
-     'ko': ('보관 장소 온라인 예약 (Radical Storage)', '부산 곳곳의 가게·호텔이 하루 단위로 짐을 맡아줘요. 보관함이 꽉 찼을 때 미리 예약하세요.')}),
+     'en': ('Book a storage spot online (Radical Storage)', 'Shops and hotels around Busan that keep bags by the day. Listed from ₩5,100 a day (checked 2026-12-24); check the total at checkout before you pay.'),
+     'zh-TW': ('線上預約寄放點（Radical Storage）', '釜山各地按天寄放行李的商店與飯店。網站標示每天 5,100 韓元起（2026-12-24 確認），付款前請確認結帳總額。'),
+     'ja': ('預け先をネットで予約（Radical Storage）', '釜山各地のお店やホテルで1日単位で荷物を預かってくれます。サイト表示は1日5,100ウォンから（2026-12-24確認）。支払い前に合計額を確認してください。'),
+     'ko': ('보관 장소 온라인 예약 (Radical Storage)', '부산 곳곳의 가게·호텔이 하루 단위로 짐을 맡아줘요. 사이트 표시 하루 5,100원부터(2026-12-24 확인), 결제 전에 총액을 확인하세요.')}),
   'esim': ('https://airalo.tpx.lt/AEWnvfuB', {
      'en': ('Data before you land (Airalo eSIM)', 'Taxi apps, maps and translation need data. Unlimited or fixed-GB South Korea plans install before you fly; check when the days start.'),
      'zh-TW': ('落地前先準備網路（Airalo eSIM）', '叫車 App、地圖、翻譯都需要網路。韓國吃到飽或流量方案都能出發前先裝好，請先確認天數何時開始算。'),

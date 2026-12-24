@@ -427,6 +427,10 @@ def main():
             extra = ''
             if g.get('pass') and 'pass_at' not in g:
                 extra += pass_row(lang)
+            for u, ex in g.get('ext', []):  # official, non-affiliate outbound links (e.g. app store pages)
+                n, d = ex[lang]
+                extra += (f'<a class="row" href="{e(u)}" target="_blank" rel="noopener"><span class="rt"><b>{e(n)}</b>'
+                          f'<small>{e(d)}</small></span><span class="chev"></span></a>')
             for k in g.get('aff', []):
                 extra += aff_row(lang, k)
             for sg in g.get('see', []):
