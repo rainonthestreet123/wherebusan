@@ -1,4 +1,5 @@
-import { ensure, sig } from './_lib.js';
+import { sig } from './_lib.js';
+import { migrating } from './_ident.js';
 // Operator review from the Telegram alert. The alert carries only a signed "view" link: the photo and the location are
 // shown here, straight from D1, so they never leave Cloudflare. GET never changes anything (link previews or prefetch
 // can't act); the buttons POST the signed ok/no links. Every link needs a signature only the operator's alert carries.
@@ -22,8 +23,8 @@ function img(photo) {
 export async function onRequestGet({ request, env }) {
   const c = await check(request, env, ['view', 'ok', 'no']);
   if (!c) return page('링크가 맞지 않아요.', 403);
-  await ensure(env.DB);
-  const r = await env.DB.prepare('SELECT type, lat, lng, photo, ok FROM spots WHERE id = ?').bind(c.id).first();
+  // ok = -9: still being written (or failed half-way) -> not reviewable
+  const r = await env.DB.prepare('SELECT type, lat, lng, photo, ok FROM spots WHERE id = ? AND ok IN (0, 1, -1)').bind(c.id).first();
   if (!r) return page('없는 제보예요.', 404);
   const base = `?id=${c.id}&a=`;
   const btn = async a => `<form method="post" action="${base}${a}&s=${await sig(env, c.id, a)}" style="display:inline-block;margin:0 8px 8px 0"><button style="font:inherit;padding:12px 20px">${a === 'ok' ? '✅ 지도에 공개' : '❌ 거절 (사진도 삭제)'}</button></form>`;
@@ -38,9 +39,11 @@ export async function onRequestGet({ request, env }) {
 export async function onRequestPost({ request, env }) {
   const c = await check(request, env, ['ok', 'no']);
   if (!c) return page('링크가 맞지 않아요.', 403);
-  await ensure(env.DB);
-  const sql = c.a === 'ok' ? 'UPDATE spots SET ok = 1 WHERE id = ?' : 'UPDATE spots SET ok = -1, photo = NULL WHERE id = ?';
+  if (await migrating(env)) return page('점검 중이에요. 몇 분 뒤에 다시 눌러 주세요.', 503);
+  // the NOT EXISTS makes the change a no-op if the migration started after the check above (same statement, no race)
+  const guard = " AND NOT EXISTS (SELECT 1 FROM kv WHERE k = 'ident' AND v = 'migrating')";
+  const sql = (c.a === 'ok' ? 'UPDATE spots SET ok = 1 WHERE id = ? AND ok IN (0, 1, -1)' : 'UPDATE spots SET ok = -1, photo = NULL WHERE id = ? AND ok IN (0, 1, -1)') + guard;
   const r = await env.DB.prepare(sql).bind(c.id).run();
-  if (!r.meta.changes) return page('없는 제보예요.', 404);
+  if (!r.meta.changes) return await migrating(env) ? page('점검 중이에요. 몇 분 뒤에 다시 눌러 주세요.', 503) : page('없는 제보예요.', 404);
   return page(c.a === 'ok' ? `제보 #${c.id} 공개했어요.` : `제보 #${c.id} 거절하고 사진을 지웠어요.`);
 }

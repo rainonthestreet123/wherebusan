@@ -77,8 +77,8 @@ export async function onRequestGet({ env }) {
   const rates = await one("SELECT COUNT(*) c FROM tags WHERE k <> 'heart' AND ts >= ?", since);
   const subs = await one('SELECT COUNT(*) c FROM subs WHERE ts >= ?', since);
   const subsAll = await one('SELECT COUNT(*) c FROM subs');
-  const spW = await one('SELECT COUNT(*) c FROM spots WHERE created >= ?', since);
-  const spAll = await one('SELECT COUNT(*) c FROM spots');
+  const spW = await one('SELECT COUNT(*) c FROM spots WHERE ok <> -9 AND created >= ?', since);
+  const spAll = await one('SELECT COUNT(*) c FROM spots WHERE ok <> -9');
   const spWait = await one('SELECT COUNT(*) c FROM spots WHERE ok = 0');
   const spHid = await one('SELECT COUNT(*) c FROM spots WHERE ok = -1 OR no >= yes + 3');
   const votes = await one('SELECT COUNT(*) c FROM votes');

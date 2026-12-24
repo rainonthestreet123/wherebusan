@@ -17,4 +17,4 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - name: Weekly report tests
-        run: node tools/test_report.mjs && node --no-warnings tools/test_report_d1.mjs && node tools/test_ref.mjs && node tools/test_passcalc.mjs && node tools/test_rate.mjs && node tools/test_oycopy.mjs && python3 tools/test_indexnow.py
+        run: node tools/test_report.mjs && node --no-warnings tools/test_report_d1.mjs && node tools/test_ref.mjs && node tools/test_passcalc.mjs && node tools/test_rate.mjs && node tools/test_oycopy.mjs && node --no-warnings tools/test_ident.mjs && python3 tools/test_indexnow.py

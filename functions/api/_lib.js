@@ -2,21 +2,20 @@
 export const TYPES = ['toilet', 'bin', 'food'];
 export const inBusan = (la, lo) => la > 34.85 && la < 35.45 && lo > 128.7 && lo < 129.35;
 export const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
-export async function who(req) {
-  const ip = req.headers.get('cf-connecting-ip') || '0';
-  const day = new Date().toISOString().slice(0, 10);
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip + '|wherebusan'));
-  const h = [...new Uint8Array(buf)].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
-  return { h, day };
-}
+// Tables in the identifier v1 layout (see _ident.js). Only called by writes that already passed ident(), i.e. after
+// the migration, so it never meets the old layout. CREATE IF NOT EXISTS keeps it a no-op on a migrated database.
+export const SCHEMA = [
+  'CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)',
+  'CREATE TABLE IF NOT EXISTS spots (id INTEGER PRIMARY KEY AUTOINCREMENT, type TEXT NOT NULL, lat REAL NOT NULL, lng REAL NOT NULL, photo BLOB, created INTEGER NOT NULL, yes INTEGER NOT NULL DEFAULT 0, no INTEGER NOT NULL DEFAULT 0, ok INTEGER NOT NULL DEFAULT 1, own TEXT, rl TEXT)',
+  'CREATE INDEX IF NOT EXISTS spots_rl ON spots (rl, created)',
+  'CREATE TABLE IF NOT EXISTS votes (spot INTEGER NOT NULL, dk TEXT NOT NULL, v INTEGER NOT NULL, PRIMARY KEY (spot, dk))',
+  'CREATE TABLE IF NOT EXISTS tags (pid TEXT NOT NULL, dk TEXT NOT NULL, k TEXT NOT NULL, v INTEGER NOT NULL, ts INTEGER NOT NULL, rl TEXT, PRIMARY KEY (pid, dk, k))',
+  'CREATE INDEX IF NOT EXISTS tags_rl ON tags (rl, ts)',
+  'CREATE TABLE IF NOT EXISTS subs (email TEXT NOT NULL, topic TEXT NOT NULL, lang TEXT, ts INTEGER NOT NULL, rl TEXT, PRIMARY KEY (email, topic))',
+  'CREATE TABLE IF NOT EXISTS contacts (id INTEGER PRIMARY KEY AUTOINCREMENT, msg TEXT NOT NULL, reply TEXT, lang TEXT, page TEXT, created INTEGER NOT NULL, rl TEXT)',
+];
 export async function ensure(db) {
-  await db.batch([
-    db.prepare('CREATE TABLE IF NOT EXISTS spots (id INTEGER PRIMARY KEY AUTOINCREMENT, type TEXT NOT NULL, lat REAL NOT NULL, lng REAL NOT NULL, photo BLOB, who TEXT, created INTEGER NOT NULL, yes INTEGER NOT NULL DEFAULT 0, no INTEGER NOT NULL DEFAULT 0)'),
-    db.prepare('CREATE TABLE IF NOT EXISTS votes (spot INTEGER NOT NULL, who TEXT NOT NULL, v INTEGER NOT NULL, PRIMARY KEY (spot, who))'),
-    db.prepare('CREATE INDEX IF NOT EXISTS spots_who ON spots (who, created)'),
-  ]);
-  // ok: 0 = waiting for the operator, 1 = shown, -1 = rejected. Rows from before review existed were already public, so they default to 1.
-  try { await db.prepare('ALTER TABLE spots ADD COLUMN ok INTEGER NOT NULL DEFAULT 1').run(); } catch (e) { /* column exists */ }
+  await db.batch(SCHEMA.map(q => db.prepare(q)));
 }
 // Signed approve/reject links for the operator's Telegram alert. Key = the bot token (a secret only the server has).
 export async function sig(env, id, a) {

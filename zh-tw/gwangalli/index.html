@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
-<head><meta name="wb-build" content="6c5c814315eade88">
+<head><meta name="wb-build" content="116590ce7158d8bb">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>/* Root "/" is English. A reader who chose or uses another language goes to that language's page before anything paints; crawlers stay. */if(location.pathname==="/"){try{var s=localStorage.getItem("wb-lang"),n=(navigator.language||"").toLowerCase(),l=s||(n.startsWith("zh")?"zh-TW":n.startsWith("ja")?"ja":n.startsWith("ko")?"ko":"en"),m={ko:"ko","zh-TW":"zh-tw",ja:"ja"};if(m[l])location.replace("/"+m[l]+"/"+location.search+location.hash)}catch(e){}}</script>
@@ -569,7 +569,7 @@ function locate(){
     if(c[0]<34.85||c[0]>35.45||c[1]<128.7||c[1]>129.35){spot="seomyeon";me=null;toast(t().outside)}else me=c;render()},
    ()=>{if(spot==="gps"){spot="seomyeon";toast(t().gpsFail);render()}},{enableHighAccuracy:true,timeout:9000,maximumAge:60000});
 }
-function vote(id,v){if(!/^r\d+$/.test(id))return;fetch("/api/vote",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:+id.slice(1),v})}).catch(()=>{})}
+function vote(id,v){if(!/^r\d+$/.test(id))return;const no=()=>{if(!toast.undo)toast(t().failR)};fetch("/api/vote",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:+id.slice(1),v})}).then(r=>{if(!r.ok)no()}).catch(no)}
 function loadRep(){fetch("/api/spots").then(r=>r.ok?r.json():[]).then(d=>{if(Array.isArray(d)){REP=d;render()}}).catch(()=>{})}
 function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1024/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),"image/jpeg",.7)};im.onerror=no;im.src=u})}
 async function sendReport(type,pos,m){const tt=t();$("repGo").disabled=true;
