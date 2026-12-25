@@ -63,7 +63,7 @@ HOTEL_ALT = {
 }
 
 # Gwangalli only (#50, Muse 12/24): a row to the luggage guide for people heading to the countdown with bags.
-# Internal link, no affiliate; it sits inside the dated block, so it goes away with it.
+# Internal link, no affiliate; it ends with the countdown row (same data-until), not with the whole block.
 LUGGAGE = {'en': 'Going to the countdown with bags? Store them first',
            'zh-TW': '帶著行李去跨年？先寄放再去',
            'ja': '荷物を持ってカウントダウンへ？先に預けて身軽に',
