@@ -225,6 +225,8 @@ def main():
             if k in winter.WINTER:  # dated rows (#50): each hidden in the browser from its `until`, audit fails 3 days later
                 wrows = winter.WINTER[k]
                 rr = ''.join(f'<a class="row" data-until="{u}" href="{e(src)}" target="_blank" rel="noopener"><span class="rt"><b>{e(wt[lang][0])}</b><small>{e(wt[lang][1])} · {e(wt[lang][2])}</small></span><span class="chev"></span></a>' for u, src, wt in wrows)
+                if k == 'gwangalli':
+                    rr += f'<a class="row" data-until="{wrows[0][0]}" href="/{SLUG[lang]}/guide/luggage-storage/"><span class="rt"><b>{e(guides.NAMES["luggage-storage"][lang])}</b><small>{e(winter.LUGGAGE[lang])}</small></span><span class="chev"></span></a>'
                 wn = (f'<div data-until="{max(u for u, _, _ in wrows)}"><div class="sh"><h2>{e(winter.H[lang])}</h2></div><div class="rows">{rr}</div>'
                       f'<p class="note">{e(winter.TOILET[lang])}</p></div>')
             seo = (f'<div class="list"><div class="sh"><h1 class="h1">{e(tx["h1"].format(a=a))}</h1></div>'

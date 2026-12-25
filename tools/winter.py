@@ -61,3 +61,10 @@ HOTEL_ALT = {
      'ja': ('南浦周辺の宿を探す（Klook）', '料金で釜山のホテルを比べ、南浦・中区エリアを選べば光復路やチャガルチまで歩けます。'),
      'ko': ('남포 근처 숙소 찾기 (Klook)', '가격으로 부산 호텔을 비교하고 남포·중구를 고르면 광복로·자갈치까지 걸어갈 수 있어요.')},
 }
+
+# Gwangalli only (#50, Muse 12/24): a row to the luggage guide for people heading to the countdown with bags.
+# Internal link, no affiliate; it ends with the countdown row (same data-until), not with the whole block.
+LUGGAGE = {'en': 'Going to the countdown with bags? Store them first',
+           'zh-TW': '帶著行李去跨年？先寄放再去',
+           'ja': '荷物を持ってカウントダウンへ？先に預けて身軽に',
+           'ko': '짐 들고 카운트다운 가세요? 먼저 맡기고 가요'}
