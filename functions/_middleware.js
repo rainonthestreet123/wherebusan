@@ -1,7 +1,7 @@
 // Counts page views (no cookies, no IP stored): day x path x country, in D1. Assets are skipped; non-human hits are tallied under 'bot:' only.
-const BOT = /bot|crawl|spider|slurp|preview|lighthouse|headless|curl|wget|python|monitor|scan|fetch|http|java|go-|axios|node|okhttp|scrapy|phantom|selenium|puppeteer|playwright/i;
+export const BOT = /bot|crawl|spider|slurp|preview|lighthouse|headless|curl|wget|python|monitor|scan|fetch|http|java|go-|axios|node|okhttp|scrapy|phantom|selenium|puppeteer|playwright/i;
 // Datacenter / cloud networks: real tourists don't browse from these.
-const DC = /amazon|aws|google|microsoft|azure|digitalocean|ovh|hetzner|linode|akamai|vultr|oracle|alibaba|tencent|contabo|leaseweb|m247|choopa|cloudflare|datacamp|hostinger|scaleway|ionos|colocrossing|psychz|quadranet|servers|hosting|data ?center|vps/i;
+export const DC = /amazon|aws|google|microsoft|azure|digitalocean|ovh|hetzner|linode|akamai|vultr|oracle|alibaba|tencent|contabo|leaseweb|m247|choopa|cloudflare|datacamp|hostinger|scaleway|ionos|colocrossing|psychz|quadranet|servers|hosting|data ?center|vps/i;
 // A real browser navigation sends these; most scripts and scanners don't.
 function human(request) {
   const h = request.headers, cf = request.cf || {};
