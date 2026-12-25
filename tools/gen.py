@@ -293,6 +293,10 @@ def main():
                   'let ok=false;try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(b.dataset.copyko);ok=true}}catch(x){}'
                   'b.textContent=ok?T.ok:b.dataset.label;m.textContent=ok?"":T.no+": "+b.dataset.copyko;'
                   'tm.set(b,setTimeout(()=>{b.textContent=b.dataset.label},1500))})})();</script>')
+        # Related guides inside the page flow (#50): pass calculator, luggage storage and eSIM, the guides that carry affiliate links.
+        rel = (f'<div class="list"><div class="sh"><h2>{e(ox["rel_h"])}</h2></div><nav class="rows">'
+               + ''.join(f'<a class="row" href="/{sl}/guide/{g}/{h}"><span class="rt"><b>{e(t)}</b><small>{e(d)}</small></span><span class="chev"></span></a>' for g, h, t, d in ox['rel'])
+               + '</nav></div>')
         buy = ''.join(f'<div class="row"><span class="rt"><b>{e(a)}</b><small>{e(b)}</small></span></div>' for a, b in ox['buy'])
         tax = ''.join(f'<div class="row"><span class="rt"><b>{e(a)}</b><small>{e(b)}</small></span></div>' for a, b in ox['tax'])
         seo = (f'<div class="list"><div class="sh"><h1 class="h1">{e(ox["h1"])}</h1></div><p class="lead">{e(ox["lead"])}</p></div>'
@@ -301,14 +305,16 @@ def main():
                f'<div class="list"><div class="sh"><h2>{e(ox["buy_h"])}</h2></div><div class="rows guide">{buy}</div></div>'
                f'<div class="list"><div class="sh"><h2>{e(ox["tax_h"])}</h2></div><div class="rows guide">{tax}'
                f'<a class="row" href="/{sl}/shopping/"><span class="rt"><b>{e(ox["more"])}</b></span><span class="chev"></span></a></div></div>'
-               f'<div class="list"><div class="sh"><h2>{e(ox["home_h"])}</h2></div><p class="note">{e(ox["home"])}</p><p class="note" style="margin:0 0 8px">{e(ox["sub"])}</p>'
+               f'<div class="list"><div class="sh"><h2>{e(ox["home_h"])}</h2></div><p class="note">{e(ox["home"])}</p>'
+               f'<div class="rows" style="margin-bottom:8px"><a class="row" href="{e(oliveyoung.GLOBAL_URL)}" target="_blank" rel="noopener"><span class="rt"><b>{e(ox["home_l"])}</b><small>global.oliveyoung.com</small></span><span class="chev"></span></a></div>'
+               f'<p class="note" style="margin:0 0 8px">{e(ox["sub"])}</p>'
                f'<form class="subf" id="oyF"><input type="email" id="oyE" required placeholder="{e(ox["ph"])}" autocomplete="email"><button>{e(ox["go"])}</button></form><div class="msg" id="oyM"></div>'
                f'<p class="note">{e(ox["src"])}</p></div>'
                '<script>document.getElementById("oyF").addEventListener("submit",async ev=>{ev.preventDefault();ev.stopPropagation();const i=document.getElementById("oyE"),'
                f'T={json.dumps({"ok": ox["ok"], "bad": ox["bad"]}, ensure_ascii=False)};'
                'try{const r=await fetch("/api/notify",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:i.value.trim(),lang:(window.WB||{}).lang,topic:"shop"})});'
-               'const m=document.getElementById("oyM");m.className=r.ok?"msg ok":"msg bad";m.textContent=r.ok?T.ok:T.bad;if(r.ok)i.value=""}catch(x){}},true);</script>' + area_links(lang))
-        ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': ox['h1'], 'inLanguage': HREFLANG[lang], 'dateModified': '2026-12-22',
+               'const m=document.getElementById("oyM");m.className=r.ok?"msg ok":"msg bad";m.textContent=r.ok?T.ok:T.bad;if(r.ok)i.value=""}catch(x){}},true);</script>' + rel + area_links(lang))
+        ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': ox['h1'], 'inLanguage': HREFLANG[lang], 'dateModified': '2026-12-25',
               'about': items}
         page(f'{sl}/olive-young', lang, head(lang, ox['title'], ox['desc'], url, 'olive-young/', ld), {'lang': lang, 'doc': 1, 'path': 'olive-young/'}, seo)
         urls.append(url)
