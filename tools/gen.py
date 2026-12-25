@@ -300,7 +300,9 @@ def main():
         tax = ''.join(f'<div class="row"><span class="rt"><b>{e(a)}</b><small>{e(b)}</small></span></div>' for a, b in ox['tax'])
         seo = (f'<div class="list"><div class="sh"><h1 class="h1">{e(ox["h1"])}</h1></div><p class="lead">{e(ox["lead"])}</p></div>'
                f'<div class="list"><div class="sh"><h2>{e(ox["stores_h"])}</h2></div>{stores}</div>'
-               + awards +
+               + awards
+               # Paid colour analysis right after the award picks, for people deciding what to buy (no Japanese service, so not on ja)
+               + (f'<div class="list"><div class="rows">{aff_row(lang, "beauty")}</div><p class="note">{e(AFF[lang])}</p></div>' if lang in guides.AFFS["beauty"][1] else '') +
                f'<div class="list"><div class="sh"><h2>{e(ox["buy_h"])}</h2></div><div class="rows guide">{buy}</div></div>'
                f'<div class="list"><div class="sh"><h2>{e(ox["tax_h"])}</h2></div><div class="rows guide">{tax}'
                f'<a class="row" href="/{sl}/shopping/"><span class="rt"><b>{e(ox["more"])}</b></span><span class="chev"></span></a></div></div>'
@@ -321,7 +323,7 @@ def main():
                'en': 'https://klook.tpx.lt/N9gy1HSR', 'zh-TW': 'https://kkday.tpx.lt/NXOuvXYZ'}
     # Label every tracked link so the weekly report can tell hotel, pass, pickup and eSIM clicks apart.
     labels = {}
-    names = {'transfer': '공항픽업', 'esim': 'Airalo eSIM', 'yesim': 'Yesim eSIM', 'storage': '짐보관', 'hotel': '숙소', 'gjtour': '경주투어'}
+    names = {'transfer': '공항픽업', 'esim': 'Airalo eSIM', 'yesim': 'Yesim eSIM', 'storage': '짐보관', 'hotel': '숙소', 'gjtour': '경주투어', 'beauty': '퍼스널컬러'}
     for k, (u, _) in guides.AFFS.items():
         for lg, url in (u.items() if isinstance(u, dict) else [('', u)]):
             labels[url.split('://', 1)[1]] = names.get(k, k) + (f' ({lg})' if lg else '')
