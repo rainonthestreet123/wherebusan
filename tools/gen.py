@@ -145,6 +145,8 @@ def aff_row(lang, k):
 
 
 HOTEL_AREAS = {'haeundae', 'seomyeon', 'busan-station', 'nampo', 'gwangalli', 'jagalchi', 'centum'}
+# Area pages where a different affiliate row fits better than lodging: arrivals at the airport want a ride, not a hotel list.
+AREA_AFF = {'gimhae-airport': 'transfer'}
 
 
 def main():
@@ -233,8 +235,9 @@ def main():
                    f'<p class="lead">{e(AIRNOTE[lang] if k == "gimhae-airport" else tx["intro"].format(a=a, n=n, m=m))}</p>'
                    + wn +
                    f'<div class="sh"><h2>{e(tx["list"])}</h2></div><div class="rows">{"".join(rows)}</div></div>'
-                   # Lodging link sits below the toilet list, never above it.
+                   # Lodging (or AREA_AFF) link sits below the toilet list, never above it.
                    + (f'<div class="list"><div class="rows">{aff_row(lang, "hotel/" + k if k in winter.HOTEL_ALT else "hotel")}</div><p class="note">{e(AFF[lang])}</p></div>' if k in HOTEL_AREAS else '')
+                   + (f'<div class="list"><div class="rows">{aff_row(lang, AREA_AFF[k])}</div><p class="note">{e(AFF[lang])}</p></div>' if k in AREA_AFF else '')
                    + (f'<div class="list"><div class="sh"><h2>{e(guides.SEE_H[lang])}</h2></div><nav class="rows">'
                       + ''.join(f'<a class="row" href="/{sl}/guide/{g}/"><span class="rt"><b>{e(guides.NAMES[g][lang])}</b></span><span class="chev"></span></a>' for g in guides.AREA_GUIDES.get(k, []))
                       + '</nav></div>' if guides.AREA_GUIDES.get(k) else '')
