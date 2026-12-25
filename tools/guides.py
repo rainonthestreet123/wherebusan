@@ -451,6 +451,14 @@ AFFS = {
      'zh-TW': ('機場包車接送（Klook）', '司機在入境大廳接你，直接送到飯店。行李多或深夜抵達時最方便。'),
      'ja': ('空港送迎（Klook）', 'ドライバーが到着ロビーで出迎え、ホテルまで送ってくれます。荷物が多いときや遅い便に便利です。'),
      'ko': ('공항 픽업 (Klook)', '기사가 입국장에서 기다렸다가 호텔까지 데려다줘요. 짐이 많거나 늦은 비행기일 때 편해요.')}),
+  # Beauty Lab Busan personal colour analysis (KKday product 610279). Facts from the product page, 2026-12-25:
+  # BASIC about 40 min, colour + product advice, no makeup application; free cancellation up to 5 days before;
+  # consultation in English, Mandarin or Korean (no Japanese, so the ja page shows no row). Price not shown here: KKday
+  # displays it in the visitor's currency, check it on the booking page.
+  'beauty': ('https://kkday.tpx.lt/cjE1eGeV', {
+     'en': ('Find your colours before you shop: personal colour analysis (KKday)', 'Beauty Lab in Centum City, near Shinsegae and Olive Young. Basic takes about 40 minutes (colour and product advice, no makeup applied); free cancellation up to 5 days before. In English, Chinese or Korean. See the price on the booking page.'),
+     'zh-TW': ('買之前先做個人色彩診斷（KKday）', '位於 Centum City 的 Beauty Lab，靠近新世界百貨與 Olive Young。基本方案約 40 分鐘（色彩與產品建議，不含上妝）；5 天前可免費取消。可用中文、英文或韓文。價格請看預訂頁。'),
+     'ko': ('쇼핑 전에 퍼스널컬러 진단 (KKday)', '센텀시티 뷰티랩(신세계·올리브영 근처). 기본은 약 40분(컬러·제품 추천, 메이크업은 안 해줘요), 5일 전까지 무료 취소. 영어·중국어·한국어 상담. 가격은 예약 화면에서 확인하세요.')}),
   'storage': ('https://radicalstorage.tpx.lt/nn2f1WvT', {
      'en': ('Book a storage spot online (Radical Storage)', 'Shops and hotels around Busan that keep bags by the day. Listed from ₩5,100 a day (checked 2026-12-24); check the total at checkout before you pay.'),
      'zh-TW': ('線上預約寄放點（Radical Storage）', '釜山各地按天寄放行李的商店與飯店。網站標示每天 5,100 韓元起（2026-12-24 確認），付款前請確認結帳總額。'),

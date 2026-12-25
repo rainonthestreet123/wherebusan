@@ -16,6 +16,7 @@ export default [
  "/en/haeundae/",
  "/en/jagalchi/",
  "/en/nampo/",
+ "/en/olive-young/",
  "/en/seomyeon/",
  "/ja/busan-station/",
  "/ja/centum/",
@@ -48,6 +49,7 @@ export default [
  "/ko/haeundae/",
  "/ko/jagalchi/",
  "/ko/nampo/",
+ "/ko/olive-young/",
  "/ko/seomyeon/",
  "/zh-tw/busan-station/",
  "/zh-tw/centum/",
@@ -65,5 +67,6 @@ export default [
  "/zh-tw/haeundae/",
  "/zh-tw/jagalchi/",
  "/zh-tw/nampo/",
+ "/zh-tw/olive-young/",
  "/zh-tw/seomyeon/"
 ];
