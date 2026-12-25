@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
-<head><meta name="wb-build" content="c437833187d8b90d">
+<head><meta name="wb-build" content="92fde38ea024e831">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>/* Root "/" is English. A reader who chose or uses another language goes to that language's page before anything paints; crawlers stay. */if(location.pathname==="/"){try{var s=localStorage.getItem("wb-lang"),n=(navigator.language||"").toLowerCase(),l=s||(n.startsWith("zh")?"zh-TW":n.startsWith("ja")?"ja":n.startsWith("ko")?"ko":"en"),m={ko:"ko","zh-TW":"zh-tw",ja:"ja"};if(m[l])location.replace("/"+m[l]+"/"+location.search+location.hash)}catch(e){}}</script>
@@ -524,7 +524,7 @@ function affHit(e){const sp=e.target.closest&&e.target.closest('a[rel~="sponsore
 document.addEventListener("auxclick",e=>{if(e.button===1)affHit(e)});
 /* "Seen" beacon: once per page load, after the page has been visible for 2 s. Crawlers that never run scripts or
    never stay visible don't send it, so it separates people from bots better than the server-side page count. */
-(()=>{let t0=null,done=false;const tick=()=>{if(done)return;if(document.visibilityState==="visible"){t0=t0||Date.now();if(Date.now()-t0>=2000){done=true;try{navigator.sendBeacon("/api/hit?seen=1&p="+encodeURIComponent(location.pathname))}catch(x){}return}}else t0=null;setTimeout(tick,500)};setTimeout(tick,500)})();
+(()=>{let tm=null,done=false;const arm=()=>{clearTimeout(tm);if(done)return;if(document.visibilityState==="visible")tm=setTimeout(()=>{if(done||document.visibilityState!=="visible")return;done=true;try{navigator.sendBeacon("/api/hit?seen=1&p="+encodeURIComponent(location.pathname))}catch(x){}},2000)};document.addEventListener("visibilitychange",arm);arm()})();
 document.addEventListener("click",e=>{
   const q=s=>e.target.closest(s),tt=t();let el;
   affHit(e);

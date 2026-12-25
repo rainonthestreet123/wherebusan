@@ -1,4 +1,4 @@
-import { count } from '../_middleware.js';
+import { count, BOT, DC } from '../_middleware.js';
 import AFF from './_affmap.js';
 import PAGES from './_pages.js';
 // Affiliate click beacon: POST /api/hit?a=<host><path>&p=<page path>.
@@ -10,7 +10,10 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const q = new URL(request.url).searchParams;
   if (q.get('seen') === '1') {  // page stayed visible 2 s with scripts on (see index.src.html): stored as "js:<page>"
     const sp = (q.get('p') || '').slice(0, 80);
-    if (PAGES.has(sp)) waitUntil(count(env, 'js:' + sp, request.cf && request.cf.country));
+    // script-running crawlers (Googlebot's renderer, headless browsers) can pass the 2 s wait: same UA and
+    // datacenter checks as the server-side page count
+    const bot = BOT.test(request.headers.get('user-agent') || '') || DC.test((request.cf && request.cf.asOrganization) || '');
+    if (!bot && PAGES.has(sp)) waitUntil(count(env, 'js:' + sp, request.cf && request.cf.country));
     return new Response(null, { status: 204 });
   }
   const a = q.get('a') || '';
