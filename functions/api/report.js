@@ -59,8 +59,8 @@ export async function onRequestGet({ env }) {
   const today = ago(0), d7 = ago(7), d14 = ago(14);
   const W = "day >= ? AND day < ?";
   const q = (sql, ...b) => db.prepare(sql).bind(...b);
-  const H = "path NOT LIKE 'aff:%' AND path NOT LIKE 'ref:%' AND path <> 'bot:'";
-  const [tot, prev, cc, pages, aff, bots, allPages, refs] = await db.batch([
+  const H = "path NOT LIKE 'aff:%' AND path NOT LIKE 'ref:%' AND path NOT LIKE 'js:%' AND path <> 'bot:'";
+  const [tot, prev, cc, pages, aff, bots, allPages, refs, seen, seenPrev] = await db.batch([
     q(`SELECT COALESCE(SUM(n),0) n FROM pv WHERE ${W} AND ${H}`, d7, today),
     q(`SELECT COALESCE(SUM(n),0) n FROM pv WHERE ${W} AND ${H}`, d14, d7),
     q(`SELECT cc, SUM(n) n FROM pv WHERE ${W} AND ${H} GROUP BY cc ORDER BY n DESC LIMIT 4`, d7, today),
@@ -69,6 +69,8 @@ export async function onRequestGet({ env }) {
     q(`SELECT COALESCE(SUM(n),0) n FROM pv WHERE ${W} AND path = 'bot:'`, d7, today),
     q(`SELECT path, SUM(n) n FROM pv WHERE ${W} AND ${H} GROUP BY path`, d7, today),
     q(`SELECT substr(path,5) r, SUM(n) n FROM pv WHERE ${W} AND path LIKE 'ref:%' GROUP BY path ORDER BY n DESC`, d7, today),
+    q(`SELECT COALESCE(SUM(n),0) n FROM pv WHERE ${W} AND path LIKE 'js:%'`, d7, today),
+    q(`SELECT COALESCE(SUM(n),0) n FROM pv WHERE ${W} AND path LIKE 'js:%'`, d14, d7),
   ]);
   const n = tot.results[0].n, p = prev.results[0].n;
   const one = async (sql, ...b) => { try { return (await q(sql, ...b).first()).c; } catch (e) { return 0; } };
@@ -88,6 +90,7 @@ export async function onRequestGet({ env }) {
   const lines = [
     `📊 Wherebusan 주간 리포트 (UTC ${d7} ~ ${ago(1)}, 완결된 7일)`,
     `사람 추정 조회 ${n}회 (그 전 7일 ${p}회) · 걸러낸 봇 ${bots.results[0].n}회 (조회 수, 방문자 수 아님)`,
+    `실제 열람(화면에 2초 이상, 스크립트 실행) ${seen.results[0].n}회 (그 전 7일 ${seenPrev.results[0].n}회)`,
     cc.results.length ? '국가: ' + cc.results.map(r => `${r.cc} ${pct(r.n)}`).join(', ') : '',
     pages.results.length ? '많이 본 페이지:\n' + pages.results.map(r => `  ${r.path} ${r.n}`).join('\n') : '',
     refLine(refs.results, d7),

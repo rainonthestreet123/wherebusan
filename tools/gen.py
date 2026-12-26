@@ -145,6 +145,8 @@ def aff_row(lang, k):
 
 
 HOTEL_AREAS = {'haeundae', 'seomyeon', 'busan-station', 'nampo', 'gwangalli', 'jagalchi', 'centum'}
+# Area pages where a different affiliate row fits better than lodging: arrivals at the airport want a ride, not a hotel list.
+AREA_AFF = {'gimhae-airport': 'transfer'}
 
 
 def main():
@@ -233,8 +235,9 @@ def main():
                    f'<p class="lead">{e(AIRNOTE[lang] if k == "gimhae-airport" else tx["intro"].format(a=a, n=n, m=m))}</p>'
                    + wn +
                    f'<div class="sh"><h2>{e(tx["list"])}</h2></div><div class="rows">{"".join(rows)}</div></div>'
-                   # Lodging link sits below the toilet list, never above it.
+                   # Lodging (or AREA_AFF) link sits below the toilet list, never above it.
                    + (f'<div class="list"><div class="rows">{aff_row(lang, "hotel/" + k if k in winter.HOTEL_ALT else "hotel")}</div><p class="note">{e(AFF[lang])}</p></div>' if k in HOTEL_AREAS else '')
+                   + (f'<div class="list"><div class="rows">{aff_row(lang, AREA_AFF[k])}</div><p class="note">{e(AFF[lang])}</p></div>' if k in AREA_AFF else '')
                    + (f'<div class="list"><div class="sh"><h2>{e(guides.SEE_H[lang])}</h2></div><nav class="rows">'
                       + ''.join(f'<a class="row" href="/{sl}/guide/{g}/"><span class="rt"><b>{e(guides.NAMES[g][lang])}</b></span><span class="chev"></span></a>' for g in guides.AREA_GUIDES.get(k, []))
                       + '</nav></div>' if guides.AREA_GUIDES.get(k) else '')
@@ -301,7 +304,9 @@ def main():
         tax = ''.join(f'<div class="row"><span class="rt"><b>{e(a)}</b><small>{e(b)}</small></span></div>' for a, b in ox['tax'])
         seo = (f'<div class="list"><div class="sh"><h1 class="h1">{e(ox["h1"])}</h1></div><p class="lead">{e(ox["lead"])}</p></div>'
                f'<div class="list"><div class="sh"><h2>{e(ox["stores_h"])}</h2></div>{stores}</div>'
-               + awards +
+               + awards
+               # Paid colour analysis right after the award picks, for people deciding what to buy (no Japanese service, so not on ja)
+               + (f'<div class="list"><div class="rows">{aff_row(lang, "beauty")}</div><p class="note">{e(AFF[lang])}</p></div>' if lang in guides.AFFS["beauty"][1] else '') +
                f'<div class="list"><div class="sh"><h2>{e(ox["buy_h"])}</h2></div><div class="rows guide">{buy}</div></div>'
                f'<div class="list"><div class="sh"><h2>{e(ox["tax_h"])}</h2></div><div class="rows guide">{tax}'
                f'<a class="row" href="/{sl}/shopping/"><span class="rt"><b>{e(ox["more"])}</b></span><span class="chev"></span></a></div></div>'
@@ -324,7 +329,7 @@ def main():
                'en': 'https://klook.tpx.lt/N9gy1HSR', 'zh-TW': 'https://kkday.tpx.lt/NXOuvXYZ'}
     # Label every tracked link so the weekly report can tell hotel, pass, pickup and eSIM clicks apart.
     labels = {}
-    names = {'transfer': '공항픽업', 'esim': 'Airalo eSIM', 'yesim': 'Yesim eSIM', 'storage': '짐보관', 'hotel': '숙소', 'gjtour': '경주투어'}
+    names = {'transfer': '공항픽업', 'esim': 'Airalo eSIM', 'yesim': 'Yesim eSIM', 'storage': '짐보관', 'hotel': '숙소', 'gjtour': '경주투어', 'beauty': '퍼스널컬러'}
     for k, (u, _) in guides.AFFS.items():
         for lg, url in (u.items() if isinstance(u, dict) else [('', u)]):
             labels[url.split('://', 1)[1]] = names.get(k, k) + (f' ({lg})' if lg else '')

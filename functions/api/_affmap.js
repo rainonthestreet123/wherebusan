@@ -2,6 +2,7 @@
 export default {
  "airalo.tpx.lt/AEWnvfuB": "Airalo eSIM",
  "kkday.tpx.lt/NXOuvXYZ": "패스 (zh-TW)",
+ "kkday.tpx.lt/cjE1eGeV": "퍼스널컬러",
  "klook.tpx.lt/CtWNDbRb": "숙소 (ko)",
  "klook.tpx.lt/H1Y0fSYj": "공항픽업",
  "klook.tpx.lt/N9gy1HSR": "패스 (en)",

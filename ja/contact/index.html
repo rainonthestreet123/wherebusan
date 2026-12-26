@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><meta name="wb-build" content="8da4205a8c738928">
+<head><meta name="wb-build" content="a5be9a16933c71a4">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>/* Root "/" is English. A reader who chose or uses another language goes to that language's page before anything paints; crawlers stay. */if(location.pathname==="/"){try{var s=localStorage.getItem("wb-lang"),n=(navigator.language||"").toLowerCase(),l=s||(n.startsWith("zh")?"zh-TW":n.startsWith("ja")?"ja":n.startsWith("ko")?"ko":"en"),m={ko:"ko","zh-TW":"zh-tw",ja:"ja"};if(m[l])location.replace("/"+m[l]+"/"+location.search+location.hash)}catch(e){}}</script>
@@ -518,9 +518,15 @@ function openReport(){
 }
 function repReady(){$("repGo").disabled=!(repType&&photo)}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".sheet.open,.hello.open").forEach(x=>x.classList.remove("open"))});
+/* Affiliate click beacon: plain clicks and middle-clicks (open in new tab) on sponsored links. */
+function affHit(e){const sp=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(sp){try{const u=new URL(sp.href);navigator.sendBeacon("/api/hit?a="+encodeURIComponent(u.hostname+u.pathname)+"&p="+encodeURIComponent(location.pathname))}catch(x){}}}
+document.addEventListener("auxclick",e=>{if(e.button===1)affHit(e)});
+/* "Seen" beacon: once per page load, after the page has been visible for 2 s. Crawlers that never run scripts or
+   never stay visible don't send it, so it separates people from bots better than the server-side page count. */
+(()=>{let tm=null,done=false;const arm=()=>{clearTimeout(tm);if(done)return;if(document.visibilityState==="visible")tm=setTimeout(()=>{if(done||document.visibilityState!=="visible")return;done=true;try{navigator.sendBeacon("/api/hit?seen=1&p="+encodeURIComponent(location.pathname))}catch(x){}},2000)};document.addEventListener("visibilitychange",arm);arm()})();
 document.addEventListener("click",e=>{
   const q=s=>e.target.closest(s),tt=t();let el;
-  {const sp=e.target.closest('a[rel~="sponsored"]');if(sp){try{{const u=new URL(sp.href);navigator.sendBeacon("/api/hit?a="+encodeURIComponent(u.hostname+u.pathname)+"&p="+encodeURIComponent(location.pathname))}}catch(x){}}}
+  affHit(e);
   if(q("#langBtn")){openHello();return}
   if(q("#hclose")){$("hello").classList.remove("open");$("langBtn").focus();return}
   if(e.target.id==="hello"&&chosen){$("hello").classList.remove("open");return}
