@@ -59,6 +59,9 @@ AREA = {
     'busan-station': {'ko': '부산역', 'en': 'Busan Station', 'zh-TW': '釜山站', 'ja': '釜山駅'},
 }
 
+# Official overseas store, linked from Olive Young's corporate site (corp.oliveyoung.com/en/business/global, checked 2026-12-25). Not an affiliate link.
+GLOBAL_URL = 'https://global.oliveyoung.com/'
+
 OY_LINK = {'en': 'Olive Young in Busan: store guide', 'zh-TW': '釜山 Olive Young 攻略', 'ja': '釜山オリーブヤング・ガイド', 'ko': '부산 올리브영 가이드'}
 
 TX = {
@@ -80,6 +83,8 @@ TX = {
         more='택스리펀 전체 규칙 보기',
         home_h='집에 가서도 다시 사고 싶다면',
         home='올리브영 공식 해외몰(올리브영 글로벌)이 대만·일본 등 해외로 배송해요. 한국 안으로는 배송이 안 되니 여행 중엔 매장에서 사세요.',
+        home_l='올리브영 글로벌 공식 사이트', rel_h='같이 보면 좋은 가이드',
+        rel=[('visit-busan-pass', '#calc', '패스 본전 계산기', '관광지 몇 곳이면 비짓부산패스가 이득인지'), ('luggage-storage', '', '짐보관·물품보관함', '쇼핑백 맡기고 가볍게 다니기'), ('busan-esim', '', 'eSIM: Airalo vs Yesim', '매장 찾기·번역용 데이터')],
         sub='해외 배송 쇼핑을 열면 이메일로 알려드릴게요.', ph='이메일 주소', go='알림 받기', ok='신청됐어요!', bad='이메일 주소를 확인해 주세요.',
         src='2026년 12월 확인. 영업시간과 즉시 환급 여부는 매장 사정에 따라 바뀔 수 있어요.'),
     'en': dict(
@@ -100,6 +105,8 @@ TX = {
         more='Full tax refund rules',
         home_h='Want it again after you fly home?',
         home='Olive Young\'s own overseas store (Olive Young Global) ships abroad, including Taiwan and Japan. It does not deliver inside Korea, so buy in store while you are here.',
+        home_l='Olive Young Global (official site)', rel_h='Guides to read next',
+        rel=[('visit-busan-pass', '#calc', 'Visit Busan Pass calculator', 'Check if the pass pays off for your plan'), ('luggage-storage', '', 'Luggage storage & lockers', 'Drop your shopping bags and keep exploring'), ('busan-esim', '', 'eSIM: Airalo vs Yesim', 'Data for maps and translation while you shop')],
         sub='We will email you when we open overseas shipping.', ph='Email address', go='Notify me', ok='You are on the list!', bad='Please check the email address.',
         src='Checked December 2026. Opening hours and instant refunds can change by store.'),
     'zh-TW': dict(
@@ -120,6 +127,8 @@ TX = {
         more='看完整退稅規則',
         home_h='回國後還想買？',
         home='Olive Young 官方國際網站（Olive Young Global）可寄到台灣、日本等海外國家，但不寄韓國國內，旅行中請在門市購買。',
+        home_l='Olive Young Global 官方網站', rel_h='接著看這些攻略',
+        rel=[('visit-busan-pass', '#calc', 'Visit Busan Pass 計算機', '算算你的行程買通票划不划算'), ('luggage-storage', '', '寄放行李與置物櫃', '先寄放購物袋，輕鬆繼續逛'), ('busan-esim', '', 'eSIM：Airalo 還是 Yesim', '逛街時查地圖、翻譯用的網路')],
         sub='開放海外配送購物時，我們會寄 email 通知你。', ph='Email', go='通知我', ok='登記完成！', bad='請確認 email 地址。',
         src='2026 年 12 月確認。營業時間與即時退稅可能依門市而異。'),
     'ja': dict(
@@ -140,6 +149,8 @@ TX = {
         more='免税のルールをすべて見る',
         home_h='帰国後もまた買いたい？',
         home='オリーブヤング公式の海外向けサイト（Olive Young Global）が日本・台湾などへ配送しています。韓国国内には届かないので、旅行中はお店で買いましょう。',
+        home_l='Olive Young Global（公式サイト）', rel_h='あわせて読みたいガイド',
+        rel=[('visit-busan-pass', '#calc', 'ビジット釜山パス計算機', 'あなたの予定でパスが得か確かめる'), ('luggage-storage', '', '荷物預け・コインロッカー', '買い物袋を預けて身軽に観光'), ('busan-esim', '', 'eSIM：AiraloかYesimか', '買い物中の地図・翻訳に使うデータ')],
         sub='海外配送のショッピングを始めたらメールでお知らせします。', ph='メールアドレス', go='通知を受け取る', ok='登録しました！', bad='メールアドレスを確認してください。',
         src='2026年12月に確認。営業時間と即時還付は店舗によって変わることがあります。'),
 }
