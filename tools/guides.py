@@ -50,7 +50,8 @@ GUIDES = [
               ('T-money, Cashbee, ezL', 'T-money works nationwide, and Cashbee and ezL are common in Busan. Buy a physical card and top it up with cash.'),
               ('iPhone users', 'Mobile T-money needs a Korean bank account on iPhone, so most tourists use a physical card.'),
               ('Tourist cards', 'WOWPASS costs ₩5,000 to issue. NAMANE costs ₩7,000 and can carry your photo.'),
-              ('Buses', 'Cashless buses are being rolled out, so have a transport card ready before you board.')])]),
+              ('Buses', 'Cashless buses are being rolled out, so have a transport card ready before you board.'),
+              ('Visiting attractions too?', 'The Visit Busan Pass physical card also works as a top-up transport card (fares extra). Check in the [[visit-busan-pass#calc|pass calculator]] whether it pays off for your plan.')])]),
     'zh-TW': dict(
       title='釜山地鐵車票與交通卡攻略（2026）：刷卡買票、T-money、WOWPASS｜Wherebusan',
       desc='觀光客怎麼搭釜山地鐵：單程票現在可以用 Visa、Mastercard、JCB、Apple Pay 購買，搭公車則準備 T-money、Cashbee 或 WOWPASS。',
@@ -63,7 +64,8 @@ GUIDES = [
               ('T-money、Cashbee、ezL', 'T-money 全國通用，Cashbee 和 ezL 在釜山也很常見。購買實體卡後用現金儲值。'),
               ('iPhone 使用者', 'iPhone 的行動 T-money 需要韓國銀行帳戶，所以大多數旅客用實體卡。'),
               ('觀光客專用卡', 'WOWPASS 發卡費 5,000 韓元；NAMANE 7,000 韓元，可以印上自己的照片。'),
-              ('公車', '釜山正在推行不收現金的公車，上車前請先準備好交通卡。')])]),
+              ('公車', '釜山正在推行不收現金的公車，上車前請先準備好交通卡。'),
+              ('也要去景點？', 'Visit Busan Pass 的實體卡也能當儲值交通卡用（車資另付）。用[[visit-busan-pass#calc|通票計算機]]算算你的行程划不划算。')])]),
     'ja': dict(
       title='釜山地下鉄のきっぷと交通カード（2026）：カードで買う方法、T-money、WOWPASS｜Wherebusan',
       desc='旅行者向け釜山地下鉄の乗り方。1回券は Visa・Mastercard・JCB・Apple Pay で買えるようになりました。バスには T-money・Cashbee・WOWPASS を。',
@@ -76,7 +78,8 @@ GUIDES = [
               ('T-money・Cashbee・ezL', 'T-money は全国で使え、釜山では Cashbee と ezL もよく見かけます。実物のカードを買って現金でチャージします。'),
               ('iPhone の人', 'iPhone のモバイル T-money は韓国の銀行口座が必要なので、旅行者はほとんど実物カードを使います。'),
               ('旅行者向けカード', 'WOWPASS は発行費 5,000ウォン、NAMANE は 7,000ウォンで自分の写真を入れられます。'),
-              ('バス', '現金が使えないバスが増えているので、乗る前に交通カードを用意してください。')])]),
+              ('バス', '現金が使えないバスが増えているので、乗る前に交通カードを用意してください。'),
+              ('観光施設にも行く？', 'ビジット釜山パスの実物カードはチャージ式の交通カードとしても使えます（運賃は別）。[[visit-busan-pass#calc|パスの計算機]]で予定に合うか確かめましょう。')])]),
     'ko': dict(
       title='부산 지하철 승차권·교통카드 외국인 안내 (2026): 카드 결제, 티머니, WOWPASS | Wherebusan',
       desc='외국인 관광객 부산 지하철 타는 법. 1회권은 해외 Visa·Mastercard·JCB·애플페이로 살 수 있고, 버스는 티머니·캐시비·WOWPASS를 준비하세요.',
@@ -89,7 +92,8 @@ GUIDES = [
               ('티머니·캐시비·이즐', '티머니는 전국에서 쓰고, 부산에선 캐시비·이즐도 흔해요. 실물 카드를 사서 현금으로 충전해요.'),
               ('아이폰 사용자', '아이폰 모바일 티머니는 한국 은행 계좌가 있어야 해서 관광객은 대부분 실물 카드를 써요.'),
               ('관광객용 카드', 'WOWPASS 발급비 5,000원, NAMANE 7,000원(카드에 사진 넣기 가능).'),
-              ('버스', '현금 안 받는 버스가 늘고 있으니 타기 전에 교통카드를 준비하세요.')])])}},
+              ('버스', '현금 안 받는 버스가 늘고 있으니 타기 전에 교통카드를 준비하세요.'),
+              ('관광지도 갈 거면', '외국인 여행객용 비짓부산패스는 실물 카드를 충전식 교통카드로도 쓸 수 있어요(교통비 별도). [[visit-busan-pass#calc|패스 본전 계산기]]로 내 일정에 이득인지 확인해 보세요.')])])}},
   # ------------------------------------------------------------------ taxi
   {'slug': 'taxi', 'area': 'haeundae', 'src': [S_KAKAO, S_KRIDE], 'aff': ['transfer', 'esim', 'yesim'], 'tx': {
     'en': dict(
@@ -440,6 +444,13 @@ PASS = {'en': ('Visit Busan Pass', 'Attraction pass for foreign visitors, not fo
         'zh-TW': ('Visit Busan Pass', '給外國旅客的景點通票，韓國護照持有人不能購買。只有實體卡可當儲值交通卡（車資另付），手機版沒有交通卡功能。可在 KKday 購買。'),
         'ja': ('Visit Busan Pass', '外国人旅行者向けの観光パス（韓国パスポート所持者は購入不可）。交通カードとして使えるのは実物カードだけ（チャージ式、運賃は別）。モバイルパスに交通機能はありません。Klook で買えます。'),
         'ko': ('비짓부산패스', '외국인 여행객용 관광 패스(한국 여권 소지자는 구매 불가). 실물 카드만 충전식 교통카드로 쓸 수 있고(교통비 별도), 모바일 패스엔 교통 기능이 없어요.')}
+# Short buy row right under the pass guide's quick pick (#50): (affiliate title, text, official-site title, text). Same links as PASS/PASS_OFF.
+PASS_DECIDED = {
+  'en': ('Decided? Buy the Visit Busan Pass on Klook', 'Choose 24H, 48H, BIG3 or BIG5 when you buy. Not sure which? Use the calculator just below.', '', ''),
+  'zh-TW': ('決定好了？在 KKday 買 Visit Busan Pass', '購買時選 24H、48H、BIG3 或 BIG5。還不確定選哪個？用下面的計算機算算看。', '', ''),
+  'ja': ('決めたら：Klook でビジット釜山パスを買う', '購入時に 24H・48H・BIG3・BIG5 から選びます。迷ったらすぐ下の計算機で確認を。', '', ''),
+  'ko': ('', '', '정했다면: 비짓부산패스 공식 사이트 (외국인 여행객용)', '살 때 24H·48H·BIG3·BIG5 중에서 고르세요. 한국 여권 소지자는 살 수 없어요(클룩 판매 조건). 아직 모르겠으면 바로 아래 계산기로 확인하세요.'),
+}
 # Pass link that is not an affiliate link (used where Klook does not sell the pass): official site.
 PASS_OFF = {'en': ('Visit Busan Pass official site', 'Buy or check current terms on the official site.'), 'zh-TW': ('Visit Busan Pass 官方網站', '在官方網站購買或確認最新條款。'),
             'ja': ('Visit Busan Pass 公式サイト', '公式サイトで購入・最新の条件を確認。'), 'ko': ('비짓부산패스 공식 사이트 (외국인 여행객용)', '한국 여권 소지자는 살 수 없어요(클룩 판매 조건). 공식 사이트는 해외 발급 카드로만 결제돼요. 외국인 일행에게 안내할 때 쓰세요.')}
@@ -536,6 +547,8 @@ for _g in GUIDES:  # link the existing guides to the new ones
         _g['see'].append('gimhae-late-arrival')
     if _g['slug'] == 'transit-card':
         _g.setdefault('see', []).append('visit-busan-pass')
+        _g['src'] = _g['src'] + [_gb.S_VBPW]  # the pass card doubles as a top-up transport card (row added for #50)
+        _g['mod'] = '2026-12-26'
 # Denser cross-links between guides (#15): each pair below links both ways where it helps a reader.
 SEE_MORE = {'gyeongju-day-trip': ['visit-busan-pass'], 'visit-busan-pass': ['gyeongju-day-trip'],
             'gimhae-late-arrival': ['busan-esim'], 'busan-esim': ['gimhae-late-arrival'],
