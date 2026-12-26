@@ -70,7 +70,7 @@ CALC_TX = {
 
 GUIDES = [
   # ------------------------------------------------------------------ Visit Busan Pass
-  {'slug': 'visit-busan-pass', 'area': 'haeundae', 'src': [S_VBP, S_VBPA, S_VBPW, S_BUSAN, S_KLN], 'pass': True, 'mod': '2026-12-18', 'calc_at': 0, 'pass_at': [3],
+  {'slug': 'visit-busan-pass', 'area': 'haeundae', 'src': [S_VBP, S_VBPA, S_VBPW, S_BUSAN, S_KLN], 'pass': True, 'mod': '2026-12-18', 'buy_at': 0, 'calc_at': 0, 'pass_at': [3],
    'see': ['transit-card', 'busan-esim'], 'tx': {
     'en': dict(
       title='Is the Visit Busan Pass worth it? (2026) Prices, break-even math and which pass to pick — Wherebusan',
