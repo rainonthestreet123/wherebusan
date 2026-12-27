@@ -41,15 +41,16 @@ export function pageTable(pvRows, affRows, AFF, pages) {
 }
 
 // Telegram lines. "열람당 클릭" is beacon clicks / real-view events (two different event streams, can pass 100%) — not a visitor conversion or purchase rate.
-export function pageLines(t, top = 5) {
+// countsOnly: the week starts before both beacons were in place (CMP_FROM in report.js), so no ratios at all.
+export function pageLines(t, top = 5, countsOnly = false) {
   if (!t.rows.length && !t.extra.length) return '';
   const pct = r => r.rate === null ? '-' : (r.rate * 100).toFixed(1) + '%';
-  const out = [`제휴 페이지 ${t.rows.length}곳: 실제 열람 ${t.pv} · 비콘 클릭 ${t.clicks}` + (t.pv >= 20 ? ` · 열람당 클릭 ${(t.clicks / t.pv * 100).toFixed(1)}% (이벤트 비율)` : t.pv ? ' (표본 적음, 비율 생략)' : '')];
+  const out = [`제휴 페이지 ${t.rows.length}곳: 실제 열람 ${t.pv} · 비콘 클릭 ${t.clicks}` + (countsOnly ? ' (비교 가능 기간 전이라 비율 생략)' : t.pv >= 20 ? ` · 열람당 클릭 ${(t.clicks / t.pv * 100).toFixed(1)}% (이벤트 비율)` : t.pv ? ' (표본 적음, 비율 생략)' : '')];
   for (const r of t.rows.slice(0, top).filter(r => r.pv || r.clicks)) {
-    out.push(`  ${r.path} 열람 ${r.pv} · 클릭 ${r.clicks}` + (r.small ? ' (표본 적음, 비율 생략)' : ` · ${pct(r)}`));
+    out.push(`  ${r.path} 열람 ${r.pv} · 클릭 ${r.clicks}` + (countsOnly ? '' : r.small ? ' (표본 적음, 비율 생략)' : ` · ${pct(r)}`));
   }
   const notes = [];
-  if (t.zeroClick20) notes.push(`열람 20 이상인데 클릭 0: ${t.zeroClick20}곳`);
+  if (t.zeroClick20 && !countsOnly) notes.push(`열람 20 이상인데 클릭 0: ${t.zeroClick20}곳`);
   if (t.noViews) notes.push(`열람 0: ${t.noViews}곳`);
   if (t.extra.length) notes.push(`목록 밖 페이지 클릭 ${t.extraClicks} (${t.extra.slice(0, 3).map(r => `${r.path} ${r.clicks}`).join(', ')})`);
   if (t.unknown) notes.push(`출처 페이지 없음/? 클릭 ${t.unknown}`);

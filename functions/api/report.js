@@ -59,7 +59,10 @@ export async function onRequestGet({ env }) {
   const today = ago(0), d7 = ago(7), d14 = ago(14);
   const W = "day >= ? AND day < ?";
   const q = (sql, ...b) => db.prepare(sql).bind(...b);
-  const SEEN_FROM = '2026-12-25';
+  const SEEN_FROM = '2026-12-25';  // real-view beacon started (UTC, part day)
+  // First full UTC day with both the real-view beacon and the filtered affiliate beacon (#68 shipped 2026-12-27 UTC).
+  // Weeks that start earlier show counts only: their clicks include pre-filter rows and their views a part day.
+  const CMP_FROM = '2026-12-28';
   const H = "path NOT LIKE 'aff:%' AND path NOT LIKE 'ref:%' AND path NOT LIKE 'js:%' AND path <> 'bot:'";
   const [tot, prev, cc, pages, aff, bots, allPages, refs, seen, seenPrev] = await db.batch([
     q(`SELECT COALESCE(SUM(n),0) n FROM pv WHERE ${W} AND ${H}`, d7, today),
@@ -93,12 +96,12 @@ export async function onRequestGet({ env }) {
     `서버 조회(봇 거른 뒤, 크롤러 섞임) ${n}회 (그 전 7일 ${p}회) · 걸러낸 봇 ${bots.results[0].n}회 (조회 수, 방문자 수 아님)`,
     // Real-view beacon started 2026-12-25 (UTC, part day): weeks that start before it are partial, and no week-on-week
     // comparison is shown until both weeks are fully inside the counted period.
-    `실제 열람(화면에 2초 이상, 스크립트 실행, 이벤트 수) ${seen.results[0].n}회` + (d7 < SEEN_FROM ? ` (집계 시작 ${SEEN_FROM}, 일부 기간)` : d14 < SEEN_FROM ? ' (지난주는 집계 전이라 비교 없음)' : ` (그 전 7일 ${seenPrev.results[0].n}회)`),
+    `실제 열람(화면에 2초 이상, 스크립트 실행, 이벤트 수) ${seen.results[0].n}회` + (d7 <= SEEN_FROM ? ` (집계 시작 ${SEEN_FROM}, 일부 기간)` : d14 <= SEEN_FROM ? ' (지난주는 집계 전이거나 일부 기간이라 비교 없음)' : ` (그 전 7일 ${seenPrev.results[0].n}회)`),
     cc.results.length ? '국가(서버 조회 기준): ' + cc.results.map(r => `${r.cc} ${pct(r.n)}`).join(', ') : '',
     pages.results.length ? '많이 본 페이지(실제 열람):\n' + pages.results.map(r => `  ${r.path} ${r.n}`).join('\n') : '',
     refLine(refs.results, d7),
     affLine(aff.results, affN),
-    pageLines(pageTable(allPages.results, aff.results, AFF, AFFPAGES)),
+    pageLines(pageTable(allPages.results, aff.results, AFF, AFFPAGES), 5, d7 < CMP_FROM),
     `(아래는 최근 7×24시간) 하트 ${hearts} · 평가 ${rates} · 알림 신청 ${subs} (누적 ${subsAll})`,
     `제보 이번 주 ${spW} (누적 ${spAll}) · 검수 대기 ${spWait} · 숨김 ${spHid} · 투표 누적 ${votes}`,
     t ? (t.err ? `Travelpayouts 조회 실패: ${t.err}` : `Travelpayouts 잔고 $${t.bal} · 최근 7일 +$${t.week} (잔고 변동 ${t.n}건, 구매 건수 아님)`) : 'Travelpayouts: 토큰 미등록',

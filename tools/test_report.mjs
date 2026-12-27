@@ -50,6 +50,10 @@ assert.match(txt, /목록 밖 페이지 클릭 1 \(\/en\/centum\/ 1\)/);
 assert.match(txt, /표본 적음/);
 assert.match(txt, /구 방식\(호스트만\) 클릭 7/);
 assert.equal(pageLines(pageTable([], [], AFF, [])), '');
+// week before both beacons were in place: counts only, no ratio anywhere, no "0 clicks" verdict
+const co = pageLines(pageTable(pv, aff, AFF, pages), 5, true);
+assert.match(co, /비교 가능 기간 전이라 비율 생략/);
+assert.doesNotMatch(co, /%|열람 20 이상인데/);
 // Same views on an unlisted runtime page, with 0 and with 1 click: the fixed denominator must not move.
 const pv3 = [{ path: '/en/guide/taxi/', n: 50 }, { path: '/en/seomyeon/', n: 80 }];
 const a0 = pageTable(pv3, [], AFF, ['/en/guide/taxi/']);
