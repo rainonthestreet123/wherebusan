@@ -43,7 +43,9 @@ const t2 = pageTable(many.map((p, i) => ({ path: p, n: 30 })), [], AFF, many);
 assert.equal(t2.zeroClick20, 8);                         // pages outside the top 5 still count in the totals
 assert.equal(t2.pv, 240);
 const txt = pageLines(t);
-assert.match(txt, /제휴 페이지 4곳: 조회 75 · 제휴 클릭 6/);
+assert.match(txt, /제휴 페이지 4곳: 실제 열람 75 · 비콘 클릭 6 · 열람당 클릭 8\.0% \(이벤트 비율\)/);
+assert.match(txt, /\/ja\/guide\/busan-esim\/ 열람 10 · 클릭 1 \(표본 적음, 비율 생략\)/);
+assert.doesNotMatch(txt, /조회/);
 assert.match(txt, /목록 밖 페이지 클릭 1 \(\/en\/centum\/ 1\)/);
 assert.match(txt, /표본 적음/);
 assert.match(txt, /구 방식\(호스트만\) 클릭 7/);

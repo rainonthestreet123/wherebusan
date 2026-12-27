@@ -24,7 +24,7 @@ S_UBER = ('Uber: a taxi usually holds 2–3 suitcases', 'https://www.uber.com/gl
 S_RDT = ('r/KoreaTravelHelp: three large suitcases may not fit a normal taxi', 'https://www.reddit.com/r/KoreaTravelHelp/comments/1j5liwr/getting_from_busan_to_incheon')
 S_CT = ('VisitKorea: CATCHTABLE GLOBAL', 'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1590988')
 S_CT_IOS = ('App Store: CATCHTABLE: Book Restaurants (WAD corp), checked 2026-12-24', 'https://apps.apple.com/app/id1639046576')
-S_RAD = ('Radical Storage: Busan storage spots, from ₩5,100/day (checked 2026-12-24)', 'https://radicalstorage.com/storage-list/busan')
+S_RAD = ('Radical Storage: Busan storage spots, from ₩5,100 per bag per day (checked 2026-12-24)', 'https://radicalstorage.com/storage-list/busan')
 URL_CT_IOS = 'https://apps.apple.com/app/id1639046576'
 URL_CT_AND = 'https://play.google.com/store/apps/details?id=kr.co.catchtable.global.catchtable_global'  # Play link as given by VisitKorea
 
@@ -141,7 +141,7 @@ GUIDES = [
               ('길에서 잡기', '부산은 길에서 택시를 잡을 수 있어요. 목적지 한글 이름이나 주소를 폰으로 보여주세요.'),
               ('내릴 때 결제', '도착하면 택시 안 카드 단말기로 결제해요. 통행료는 미터 요금에 더해져요.')])])}},
   # ------------------------------------------------------------------ luggage
-  {'slug': 'luggage-storage', 'area': 'busan-station', 'mod': '2026-12-24', 'src': [S_LUG, S_RAD], 'aff': ['storage', 'hotel'], 'tx': {
+  {'slug': 'luggage-storage', 'area': 'busan-station', 'mod': '2026-12-27', 'src': [S_LUG, S_RAD], 'aff': ['storage', 'hotel'], 'tx': {
     'en': dict(
       title='Luggage storage in Busan (2026): Busan Station, Gimhae Airport, metro lockers and prices — Wherebusan',
       desc='Where to leave your bags in Busan: Zim Carry at Busan Station and Gimhae Airport, metro station lockers from ₩2,000, and other storage spots.',
@@ -472,10 +472,10 @@ AFFS = {
      'zh-TW': ('買之前先做個人色彩診斷（KKday）', '位於 Centum City 的 Beauty Lab，靠近新世界百貨與 Olive Young。基本方案約 40 分鐘（色彩與產品建議，不含上妝）；5 天前可免費取消。可用中文、英文或韓文。價格請看預訂頁。'),
      'ko': ('쇼핑 전에 퍼스널컬러 진단 (KKday)', '센텀시티 Beauty Lab(신세계·올리브영 근처). 기본은 약 40분(컬러·제품 추천, 메이크업은 안 해줘요), 5일 전까지 무료 취소. 영어·중국어·한국어 상담. 가격은 예약 화면에서 확인하세요.')}),
   'storage': ('https://radicalstorage.tpx.lt/nn2f1WvT', {
-     'en': ('Book a storage spot online (Radical Storage)', 'Shops and hotels around Busan that keep bags by the day. Listed from ₩5,100 a day (checked 2026-12-24); check the total at checkout before you pay.'),
-     'zh-TW': ('線上預約寄放點（Radical Storage）', '釜山各地按天寄放行李的商店與飯店。網站標示每天 5,100 韓元起（2026-12-24 確認），付款前請確認結帳總額。'),
-     'ja': ('預け先をネットで予約（Radical Storage）', '釜山各地のお店やホテルで1日単位で荷物を預かってくれます。サイト表示は1日5,100ウォンから（2026-12-24確認）。支払い前に合計額を確認してください。'),
-     'ko': ('보관 장소 온라인 예약 (Radical Storage)', '부산 곳곳의 가게·호텔이 하루 단위로 짐을 맡아줘요. 사이트 표시 하루 5,100원부터(2026-12-24 확인), 결제 전에 총액을 확인하세요.')}),
+     'en': ('Book a storage spot online (Radical Storage)', 'Shops and hotels around Busan that keep bags by the day. Listed from ₩5,100 per bag per day (checked 2026-12-24). The checkout total can add a protection fee, so check it and the pickup hours before you pay.'),
+     'zh-TW': ('線上預約寄放點（Radical Storage）', '釜山各地按天寄放行李的商店與飯店。網站標示每件行李每天 5,100 韓元起（2026-12-24 確認）。結帳總額可能另含保障費，付款前請確認總額與取件時間。'),
+     'ja': ('預け先をネットで予約（Radical Storage）', '釜山各地のお店やホテルで1日単位で荷物を預かってくれます。サイト表示は荷物1個1日5,100ウォンから（2026-12-24確認）。合計額に補償料が加わることがあるので、支払い前に合計額と受け取り時間を確認してください。'),
+     'ko': ('보관 장소 온라인 예약 (Radical Storage)', '부산 곳곳의 가게·호텔이 하루 단위로 짐을 맡아줘요. 사이트 표시 가방 1개당 하루 5,100원부터(2026-12-24 확인). 결제 총액에 보호료가 붙을 수 있으니 결제 전에 총액과 찾는 시간을 확인하세요.')}),
   'esim': ('https://airalo.tpx.lt/AEWnvfuB', {
      'en': ('Data before you land (Airalo eSIM)', 'Taxi apps, maps and translation need data. Unlimited or fixed-GB South Korea plans install before you fly; check when the days start.'),
      'zh-TW': ('落地前先準備網路（Airalo eSIM）', '叫車 App、地圖、翻譯都需要網路。韓國吃到飽或流量方案都能出發前先裝好，請先確認天數何時開始算。'),

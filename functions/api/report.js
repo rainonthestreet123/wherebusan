@@ -4,7 +4,7 @@ import { pageTable, pageLines } from './_affreport.js';
 
 // aff rows: "link@page" (since 12-18), or older "link" / "host" without a page.
 function affLine(rows, total) {
-  if (!total) return '제휴 클릭 0회';
+  if (!total) return '제휴 비콘 클릭(추정) 0회';
   const byLink = {}, byPair = [];
   let old = 0;
   for (const r of rows) {
@@ -14,7 +14,7 @@ function affLine(rows, total) {
     if (page) byPair.push([`${AFF[link]} ← ${page}`, r.n]);
   }
   const top = (o, k) => o.sort((x, y) => y[1] - x[1]).slice(0, k).map(([a, n]) => `${a} ${n}`);
-  const out = [`제휴 클릭 ${total}회` + (Object.keys(byLink).length ? ' (' + top(Object.entries(byLink), 6).join(', ') + ')' : '')];
+  const out = [`제휴 비콘 클릭(추정) ${total}회` + (Object.keys(byLink).length ? ' (' + top(Object.entries(byLink), 6).join(', ') + ')' : '')];
   if (byPair.length) out.push('  어디서 눌렸나: ' + top(byPair, 5).join(', '));
   if (old) out.push(`  구 방식(호스트만, 링크 구분 없음) ${old}`);
   return out.join('\n');
@@ -59,15 +59,16 @@ export async function onRequestGet({ env }) {
   const today = ago(0), d7 = ago(7), d14 = ago(14);
   const W = "day >= ? AND day < ?";
   const q = (sql, ...b) => db.prepare(sql).bind(...b);
+  const SEEN_FROM = '2026-12-25';
   const H = "path NOT LIKE 'aff:%' AND path NOT LIKE 'ref:%' AND path NOT LIKE 'js:%' AND path <> 'bot:'";
   const [tot, prev, cc, pages, aff, bots, allPages, refs, seen, seenPrev] = await db.batch([
     q(`SELECT COALESCE(SUM(n),0) n FROM pv WHERE ${W} AND ${H}`, d7, today),
     q(`SELECT COALESCE(SUM(n),0) n FROM pv WHERE ${W} AND ${H}`, d14, d7),
     q(`SELECT cc, SUM(n) n FROM pv WHERE ${W} AND ${H} GROUP BY cc ORDER BY n DESC LIMIT 4`, d7, today),
-    q(`SELECT path, SUM(n) n FROM pv WHERE ${W} AND ${H} GROUP BY path ORDER BY n DESC LIMIT 5`, d7, today),
+    q(`SELECT substr(path,4) path, SUM(n) n FROM pv WHERE ${W} AND path LIKE 'js:%' GROUP BY path ORDER BY n DESC LIMIT 5`, d7, today),
     q(`SELECT substr(path,5) a, SUM(n) n FROM pv WHERE ${W} AND path LIKE 'aff:%' GROUP BY path ORDER BY n DESC`, d7, today),
     q(`SELECT COALESCE(SUM(n),0) n FROM pv WHERE ${W} AND path = 'bot:'`, d7, today),
-    q(`SELECT path, SUM(n) n FROM pv WHERE ${W} AND ${H} GROUP BY path`, d7, today),
+    q(`SELECT substr(path,4) path, SUM(n) n FROM pv WHERE ${W} AND path LIKE 'js:%' GROUP BY path`, d7, today),
     q(`SELECT substr(path,5) r, SUM(n) n FROM pv WHERE ${W} AND path LIKE 'ref:%' GROUP BY path ORDER BY n DESC`, d7, today),
     q(`SELECT COALESCE(SUM(n),0) n FROM pv WHERE ${W} AND path LIKE 'js:%'`, d7, today),
     q(`SELECT COALESCE(SUM(n),0) n FROM pv WHERE ${W} AND path LIKE 'js:%'`, d14, d7),
@@ -89,10 +90,12 @@ export async function onRequestGet({ env }) {
   const pct = x => n ? Math.round(x / n * 100) + '%' : '0%';
   const lines = [
     `📊 Wherebusan 주간 리포트 (UTC ${d7} ~ ${ago(1)}, 완결된 7일)`,
-    `사람 추정 조회 ${n}회 (그 전 7일 ${p}회) · 걸러낸 봇 ${bots.results[0].n}회 (조회 수, 방문자 수 아님)`,
-    `실제 열람(화면에 2초 이상, 스크립트 실행) ${seen.results[0].n}회 (그 전 7일 ${seenPrev.results[0].n}회)`,
-    cc.results.length ? '국가: ' + cc.results.map(r => `${r.cc} ${pct(r.n)}`).join(', ') : '',
-    pages.results.length ? '많이 본 페이지:\n' + pages.results.map(r => `  ${r.path} ${r.n}`).join('\n') : '',
+    `서버 조회(봇 거른 뒤, 크롤러 섞임) ${n}회 (그 전 7일 ${p}회) · 걸러낸 봇 ${bots.results[0].n}회 (조회 수, 방문자 수 아님)`,
+    // Real-view beacon started 2026-12-25 (UTC, part day): weeks that start before it are partial, and no week-on-week
+    // comparison is shown until both weeks are fully inside the counted period.
+    `실제 열람(화면에 2초 이상, 스크립트 실행, 이벤트 수) ${seen.results[0].n}회` + (d7 < SEEN_FROM ? ` (집계 시작 ${SEEN_FROM}, 일부 기간)` : d14 < SEEN_FROM ? ' (지난주는 집계 전이라 비교 없음)' : ` (그 전 7일 ${seenPrev.results[0].n}회)`),
+    cc.results.length ? '국가(서버 조회 기준): ' + cc.results.map(r => `${r.cc} ${pct(r.n)}`).join(', ') : '',
+    pages.results.length ? '많이 본 페이지(실제 열람):\n' + pages.results.map(r => `  ${r.path} ${r.n}`).join('\n') : '',
     refLine(refs.results, d7),
     affLine(aff.results, affN),
     pageLines(pageTable(allPages.results, aff.results, AFF, AFFPAGES)),

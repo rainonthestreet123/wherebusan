@@ -1,5 +1,5 @@
 // Pure helpers for the weekly report (no D1, no fetch) so they can be tested in CI: node tools/test_report.mjs
-// pvRows: [{path, n}] human page views, affRows: [{a: "link@page" | "link" | "host", n}] affiliate clicks,
+// pvRows: [{path, n}] real views per page (js: beacon rows, prefix stripped), affRows: [{a: "link@page" | "link" | "host", n}] affiliate clicks,
 // AFF: {link: label}, pages: paths whose HTML carries an affiliate row (generated _affpages.js).
 
 // Clicks per page, plus what had to be left out (old host-only rows, unknown links, "?" pages).
@@ -40,17 +40,17 @@ export function pageTable(pvRows, affRows, AFF, pages) {
   };
 }
 
-// Telegram lines. "조회당 제휴 클릭" is clicks / views (can pass 100% with repeat clicks) — not a purchase rate.
+// Telegram lines. "열람당 클릭" is beacon clicks / real-view events (two different event streams, can pass 100%) — not a visitor conversion or purchase rate.
 export function pageLines(t, top = 5) {
   if (!t.rows.length && !t.extra.length) return '';
   const pct = r => r.rate === null ? '-' : (r.rate * 100).toFixed(1) + '%';
-  const out = [`제휴 페이지 ${t.rows.length}곳: 조회 ${t.pv} · 제휴 클릭 ${t.clicks}` + (t.pv ? ` · 조회당 제휴 클릭 ${(t.clicks / t.pv * 100).toFixed(1)}%` : '')];
+  const out = [`제휴 페이지 ${t.rows.length}곳: 실제 열람 ${t.pv} · 비콘 클릭 ${t.clicks}` + (t.pv >= 20 ? ` · 열람당 클릭 ${(t.clicks / t.pv * 100).toFixed(1)}% (이벤트 비율)` : t.pv ? ' (표본 적음, 비율 생략)' : '')];
   for (const r of t.rows.slice(0, top).filter(r => r.pv || r.clicks)) {
-    out.push(`  ${r.path} 조회 ${r.pv} · 클릭 ${r.clicks} · ${pct(r)}${r.small ? ' (표본 적음)' : ''}`);
+    out.push(`  ${r.path} 열람 ${r.pv} · 클릭 ${r.clicks}` + (r.small ? ' (표본 적음, 비율 생략)' : ` · ${pct(r)}`));
   }
   const notes = [];
-  if (t.zeroClick20) notes.push(`조회 20 이상인데 클릭 0: ${t.zeroClick20}곳`);
-  if (t.noViews) notes.push(`조회 0: ${t.noViews}곳`);
+  if (t.zeroClick20) notes.push(`열람 20 이상인데 클릭 0: ${t.zeroClick20}곳`);
+  if (t.noViews) notes.push(`열람 0: ${t.noViews}곳`);
   if (t.extra.length) notes.push(`목록 밖 페이지 클릭 ${t.extraClicks} (${t.extra.slice(0, 3).map(r => `${r.path} ${r.clicks}`).join(', ')})`);
   if (t.unknown) notes.push(`출처 페이지 없음/? 클릭 ${t.unknown}`);
   if (t.old) notes.push(`구 방식(호스트만) 클릭 ${t.old}`);
