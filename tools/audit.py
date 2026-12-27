@@ -153,7 +153,7 @@ for p in sorted(ROOT.glob('*/guide/*/index.html')):
         ld = [(q['name'], q['acceptedAnswer']['text']) for q in faq[0]['mainEntity']]
         if ld != shown:
             errors.append(f'{p.relative_to(ROOT)}: FAQPage text differs from the page')
-    if re.search(r'\[\[[a-z0-9-]+\|', h):
+    if re.search(r'\[\[[a-z0-9-]+(#[a-z0-9-]+)?\|', h):
         errors.append(f'{p.relative_to(ROOT)}: unrendered [[link]] markup')
     links = re.findall(r'<small>[^<]*?<a href="/([^/"]+)/guide/([^/"]+)/">', h)
     if any(lg != lang for lg, _ in links):
