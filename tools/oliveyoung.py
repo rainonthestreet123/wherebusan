@@ -62,6 +62,11 @@ AREA = {
 # Official overseas store, linked from Olive Young's corporate site (corp.oliveyoung.com/en/business/global, checked 2026-12-25). Not an affiliate link.
 GLOBAL_URL = 'https://global.oliveyoung.com/'
 
+# Small line under the Olive Young link on the shopping page (#50): what that page covers, no numbers.
+OY_SUB = {'en': 'Stores by area, 2026 award picks and the corners visitors head for.',
+          'zh-TW': '各區門市、2026 年度大賞得獎品、外國旅客常逛的專區。',
+          'ja': 'エリア別の店舗、2026アワード受賞アイテム、旅行者がよく行くコーナー。',
+          'ko': '동네별 매장, 2026 어워즈 수상템, 외국인이 많이 들르는 코너.'}
 OY_LINK = {'en': 'Olive Young in Busan: store guide', 'zh-TW': '釜山 Olive Young 攻略', 'ja': '釜山オリーブヤング・ガイド', 'ko': '부산 올리브영 가이드'}
 
 TX = {
