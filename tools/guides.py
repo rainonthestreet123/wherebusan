@@ -566,12 +566,19 @@ AREA_GUIDES = {
   'busan-station': ['gyeongju-day-trip', 'luggage-storage', 'transit-card'],
   'nampo': ['visit-busan-pass', 'paying-by-card'],
   'jagalchi': ['paying-by-card', 'restaurant-reservation'],
-  'gamcheon': ['taxi', 'transit-card'],
-  'huinnyeoul': ['taxi', 'transit-card'],
+  'gamcheon': ['taxi', 'transit-card', 'visit-busan-pass'],
+  'huinnyeoul': ['taxi', 'transit-card', 'visit-busan-pass'],
   'songdo': ['visit-busan-pass', 'transit-card'],
-  'taejongdae': ['taxi', 'transit-card'],
+  'taejongdae': ['taxi', 'transit-card', 'visit-busan-pass'],
   'centum': ['paying-by-card', 'transit-card'],
   'songjeong': ['taxi', 'transit-card'],
   'haedong-yonggungsa': ['visit-busan-pass', 'taxi'],
   'gimhae-airport': ['gimhae-airport-to-city', 'gimhae-late-arrival', 'busan-esim'],
 }
+# Sightseeing areas where the pass link opens the calculator with an optional-use note (#50, GPT 12/27):
+# worded as "if you plan several paid attractions", never implying the area itself is covered by the pass.
+AREA_PASS_CALC = {'gamcheon', 'huinnyeoul', 'taejongdae'}
+AREA_PASS_NOTE = {'en': 'Visiting several paid attractions on the same trip? Check whether a pass pays off for your plan.',
+                  'zh-TW': '同一趟要去好幾個收費景點嗎？算算通票對你的行程划不划算。',
+                  'ja': '同じ旅行で有料の観光施設をいくつか回るなら、パスが得になるか計算してみましょう。',
+                  'ko': '이번 여행에 유료 관광지를 여러 곳 갈 계획이면, 패스가 내 일정에 이득인지 계산해 보세요.'}

@@ -239,7 +239,9 @@ def main():
                    + (f'<div class="list"><div class="rows">{aff_row(lang, "hotel/" + k if k in winter.HOTEL_ALT else "hotel")}</div><p class="note">{e(AFF[lang])}</p></div>' if k in HOTEL_AREAS else '')
                    + (f'<div class="list"><div class="rows">{aff_row(lang, AREA_AFF[k])}</div><p class="note">{e(AFF[lang])}</p></div>' if k in AREA_AFF else '')
                    + (f'<div class="list"><div class="sh"><h2>{e(guides.SEE_H[lang])}</h2></div><nav class="rows">'
-                      + ''.join(f'<a class="row" href="/{sl}/guide/{g}/"><span class="rt"><b>{e(guides.NAMES[g][lang])}</b></span><span class="chev"></span></a>' for g in guides.AREA_GUIDES.get(k, []))
+                      + ''.join(f'<a class="row" href="/{sl}/guide/{g}/#calc"><span class="rt"><b>{e(guides.NAMES[g][lang])}</b><small>{e(guides.AREA_PASS_NOTE[lang])}</small></span><span class="chev"></span></a>'
+                                if g == 'visit-busan-pass' and k in guides.AREA_PASS_CALC else
+                                f'<a class="row" href="/{sl}/guide/{g}/"><span class="rt"><b>{e(guides.NAMES[g][lang])}</b></span><span class="chev"></span></a>' for g in guides.AREA_GUIDES.get(k, []))
                       + '</nav></div>' if guides.AREA_GUIDES.get(k) else '')
                    + area_links(lang))
             page(f'{sl}/{k}', lang, head(lang, title, desc, url, f'{k}/', ld), {'lang': lang, 'area': k}, seo)
@@ -254,6 +256,8 @@ def main():
             place, what = names[lang]
             link = f'<a href="/{sl}/{k}/">{e(sx["toilets"])} →</a>' if k else ''
             where += f'<div class="row"><span class="rt"><b>{e(place)}</b><small>{e(what)} {link}</small></span></div>'
+        # Shoppers who land here get a path to the Olive Young store guide (#50: most-shown page, no in-page link before).
+        where += f'<a class="row" href="/{sl}/olive-young/"><span class="rt"><b>{e(oliveyoung.OY_LINK[lang])}</b><small>{e(oliveyoung.OY_SUB[lang])}</small></span><span class="chev"></span></a>'
         online = ''
         for name, what, href in sx['online']:
             if href:
