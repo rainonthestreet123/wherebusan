@@ -7,6 +7,7 @@ Break-even sums are plain addition of the listed adult prices; keep them in step
 S_VBP = ('Visit Busan Pass official site: pass prices (checked 2026-12-18)', 'https://www.visitbusanpass.com/')
 S_VBPA = ('Visit Busan Pass official site: attraction pages and regular adult prices (checked 2026-12-18)', 'https://www.visitbusanpass.com/attractions')
 S_VBPW = ('Visit Busan Pass official site: what the pass is (physical card = top-up transport card; mobile pass)', 'https://www.visitbusanpass.com/visitBusanPass')
+S_VBPN = ('Visit Busan Pass official notice: free attractions ending 2026-12-31 (posted 2026-12-07, checked 2026-12-29)', 'https://www.visitbusanpass.com/service/notice_detail?id=PS0000001109')
 S_KLN = ('Klook Visit Busan Pass page: facility notice (Suyeongman yacht unavailable), checked 2026-12-18', 'https://www.klook.com/activity/81576-visit-busan-pass/')
 S_BUSAN = ('Busan City notice (16 Feb 2024): Visit Busan Pass types and BIG3/BIG5 validity', 'https://www.busan.go.kr/eng/bsnews01/1610727')
 S_FUP = ('Airalo: unlimited data plans fair use policy, 3 GB per 24 h then 1 Mbps (checked 2026-12-20)', 'https://www.airalo.com/ko/m/resources/unlimited-data-plans-fair-use-policy')
@@ -70,7 +71,7 @@ CALC_TX = {
 
 GUIDES = [
   # ------------------------------------------------------------------ Visit Busan Pass
-  {'slug': 'visit-busan-pass', 'area': 'haeundae', 'src': [S_VBP, S_VBPA, S_VBPW, S_BUSAN, S_KLN], 'pass': True, 'mod': '2026-12-26', 'buy_at': 0, 'calc_at': 0, 'pass_at': [3],
+  {'slug': 'visit-busan-pass', 'area': 'haeundae', 'src': [S_VBP, S_VBPA, S_VBPW, S_BUSAN, S_VBPN, S_KLN], 'pass': True, 'mod': '2026-12-29', 'buy_at': 0, 'calc_at': 0, 'pass_at': [3],
    'see': ['transit-card', 'busan-esim'], 'tx': {
     'en': dict(
       title='Is the Visit Busan Pass worth it? (2026) Prices, break-even math and which pass to pick — Wherebusan',
@@ -86,7 +87,7 @@ GUIDES = [
               ('Who can buy, and children', 'Sold to foreign visitors: Klook says it is not for Korean passport holders, and the official site takes only overseas-issued cards. The pass costs the same at every age, while child tickets are cheaper (Lotte World ₩35,000), so compare child tickets before buying a pass for a child.'),
               ('Weekends', 'Some prices go up at weekends, for example Arte Museum ₩25,000 instead of ₩22,000.'),
               ('The 24 hours start at your first attraction', 'Start early and group attractions by area: Gijang (Lotte World, luge), Haeundae (BUSAN X the SKY, Beach Train, Spaland), Songdo and Nampo (Cable Car, Busan Tower).'),
-              ('Check before you go', 'Klook shows a notice that Suyeongman yacht operations are currently unavailable, so yachts are not in the calculator. Some places, such as SEA LIFE, give a discount rather than free entry. Opening days change; check each attraction on the official site.')]),
+              ('Check before you go', 'Official notice (posted 2026-12-07): from 2027-01-01 the pass no longer gives free entry to Taejongdae Danubi Train, Busan Diamond Bay Yacht, Surfholic Dadaepo and the Nakdong River Eco Tour Cruise (last free day 2026-12-31). These four attractions are not in the calculator. Do not count them as free admissions when estimating your 2027 pass savings. Klook shows a notice that Suyeongman yacht operations are currently unavailable, so yachts are not in the calculator. Some places, such as SEA LIFE, give a discount rather than free entry. Opening days change; check each attraction on the official site.')]),
             ('Pass prices (official site, 18 Dec 2026)', [
               ('24H: ₩55,000', 'Free entry to the included attractions for 24 hours, counted from your first attraction.'),
               ('48H: ₩85,000', 'The same, for 48 hours.'),
@@ -111,7 +112,7 @@ GUIDES = [
               ('誰能買、帶小孩', '這是給外國旅客的商品：Klook 註明韓國護照持有人不能購買，官方網站只收海外發行的信用卡。通票不分年齡同價，但兒童門票比較便宜（樂天世界 35,000 韓元），幫小孩買之前請先比較兒童票。'),
               ('週末', '有些景點週末比較貴，例如 Arte Museum 是 25,000 韓元，平日 22,000 韓元。'),
               ('24 小時從第一個景點開始算', '早點出發，按區域排：機張（樂天世界、斜坡滑車）、海雲台（BUSAN X the SKY、海邊列車、Spaland）、松島與南浦（纜車、釜山塔）。'),
-              ('出發前確認', 'Klook 公告目前水營灣遊艇暫停營運，所以計算機沒有放遊艇。像 SEA LIFE 這類景點是折扣而不是免費。營業日會變動，請在官方網站確認各景點。')]),
+              ('出發前確認', '官方公告（2026-12-07）：2027-01-01 起，太宗台 Danubi 列車、釜山 Diamond Bay 遊艇、Surfholic 多大浦、洛東江生態探訪船不再可用通行證免費入場（最後一天 2026-12-31）。這四處不在計算器裡；估算 2027 年通行證可省多少時，請不要把它們算成免費入場。Klook 公告目前水營灣遊艇暫停營運，所以計算機沒有放遊艇。像 SEA LIFE 這類景點是折扣而不是免費。營業日會變動，請在官方網站確認各景點。')]),
             ('通票價格（官方網站，2026/12/18）', [
               ('24H：55,000 韓元', '從第一個景點入場起 24 小時內，合作景點免費入場。'),
               ('48H：85,000 韓元', '同上，48 小時。'),
@@ -136,7 +137,7 @@ GUIDES = [
               ('買える人・子ども', '外国人旅行者向けです。Klookは韓国のパスポート所持者は購入不可、公式サイトは海外発行カードのみ。パスは年齢に関係なく同じ料金ですが、子どものチケットは安い（ロッテワールド35,000ウォン）ので、子どもの分は個別チケットと比べてから。'),
               ('週末', '週末に上がる施設もあります。例：アルテミュージアムは平日22,000ウォン、週末25,000ウォン。'),
               ('24時間は最初の施設から', '早めに出て、エリアごとに回りましょう：機張（ロッテワールド、リュージュ）、海雲台（BUSAN X the SKY、海辺列車、スパランド）、松島・南浦（ケーブルカー、釜山タワー）。'),
-              ('行く前に確認', 'Klookに水営湾のヨット運航中止のお知らせがあるため、ヨットは計算機に入れていません。SEA LIFEのように無料ではなく割引の施設もあります。営業日は変わるので、各施設を公式サイトで確認してください。')]),
+              ('行く前に確認', '公式のお知らせ（2026-12-07掲載）：2027-01-01から、太宗台ダヌビ列車、釜山ダイヤモンドベイヨット、サーフホリック多大浦、洛東江生態探訪船はパスで無料入場できなくなります（無料は2026-12-31まで）。この4か所は計算機に入っていません。2027年のパスでいくら得になるかを計算するときは、無料入場として数えないでください。Klookに水営湾のヨット運航中止のお知らせがあるため、ヨットは計算機に入れていません。SEA LIFEのように無料ではなく割引の施設もあります。営業日は変わるので、各施設を公式サイトで確認してください。')]),
             ('パスの料金（公式サイト、2026年12月18日）', [
               ('24H：55,000ウォン', '最初のスポットに入った時から24時間、対象スポットに無料で入れます。'),
               ('48H：85,000ウォン', '同じく48時間。'),
@@ -161,7 +162,7 @@ GUIDES = [
               ('누가 살 수 있나·아이', '외국인 여행객용 상품이에요. 클룩은 한국 여권 소지자는 구매 불가라고 하고, 공식 사이트는 해외 발급 카드로만 결제돼요. 패스는 나이와 상관없이 같은 값인데 어린이 입장권은 더 싸서(롯데월드 35,000원), 아이 몫은 개별 입장권과 먼저 비교하세요.'),
               ('주말', '주말에 오르는 곳도 있어요. 예: 아르떼뮤지엄 주중 22,000원, 주말 25,000원.'),
               ('24시간은 첫 입장부터', '일찍 나가서 동네별로 묶으세요: 기장(롯데월드·루지), 해운대(부산엑스더스카이·해변열차·스파랜드), 송도·남포(케이블카·부산타워).'),
-              ('가기 전에 확인', '클룩에 수영만 요트 운항 중단 공지가 있어서 요트는 계산기에서 뺐어요. 씨라이프처럼 무료가 아니라 할인인 곳도 있어요. 운영일이 바뀌니 공식 사이트에서 곳곳 확인하세요.')]),
+              ('가기 전에 확인', '공식 공지(2026-12-07 게시): 2027-01-01부터 태종대 다누비열차, 부산 다이아몬드베이 요트, 서프홀릭 다대포, 낙동강 생태탐방선은 패스로 무료 입장이 안 됩니다(무료는 2026-12-31까지). 이 4곳은 계산기에 포함되어 있지 않으며, 2027년 패스 이용에 따른 절약액을 계산할 때 무료 입장 혜택으로 포함하지 마세요. 클룩에 수영만 요트 운항 중단 공지가 있어서 요트는 계산기에서 뺐어요. 씨라이프처럼 무료가 아니라 할인인 곳도 있어요. 운영일이 바뀌니 공식 사이트에서 곳곳 확인하세요.')]),
             ('패스 가격 (공식 사이트, 2026-12-18)', [
               ('24H: 55,000원', '첫 관광지 입장부터 24시간 동안 제휴 관광지 무료 입장.'),
               ('48H: 85,000원', '같은 조건으로 48시간.'),
