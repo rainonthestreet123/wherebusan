@@ -4,6 +4,7 @@ Sources are listed on each page. Only facts found in those sources are stated.
 """
 
 S_METRO = ('Busan City: card payments at Busan Metro ticket machines (2026-11-18)', 'https://www.busan.go.kr/eng/bsnews01/1764153')
+S_CASHLESS = ('Busan Seo-gu: cashless city buses from 2027-01-01, 146 routes except 2000 (posted 2026-12-21, checked 2026-12-30)', 'https://www.bsseogu.go.kr/board/view.bsseogu?boardId=BBS_0000039&contentsSid=1&dataSid=278720&menuCd=DOM_000000103001012000&paging=ok&startPage=1')
 S_PAY = ('Cities Insider: Busan payment methods (2026)', 'https://citiesinsider.com/country/south-korea/busan/payment-methods/ko')
 S_KAKAO = ('Seoul Start: Kakao T in English', 'https://seoulstart.com/guides/kakao-t-guide')
 S_KRIDE = ('Korea Times: Kakao Mobility launches k.ride for foreigners', 'https://www.koreatimes.co.kr/business/companies/20240604/kakao-mobility-unveils-taxi-hailing-app-tailored-for-foreigners-in-south-korea')
@@ -37,7 +38,7 @@ SRC = {'en': 'Sources', 'zh-TW': '資料來源', 'ja': '出典', 'ko': '출처'}
 
 GUIDES = [
   # ------------------------------------------------------------------ transit card
-  {'slug': 'transit-card', 'area': 'seomyeon', 'src': [S_METRO, S_PAY], 'pass': True, 'tx': {
+  {'slug': 'transit-card', 'area': 'seomyeon', 'src': [S_METRO, S_CASHLESS, S_PAY], 'pass': True, 'tx': {
     'en': dict(
       title='Busan metro tickets and transport cards for tourists (2026): card payment, T-money, WOWPASS — Wherebusan',
       desc='How to ride the Busan Metro as a tourist: single tickets now take Visa, Mastercard, JCB and Apple Pay, plus T-money, Cashbee and WOWPASS for buses.',
@@ -50,7 +51,7 @@ GUIDES = [
               ('T-money, Cashbee, ezL', 'T-money works nationwide, and Cashbee and ezL are common in Busan. Buy a physical card and top it up with cash.'),
               ('iPhone users', 'Mobile T-money needs a Korean bank account on iPhone, so most tourists use a physical card.'),
               ('Tourist cards', 'WOWPASS costs ₩5,000 to issue. NAMANE costs ₩7,000 and can carry your photo.'),
-              ('Buses', 'Cashless buses are being rolled out, so have a transport card ready before you board.'),
+              ('Buses', 'From January 1, 2027, Busan city buses on 146 routes (all except route 2000) no longer take cash, so top up a transport card before you board. Without a card you can still get on: the driver gives you a fare payment notice.'),
               ('Visiting attractions too?', 'The Visit Busan Pass physical card also works as a top-up transport card (fares extra). Check in the [[visit-busan-pass#calc|pass calculator]] whether it pays off for your plan.')])]),
     'zh-TW': dict(
       title='釜山地鐵車票與交通卡攻略（2026）：刷卡買票、T-money、WOWPASS｜Wherebusan',
@@ -64,7 +65,7 @@ GUIDES = [
               ('T-money、Cashbee、ezL', 'T-money 全國通用，Cashbee 和 ezL 在釜山也很常見。購買實體卡後用現金儲值。'),
               ('iPhone 使用者', 'iPhone 的行動 T-money 需要韓國銀行帳戶，所以大多數旅客用實體卡。'),
               ('觀光客專用卡', 'WOWPASS 發卡費 5,000 韓元；NAMANE 7,000 韓元，可以印上自己的照片。'),
-              ('公車', '釜山正在推行不收現金的公車，上車前請先準備好交通卡。'),
+              ('公車', '2027 年 1 月 1 日起，釜山市區公車 146 條路線（2000 路除外）不再收現金，上車前請先把交通卡儲值好。沒有卡也能先上車，司機會給你一張車資繳納說明。'),
               ('也要去景點？', 'Visit Busan Pass 的實體卡也能當儲值交通卡用（車資另付）。用[[visit-busan-pass#calc|通票計算機]]算算你的行程划不划算。')])]),
     'ja': dict(
       title='釜山地下鉄のきっぷと交通カード（2026）：カードで買う方法、T-money、WOWPASS｜Wherebusan',
@@ -78,7 +79,7 @@ GUIDES = [
               ('T-money・Cashbee・ezL', 'T-money は全国で使え、釜山では Cashbee と ezL もよく見かけます。実物のカードを買って現金でチャージします。'),
               ('iPhone の人', 'iPhone のモバイル T-money は韓国の銀行口座が必要なので、旅行者はほとんど実物カードを使います。'),
               ('旅行者向けカード', 'WOWPASS は発行費 5,000ウォン、NAMANE は 7,000ウォンで自分の写真を入れられます。'),
-              ('バス', '現金が使えないバスが増えているので、乗る前に交通カードを用意してください。'),
+              ('バス', '2027年1月1日から、釜山の市内バス146路線（2000番を除く）で現金が使えなくなります。乗る前に交通カードをチャージしておきましょう。カードがなくても先に乗れて、運転手から運賃納付の案内書を受け取れます。'),
               ('観光施設にも行く？', 'ビジット釜山パスの実物カードはチャージ式の交通カードとしても使えます（運賃は別）。[[visit-busan-pass#calc|パスの計算機]]で予定に合うか確かめましょう。')])]),
     'ko': dict(
       title='부산 지하철 승차권·교통카드 외국인 안내 (2026): 카드 결제, 티머니, WOWPASS | Wherebusan',
@@ -92,7 +93,7 @@ GUIDES = [
               ('티머니·캐시비·이즐', '티머니는 전국에서 쓰고, 부산에선 캐시비·이즐도 흔해요. 실물 카드를 사서 현금으로 충전해요.'),
               ('아이폰 사용자', '아이폰 모바일 티머니는 한국 은행 계좌가 있어야 해서 관광객은 대부분 실물 카드를 써요.'),
               ('관광객용 카드', 'WOWPASS 발급비 5,000원, NAMANE 7,000원(카드에 사진 넣기 가능).'),
-              ('버스', '현금 안 받는 버스가 늘고 있으니 타기 전에 교통카드를 준비하세요.'),
+              ('버스', '2027년 1월 1일부터 부산 시내버스 146개 노선(2000번 제외)은 현금을 받지 않아요. 타기 전에 교통카드를 충전해 두세요. 카드가 없어도 먼저 탈 수 있고, 기사에게 요금 납부 안내서를 받아요.'),
               ('관광지도 갈 거면', '외국인 여행객용 비짓부산패스는 실물 카드를 충전식 교통카드로도 쓸 수 있어요(교통비 별도). [[visit-busan-pass#calc|패스 본전 계산기]]로 내 일정에 이득인지 확인해 보세요.')])])}},
   # ------------------------------------------------------------------ taxi
   {'slug': 'taxi', 'area': 'haeundae', 'src': [S_KAKAO, S_KRIDE], 'aff': ['transfer', 'esim', 'yesim'], 'tx': {
