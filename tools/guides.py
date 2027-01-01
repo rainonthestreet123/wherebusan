@@ -40,8 +40,8 @@ GUIDES = [
   # ------------------------------------------------------------------ transit card
   {'slug': 'transit-card', 'area': 'seomyeon', 'src': [S_METRO, S_CASHLESS, S_PAY], 'pass': True, 'tx': {
     'en': dict(
-      title='Busan metro tickets and transport cards for tourists (2026): card payment, T-money, WOWPASS — Wherebusan',
-      desc='How to ride the Busan Metro as a tourist: single tickets now take Visa, Mastercard, JCB and Apple Pay, plus T-money, Cashbee and WOWPASS for buses.',
+      title='Busan metro tickets and transport cards for tourists (2027): cashless buses, card payment, T-money, WOWPASS — Wherebusan',
+      desc='From January 1, 2027 Busan city buses take no cash: top up T-money, Cashbee or WOWPASS first. Metro single tickets take Visa, Mastercard, JCB and Apple Pay.',
       h1='Busan metro tickets and transport cards',
       lead='Short answer: for a few metro rides, buy single tickets with your foreign card. If you will also take buses, get a T-money or WOWPASS card.',
       secs=[('Single tickets', [
@@ -54,8 +54,8 @@ GUIDES = [
               ('Buses', 'From January 1, 2027, Busan city buses on 146 routes (all except route 2000) no longer take cash, so top up a transport card before you board. Without a card you can still get on: the driver gives you a fare payment notice.'),
               ('Visiting attractions too?', 'The Visit Busan Pass physical card also works as a top-up transport card (fares extra). Check in the [[visit-busan-pass#calc|pass calculator]] whether it pays off for your plan.')])]),
     'zh-TW': dict(
-      title='釜山地鐵車票與交通卡攻略（2026）：刷卡買票、T-money、WOWPASS｜Wherebusan',
-      desc='觀光客怎麼搭釜山地鐵：單程票現在可以用 Visa、Mastercard、JCB、Apple Pay 購買，搭公車則準備 T-money、Cashbee 或 WOWPASS。',
+      title='釜山地鐵車票與交通卡攻略（2027）：公車不收現金、刷卡買票、T-money、WOWPASS｜Wherebusan',
+      desc='2027 年 1 月 1 日起釜山市區公車不收現金，上車前先儲值 T-money、Cashbee 或 WOWPASS。地鐵單程票可用 Visa、Mastercard、JCB、Apple Pay 購買。',
       h1='釜山地鐵車票與交通卡',
       lead='先說結論：只搭幾次地鐵，用海外信用卡買單程票就好；如果也要搭公車，準備一張 T-money 或 WOWPASS。',
       secs=[('單程票', [
@@ -68,8 +68,8 @@ GUIDES = [
               ('公車', '2027 年 1 月 1 日起，釜山市區公車 146 條路線（2000 路除外）不再收現金，上車前請先把交通卡儲值好。沒有卡也能先上車，司機會給你一張車資繳納說明。'),
               ('也要去景點？', 'Visit Busan Pass 的實體卡也能當儲值交通卡用（車資另付）。用[[visit-busan-pass#calc|通票計算機]]算算你的行程划不划算。')])]),
     'ja': dict(
-      title='釜山地下鉄のきっぷと交通カード（2026）：カードで買う方法、T-money、WOWPASS｜Wherebusan',
-      desc='旅行者向け釜山地下鉄の乗り方。1回券は Visa・Mastercard・JCB・Apple Pay で買えるようになりました。バスには T-money・Cashbee・WOWPASS を。',
+      title='釜山地下鉄のきっぷと交通カード（2027）：バスは現金不可、カードで買う方法、T-money、WOWPASS｜Wherebusan',
+      desc='2027年1月1日から釜山の市内バスは現金が使えません。乗る前に T-money・Cashbee・WOWPASS をチャージ。地下鉄の1回券は Visa・Mastercard・JCB・Apple Pay で買えます。',
       h1='釜山地下鉄のきっぷと交通カード',
       lead='結論：地下鉄に数回乗るだけなら、海外カードで1回券を買えばOK。バスにも乗るなら T-money か WOWPASS を用意しましょう。',
       secs=[('1回券', [
@@ -82,8 +82,8 @@ GUIDES = [
               ('バス', '2027年1月1日から、釜山の市内バス146路線（2000番を除く）で現金が使えなくなります。乗る前に交通カードをチャージしておきましょう。カードがなくても先に乗れて、運転手から運賃納付の案内書を受け取れます。'),
               ('観光施設にも行く？', 'ビジット釜山パスの実物カードはチャージ式の交通カードとしても使えます（運賃は別）。[[visit-busan-pass#calc|パスの計算機]]で予定に合うか確かめましょう。')])]),
     'ko': dict(
-      title='부산 지하철 승차권·교통카드 외국인 안내 (2026): 카드 결제, 티머니, WOWPASS | Wherebusan',
-      desc='외국인 관광객 부산 지하철 타는 법. 1회권은 해외 Visa·Mastercard·JCB·애플페이로 살 수 있고, 버스는 티머니·캐시비·WOWPASS를 준비하세요.',
+      title='부산 지하철 승차권·교통카드 외국인 안내 (2027): 현금 없는 버스, 카드 결제, 티머니, WOWPASS | Wherebusan',
+      desc='2027년 1월 1일부터 부산 시내버스는 현금을 안 받아요. 타기 전에 티머니·캐시비·WOWPASS를 충전하세요. 지하철 1회권은 해외 Visa·Mastercard·JCB·애플페이로 살 수 있어요.',
       h1='부산 지하철 승차권과 교통카드',
       lead='결론부터: 지하철 몇 번만 탈 거면 해외카드로 1회권을 사면 돼요. 버스도 탈 거면 티머니나 WOWPASS를 준비하세요.',
       secs=[('1회권', [
@@ -549,7 +549,7 @@ for _g in GUIDES:  # link the existing guides to the new ones
     if _g['slug'] == 'transit-card':
         _g.setdefault('see', []).append('visit-busan-pass')
         _g['src'] = _g['src'] + [_gb.S_VBPW]  # the pass card doubles as a top-up transport card (row added for #50)
-        _g['mod'] = '2026-12-26'
+        _g['mod'] = '2027-01-01'
 # Denser cross-links between guides (#15): each pair below links both ways where it helps a reader.
 SEE_MORE = {'gyeongju-day-trip': ['visit-busan-pass'], 'visit-busan-pass': ['gyeongju-day-trip'],
             'gimhae-late-arrival': ['busan-esim'], 'busan-esim': ['gimhae-late-arrival'],

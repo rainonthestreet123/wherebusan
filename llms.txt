@@ -6,7 +6,7 @@ Every guide starts with a short answer, gives prices and times with the date the
 
 ## Guides (English)
 
-- [Busan metro tickets and transport cards](https://wherebusan.com/en/guide/transit-card/): How to ride the Busan Metro as a tourist: single tickets now take Visa, Mastercard, JCB and Apple Pay, plus T-money, Cashbee and WOWPASS for buses.
+- [Busan metro tickets and transport cards](https://wherebusan.com/en/guide/transit-card/): From January 1, 2027 Busan city buses take no cash: top up T-money, Cashbee or WOWPASS first. Metro single tickets take Visa, Mastercard, JCB and Apple Pay.
 - [Taxis in Busan](https://wherebusan.com/en/guide/taxi/): Calling a taxi in Busan without a Korean phone number: k.ride for foreigners, Kakao T with a foreign card, or flag one down and pay the driver by card.
 - [Luggage storage in Busan](https://wherebusan.com/en/guide/luggage-storage/): Where to leave your bags in Busan: Zim Carry at Busan Station and Gimhae Airport, metro station lockers from ₩2,000, and other storage spots.
 - [Paying in Busan with a foreign card](https://wherebusan.com/en/guide/paying-by-card/): Where your Visa, Mastercard, JCB or Apple Pay works in Busan and where you still need cash: metro, buses, taxis, shops and traditional markets.
@@ -19,7 +19,7 @@ Every guide starts with a short answer, gives prices and times with the date the
 
 ## Guides (繁體中文)
 
-- [釜山地鐵車票與交通卡](https://wherebusan.com/zh-tw/guide/transit-card/): 觀光客怎麼搭釜山地鐵：單程票現在可以用 Visa、Mastercard、JCB、Apple Pay 購買，搭公車則準備 T-money、Cashbee 或 WOWPASS。
+- [釜山地鐵車票與交通卡](https://wherebusan.com/zh-tw/guide/transit-card/): 2027 年 1 月 1 日起釜山市區公車不收現金，上車前先儲值 T-money、Cashbee 或 WOWPASS。地鐵單程票可用 Visa、Mastercard、JCB、Apple Pay 購買。
 - [釜山計程車](https://wherebusan.com/zh-tw/guide/taxi/): 沒有韓國門號也能在釜山叫車：外國人專用 k.ride、Kakao T 綁海外信用卡，或路邊攔車下車時刷卡。
 - [釜山寄放行李](https://wherebusan.com/zh-tw/guide/luggage-storage/): 在釜山哪裡寄行李：釜山站與金海機場的 Zim Carry、地鐵站置物櫃 2,000 韓元起，以及其他寄放點。
 - [在釜山用海外信用卡付款](https://wherebusan.com/zh-tw/guide/paying-by-card/): 在釜山哪裡可以用 Visa、Mastercard、JCB、Apple Pay，哪裡還需要現金：地鐵、公車、計程車、商店、傳統市場。
@@ -32,7 +32,7 @@ Every guide starts with a short answer, gives prices and times with the date the
 
 ## Guides (日本語)
 
-- [釜山地下鉄のきっぷと交通カード](https://wherebusan.com/ja/guide/transit-card/): 旅行者向け釜山地下鉄の乗り方。1回券は Visa・Mastercard・JCB・Apple Pay で買えるようになりました。バスには T-money・Cashbee・WOWPASS を。
+- [釜山地下鉄のきっぷと交通カード](https://wherebusan.com/ja/guide/transit-card/): 2027年1月1日から釜山の市内バスは現金が使えません。乗る前に T-money・Cashbee・WOWPASS をチャージ。地下鉄の1回券は Visa・Mastercard・JCB・Apple Pay で買えます。
 - [釜山のタクシー](https://wherebusan.com/ja/guide/taxi/): 韓国の電話番号なしで釜山のタクシーを呼ぶ方法。外国人向け k.ride、海外カードを登録した Kakao T、または流しのタクシーで降車時にカード払い。
 - [釜山の荷物預け](https://wherebusan.com/ja/guide/luggage-storage/): 釜山で荷物を預ける場所。釜山駅と金海空港の Zim Carry、地下鉄駅のロッカーは 2,000ウォンから、そのほかの預け先。
 - [釜山で海外カードを使う](https://wherebusan.com/ja/guide/paying-by-card/): 釜山で Visa・Mastercard・JCB・Apple Pay が使える場所と、まだ現金が必要な場所：地下鉄、バス、タクシー、お店、伝統市場。
@@ -45,7 +45,7 @@ Every guide starts with a short answer, gives prices and times with the date the
 
 ## Guides (한국어)
 
-- [부산 지하철 승차권과 교통카드](https://wherebusan.com/ko/guide/transit-card/): 외국인 관광객 부산 지하철 타는 법. 1회권은 해외 Visa·Mastercard·JCB·애플페이로 살 수 있고, 버스는 티머니·캐시비·WOWPASS를 준비하세요.
+- [부산 지하철 승차권과 교통카드](https://wherebusan.com/ko/guide/transit-card/): 2027년 1월 1일부터 부산 시내버스는 현금을 안 받아요. 타기 전에 티머니·캐시비·WOWPASS를 충전하세요. 지하철 1회권은 해외 Visa·Mastercard·JCB·애플페이로 살 수 있어요.
 - [부산 택시](https://wherebusan.com/ko/guide/taxi/): 한국 번호 없이 부산에서 택시 부르기: 외국인용 k.ride, 해외카드 등록한 카카오T, 또는 길에서 잡고 내릴 때 카드 결제.
 - [부산 짐보관](https://wherebusan.com/ko/guide/luggage-storage/): 부산에서 짐 맡기는 곳: 부산역·김해공항 짐캐리, 지하철 물품보관함 2,000원부터, 그 밖의 보관소.
 - [부산에서 해외카드로 결제하기](https://wherebusan.com/ko/guide/paying-by-card/): 부산에서 Visa·Mastercard·JCB·애플페이가 되는 곳과 아직 현금이 필요한 곳: 지하철, 버스, 택시, 가게, 전통시장.
