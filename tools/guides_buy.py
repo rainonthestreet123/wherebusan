@@ -4,7 +4,7 @@ Every price here was read on the official site on 2026-12-16 and is repeated in 
 Break-even sums are plain addition of the listed adult prices; keep them in step if a price changes.
 """
 
-S_VBP = ('Visit Busan Pass official site: pass prices (checked 2026-12-18)', 'https://www.visitbusanpass.com/')
+S_VBP = ('Visit Busan Pass official site: pass prices (checked 2027-01-01)', 'https://www.visitbusanpass.com/')
 S_VBPA = ('Visit Busan Pass official site: attraction pages and regular adult prices (checked 2026-12-18)', 'https://www.visitbusanpass.com/attractions')
 S_VBPW = ('Visit Busan Pass official site: what the pass is (physical card = top-up transport card; mobile pass)', 'https://www.visitbusanpass.com/visitBusanPass')
 S_VBPN = ('Visit Busan Pass official notice: free attractions ending 2026-12-31 (posted 2026-12-07, checked 2026-12-29)', 'https://www.visitbusanpass.com/service/notice_detail?id=PS0000001109')
@@ -71,13 +71,13 @@ CALC_TX = {
 
 GUIDES = [
   # ------------------------------------------------------------------ Visit Busan Pass
-  {'slug': 'visit-busan-pass', 'area': 'haeundae', 'src': [S_VBP, S_VBPA, S_VBPW, S_BUSAN, S_VBPN, S_KLN], 'pass': True, 'mod': '2026-12-29', 'buy_at': 0, 'calc_at': 0, 'pass_at': [3],
+  {'slug': 'visit-busan-pass', 'area': 'haeundae', 'src': [S_VBP, S_VBPA, S_VBPW, S_BUSAN, S_VBPN, S_KLN], 'pass': True, 'mod': '2027-01-01', 'buy_at': 0, 'calc_at': 0, 'pass_at': [3],
    'see': ['transit-card', 'busan-esim'], 'tx': {
     'en': dict(
-      title='Is the Visit Busan Pass worth it? (2026) Prices, break-even math and which pass to pick — Wherebusan',
+      title='Is the Visit Busan Pass worth it? (2027) Prices, break-even math and which pass to pick — Wherebusan',
       desc='Visit Busan Pass 24H ₩55,000, 48H ₩85,000, BIG3 ₩45,000, BIG5 ₩65,000. How many attractions you need to break even, using the official ticket prices.',
       h1='Is the Visit Busan Pass worth it?',
-      lead='Short answer: tick your plan in the calculator below. The pass usually pays off with two pricier Purple attractions in one day (Lotte World and the luge are next to each other), or with BIG3 spread over several days. With one cheaper paid attraction or mostly free places, skip it; whether BIG3 saves you money depends on which attractions you pick. Prices are from the official site, checked on 18 December 2026.',
+      lead='Short answer: tick your plan in the calculator below. The pass usually pays off with two pricier Purple attractions in one day (Lotte World and the luge are next to each other), or with BIG3 spread over several days. With one cheaper paid attraction or mostly free places, skip it; whether BIG3 saves you money depends on which attractions you pick. Pass prices were checked on the official site on 1 January 2027; attraction prices in the calculator on 18 December 2026.',
       secs=[('10-second pick', [
               ('Skip the pass', 'Mostly free places such as beaches and Gamcheon Culture Village, or one cheaper paid attraction. With one Purple over ₩45,000, such as Lotte World, BIG3 already costs less than its ticket.'),
               ('24H', 'Two pricier Purple attractions on one day. Lotte World + Skyline Luge in Gijang = ₩83,000 in tickets vs ₩55,000.'),
@@ -88,7 +88,7 @@ GUIDES = [
               ('Weekends', 'Some prices go up at weekends, for example Arte Museum ₩25,000 instead of ₩22,000.'),
               ('The 24 hours start at your first attraction', 'Start early and group attractions by area: Gijang (Lotte World, luge), Haeundae (BUSAN X the SKY, Beach Train, Spaland), Songdo and Nampo (Cable Car, Busan Tower).'),
               ('Check before you go', 'Official notice (posted 2026-12-07): from 2027-01-01 the pass no longer gives free entry to Taejongdae Danubi Train, Busan Diamond Bay Yacht, Surfholic Dadaepo and the Nakdong River Eco Tour Cruise (last free day 2026-12-31). These four attractions are not in the calculator. Do not count them as free admissions when estimating your 2027 pass savings. Klook shows a notice that Suyeongman yacht operations are currently unavailable, so yachts are not in the calculator. Some places, such as SEA LIFE, give a discount rather than free entry. Opening days change; check each attraction on the official site.')]),
-            ('Pass prices (official site, 18 Dec 2026)', [
+            ('Pass prices (official site, 1 Jan 2027)', [
               ('24H: ₩55,000', 'Free entry to the included attractions for 24 hours, counted from your first attraction.'),
               ('48H: ₩85,000', 'The same, for 48 hours.'),
               ('BIG3: ₩45,000', 'Choose 3 attractions: 1 from the Purple group and 2 from the Blue group.'),
@@ -99,10 +99,10 @@ GUIDES = [
               ('BIG3 (₩45,000)', 'Pays off when your three picks add up to more than ₩45,000. BUSAN X the SKY + Cable Car + Busan Tower = ₩65,000, saving ₩20,000; with Lotte World as the Purple pick, ₩85,000, saving ₩40,000. Cheap picks do not: City Tour + Busan Tower + Museum of Movies = ₩42,000, less than the pass.'),
               ('BIG5 (₩65,000)', 'For this combination it pays off: Lotte World + Skyline Luge + Cable Car + Busan Tower = ₩119,000, saving ₩54,000 before your fifth pick. With cheaper picks, check the calculator.')])]),
     'zh-TW': dict(
-      title='Visit Busan Pass 值得買嗎？（2026）價格、回本計算與怎麼選｜Wherebusan',
+      title='Visit Busan Pass 值得買嗎？（2027）價格、回本計算與怎麼選｜Wherebusan',
       desc='Visit Busan Pass 24H 55,000 韓元、48H 85,000 韓元、BIG3 45,000 韓元、BIG5 65,000 韓元。用官方票價算給你看，去幾個景點才回本。',
       h1='Visit Busan Pass 值得買嗎？',
-      lead='先說結論：在下面的計算機勾選你的行程。一天內去兩個票價較高的紫色景點（樂天世界和斜坡滑車就在隔壁），或用 BIG3 分幾天去，通常就划算。只去一個較便宜的付費景點、或大多是免費景點就不用買；BIG3 划不划算要看你選哪些景點。價格來自官方網站，2026 年 12 月 18 日確認。',
+      lead='先說結論：在下面的計算機勾選你的行程。一天內去兩個票價較高的紫色景點（樂天世界和斜坡滑車就在隔壁），或用 BIG3 分幾天去，通常就划算。只去一個較便宜的付費景點、或大多是免費景點就不用買；BIG3 划不划算要看你選哪些景點。通票價格於 2027 年 1 月 1 日在官方網站確認；計算機裡的景點價格為 2026 年 12 月 18 日確認。',
       secs=[('10 秒決定', [
               ('不用買', '大多是海灘、甘川文化村這類免費景點，或只去一個較便宜的付費景點。如果是樂天世界這種超過 45,000 韓元的紫色景點，BIG3 就已經比門票便宜。'),
               ('24H', '一天去兩個較貴的紫色景點。機張的樂天世界 + 斜坡滑車原價 83,000 韓元，通票 55,000 韓元。'),
@@ -113,7 +113,7 @@ GUIDES = [
               ('週末', '有些景點週末比較貴，例如 Arte Museum 是 25,000 韓元，平日 22,000 韓元。'),
               ('24 小時從第一個景點開始算', '早點出發，按區域排：機張（樂天世界、斜坡滑車）、海雲台（BUSAN X the SKY、海邊列車、Spaland）、松島與南浦（纜車、釜山塔）。'),
               ('出發前確認', '官方公告（2026-12-07）：2027-01-01 起，太宗台 Danubi 列車、釜山 Diamond Bay 遊艇、Surfholic 多大浦、洛東江生態探訪船不再可用通行證免費入場（最後一天 2026-12-31）。這四處不在計算器裡；估算 2027 年通行證可省多少時，請不要把它們算成免費入場。Klook 公告目前水營灣遊艇暫停營運，所以計算機沒有放遊艇。像 SEA LIFE 這類景點是折扣而不是免費。營業日會變動，請在官方網站確認各景點。')]),
-            ('通票價格（官方網站，2026/12/18）', [
+            ('通票價格（官方網站，2027/1/1）', [
               ('24H：55,000 韓元', '從第一個景點入場起 24 小時內，合作景點免費入場。'),
               ('48H：85,000 韓元', '同上，48 小時。'),
               ('BIG3：45,000 韓元', '選 3 個景點：紫色組 1 個、藍色組 2 個。'),
@@ -124,10 +124,10 @@ GUIDES = [
               ('BIG3（45,000 韓元）', '三個加起來超過 45,000 韓元才划算。BUSAN X the SKY + 纜車 + 釜山塔是 65,000 韓元，省 20,000 韓元；紫色選樂天世界的話是 85,000 韓元，省 40,000 韓元。選便宜的就不划算：城市觀光巴士 + 釜山塔 + 電影體驗博物館 = 42,000 韓元，比通票便宜。'),
               ('BIG5（65,000 韓元）', '這個組合是划算的：樂天世界 + 斜坡滑車 + 纜車 + 釜山塔 = 119,000 韓元，第五個還沒用就已省 54,000 韓元。選比較便宜的景點時，請用計算機確認。')])]),
     'ja': dict(
-      title='ビジット釜山パスはお得？（2026）料金・元が取れる計算・選び方｜Wherebusan',
+      title='ビジット釜山パスはお得？（2027）料金・元が取れる計算・選び方｜Wherebusan',
       desc='ビジット釜山パス 24H 55,000ウォン、48H 85,000ウォン、BIG3 45,000ウォン、BIG5 65,000ウォン。公式の入場料で、何か所回れば元が取れるか計算します。',
       h1='ビジット釜山パスはお得？',
-      lead='結論：下の計算機で予定をチェックしてください。1日に高めのパープル施設を2つ（ロッテワールドとリュージュは隣同士）回るか、BIG3で数日に分けて使うなら、たいていお得。安めの有料施設が1つだけ、または無料スポット中心なら不要です。BIG3がお得かどうかは選ぶ施設次第です。料金は公式サイトで2026年12月18日に確認しました。',
+      lead='結論：下の計算機で予定をチェックしてください。1日に高めのパープル施設を2つ（ロッテワールドとリュージュは隣同士）回るか、BIG3で数日に分けて使うなら、たいていお得。安めの有料施設が1つだけ、または無料スポット中心なら不要です。BIG3がお得かどうかは選ぶ施設次第です。パスの料金は2027年1月1日、計算機の施設料金は2026年12月18日に公式サイトで確認しました。',
       secs=[('10秒で決める', [
               ('パスは不要', 'ビーチや甘川文化村など無料スポット中心、または安めの有料施設が1つだけ。ロッテワールドのように45,000ウォンを超えるパープル1つなら、BIG3のほうがチケットより安くなります。'),
               ('24H', '高めのパープル施設を1日に2つ。機張のロッテワールド＋スカイラインリュージュは正規83,000ウォン、パス55,000ウォン。'),
@@ -138,7 +138,7 @@ GUIDES = [
               ('週末', '週末に上がる施設もあります。例：アルテミュージアムは平日22,000ウォン、週末25,000ウォン。'),
               ('24時間は最初の施設から', '早めに出て、エリアごとに回りましょう：機張（ロッテワールド、リュージュ）、海雲台（BUSAN X the SKY、海辺列車、スパランド）、松島・南浦（ケーブルカー、釜山タワー）。'),
               ('行く前に確認', '公式のお知らせ（2026-12-07掲載）：2027-01-01から、太宗台ダヌビ列車、釜山ダイヤモンドベイヨット、サーフホリック多大浦、洛東江生態探訪船はパスで無料入場できなくなります（無料は2026-12-31まで）。この4か所は計算機に入っていません。2027年のパスでいくら得になるかを計算するときは、無料入場として数えないでください。Klookに水営湾のヨット運航中止のお知らせがあるため、ヨットは計算機に入れていません。SEA LIFEのように無料ではなく割引の施設もあります。営業日は変わるので、各施設を公式サイトで確認してください。')]),
-            ('パスの料金（公式サイト、2026年12月18日）', [
+            ('パスの料金（公式サイト、2027年1月1日）', [
               ('24H：55,000ウォン', '最初のスポットに入った時から24時間、対象スポットに無料で入れます。'),
               ('48H：85,000ウォン', '同じく48時間。'),
               ('BIG3：45,000ウォン', 'スポットを3か所選びます：パープル1か所、ブルー2か所。'),
@@ -149,10 +149,10 @@ GUIDES = [
               ('BIG3（45,000ウォン）', '3つの合計が45,000ウォンを超えればお得。BUSAN X the SKY＋ケーブルカー＋釜山タワーは65,000ウォンで20,000ウォンお得、パープルをロッテワールドにすると85,000ウォンで40,000ウォンお得。安い施設だけだと逆：シティツアー＋釜山タワー＋映画体験博物館は42,000ウォンでパスより安い。'),
               ('BIG5（65,000ウォン）', 'この組み合わせならお得：ロッテワールド＋リュージュ＋ケーブルカー＋釜山タワー＝119,000ウォン、5つ目を使う前に54,000ウォンお得。安い施設を選ぶなら計算機で確認を。')])]),
     'ko': dict(
-      title='비짓부산패스 살 만할까? (2026) 가격·본전 계산·고르는 법 — Wherebusan',
+      title='비짓부산패스 살 만할까? (2027) 가격·본전 계산·고르는 법 — Wherebusan',
       desc='비짓부산패스 24H 55,000원, 48H 85,000원, BIG3 45,000원, BIG5 65,000원. 공식 입장료로 몇 곳 가야 본전인지 계산해 드려요.',
       h1='비짓부산패스 살 만할까?',
-      lead='결론: 아래 계산기에 일정을 체크해 보세요. 하루에 비싼 보라 2곳(롯데월드와 루지는 바로 옆이에요)을 가거나, BIG3로 며칠에 나눠 쓰면 보통 이득이에요. 싼 유료 1곳뿐이거나 무료 명소 위주면 안 사도 돼요. BIG3가 이득인지는 고르는 곳에 따라 달라요. 가격은 공식 사이트에서 2026년 12월 18일에 확인했어요.',
+      lead='결론: 아래 계산기에 일정을 체크해 보세요. 하루에 비싼 보라 2곳(롯데월드와 루지는 바로 옆이에요)을 가거나, BIG3로 며칠에 나눠 쓰면 보통 이득이에요. 싼 유료 1곳뿐이거나 무료 명소 위주면 안 사도 돼요. BIG3가 이득인지는 고르는 곳에 따라 달라요. 패스 가격은 2027년 1월 1일, 계산기 시설 가격은 2026년 12월 18일에 공식 사이트에서 확인했어요.',
       secs=[('10초 만에 고르기', [
               ('안 사도 돼요', '해변·감천문화마을 같은 무료 명소 위주이거나 싼 유료 1곳뿐일 때. 롯데월드처럼 45,000원 넘는 보라 1곳이면 BIG3가 그 입장권보다 싸요.'),
               ('24H', '하루에 비싼 보라 2곳. 기장의 롯데월드 + 스카이라인 루지 정가 83,000원 vs 패스 55,000원.'),
@@ -163,7 +163,7 @@ GUIDES = [
               ('주말', '주말에 오르는 곳도 있어요. 예: 아르떼뮤지엄 주중 22,000원, 주말 25,000원.'),
               ('24시간은 첫 입장부터', '일찍 나가서 동네별로 묶으세요: 기장(롯데월드·루지), 해운대(부산엑스더스카이·해변열차·스파랜드), 송도·남포(케이블카·부산타워).'),
               ('가기 전에 확인', '공식 공지(2026-12-07 게시): 2027-01-01부터 태종대 다누비열차, 부산 다이아몬드베이 요트, 서프홀릭 다대포, 낙동강 생태탐방선은 패스로 무료 입장이 안 됩니다(무료는 2026-12-31까지). 이 4곳은 계산기에 포함되어 있지 않으며, 2027년 패스 이용에 따른 절약액을 계산할 때 무료 입장 혜택으로 포함하지 마세요. 클룩에 수영만 요트 운항 중단 공지가 있어서 요트는 계산기에서 뺐어요. 씨라이프처럼 무료가 아니라 할인인 곳도 있어요. 운영일이 바뀌니 공식 사이트에서 곳곳 확인하세요.')]),
-            ('패스 가격 (공식 사이트, 2026-12-18)', [
+            ('패스 가격 (공식 사이트, 2027-01-01)', [
               ('24H: 55,000원', '첫 관광지 입장부터 24시간 동안 제휴 관광지 무료 입장.'),
               ('48H: 85,000원', '같은 조건으로 48시간.'),
               ('BIG3: 45,000원', '관광지 3곳 선택: 보라색 1곳, 파란색 2곳.'),

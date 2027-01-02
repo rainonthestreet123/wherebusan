@@ -202,19 +202,19 @@ AWARDS = [
 ]
 
 AW = {
-    'ko': dict(h='2026 올리브영 어워즈 수상템', lead='올리브영 고객 구매 데이터(국내 매장·온라인·글로벌몰)로 뽑은 올해 부문별 수상 제품 중 여행 중에 사기 좋은 것만 골랐어요. 한국인만의 순위는 아니에요. 매장에서 한글 이름을 보여주면 찾기 쉬워요. 재고는 매장마다 달라요.',
+    'ko': dict(h='2026 올리브영 어워즈 수상템', lead='올리브영 고객 구매 데이터(국내 매장·온라인·글로벌몰)로 뽑은 2026년 부문별 수상 제품 중 여행 중에 사기 좋은 것만 골랐어요. 한국인만의 순위는 아니에요. 매장에서 한글 이름을 보여주면 찾기 쉬워요. 재고는 매장마다 달라요.',
                copy='한글 이름 복사', copied='복사됐어요', fail='복사가 안 돼요. 위 한글 이름을 보여주세요', size='본품',
                src='부문·순위는 올리브영 공식 2026 어워즈 수상 목록 기준(2026년 12월 22일 확인). 2025년 7월~2026년 6월 구매 데이터 약 1.9억 건으로 38개 부문 158개 상품을 뽑았어요. 용량은 본품 1개 기준이고, 가격과 어워즈 한정 기획은 매장·시기마다 달라요.',
                l1='공식 수상 목록', l2='선정 기준'),
-    'en': dict(h='2026 Olive Young Awards: picks worth finding', lead='A few of this year\'s category winners, picked from Olive Young\'s own customer purchase data (stores in Korea, online and Olive Young Global), that are easy to buy on a trip. It is not a Koreans-only ranking. Showing the Korean name in store makes them easier to find. Stock varies by store.',
+    'en': dict(h='2026 Olive Young Awards: picks worth finding', lead='A few of the 2026 category winners, picked from Olive Young\'s own customer purchase data (stores in Korea, online and Olive Young Global), that are easy to buy on a trip. It is not a Koreans-only ranking. Showing the Korean name in store makes them easier to find. Stock varies by store.',
                copy='Copy Korean name', copied='Copied', fail='Could not copy. Show the Korean name above', size='Single item',
                src='Categories and ranks are from Olive Young\'s official 2026 award list, checked 22 December 2026. The awards used about 190 million purchases from July 2025 to June 2026 to pick 158 products in 38 categories. Sizes are for one main item. Prices and award gift sets vary by store and week.',
                l1='Official award list', l2='How winners were chosen'),
-    'zh-TW': dict(h='2026 Olive Young 年度大賞：值得找的得獎品', lead='從 Olive Young 自家顧客購買數據（韓國門市、線上與 Olive Young Global）選出的今年各類得獎品中，挑了旅行時好買的幾樣。不是只看韓國人的排名。在門市出示韓文名稱比較好找，各門市庫存不同。',
+    'zh-TW': dict(h='2026 Olive Young 年度大賞：值得找的得獎品', lead='從 Olive Young 自家顧客購買數據（韓國門市、線上與 Olive Young Global）選出的 2026 年各類得獎品中，挑了旅行時好買的幾樣。不是只看韓國人的排名。在門市出示韓文名稱比較好找，各門市庫存不同。',
                   copy='複製韓文名稱', copied='已複製', fail='無法複製，請出示上方的韓文名稱', size='單品',
                   src='類別與名次依 Olive Young 官方 2026 年度大賞得獎名單（2026 年 12 月 22 日確認）。大賞以 2025 年 7 月至 2026 年 6 月約 1.9 億筆購買數據，選出 38 個類別 158 項商品。容量為單一本品，價格與得獎限定組合依門市與時期而異。',
                   l1='官方得獎名單', l2='評選標準'),
-    'ja': dict(h='2026 オリーブヤングアワード：探す価値のある受賞アイテム', lead='オリーブヤング自身の購買データ（韓国の店舗・オンライン・Olive Young Global）で選ばれた今年の部門別受賞アイテムから、旅行中に買いやすいものを選びました。韓国人だけのランキングではありません。店頭で韓国語名を見せると探しやすいです。在庫は店舗によって異なります。',
+    'ja': dict(h='2026 オリーブヤングアワード：探す価値のある受賞アイテム', lead='オリーブヤング自身の購買データ（韓国の店舗・オンライン・Olive Young Global）で選ばれた2026年の部門別受賞アイテムから、旅行中に買いやすいものを選びました。韓国人だけのランキングではありません。店頭で韓国語名を見せると探しやすいです。在庫は店舗によって異なります。',
                copy='韓国語名をコピー', copied='コピーしました', fail='コピーできません。上の韓国語名を見せてください', size='本品',
                src='部門・順位はオリーブヤング公式の2026アワード受賞リストより（2026年12月22日確認）。2025年7月〜2026年6月の購買データ約1.9億件から、38部門158商品を選出。容量は本品1個、価格とアワード限定セットは店舗・時期によって異なります。',
                l1='公式受賞リスト', l2='選定基準'),
