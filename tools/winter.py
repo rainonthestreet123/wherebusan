@@ -2,8 +2,8 @@
 
 Facts checked 2026-12-22 on official pages only (Visit Busan / Busan city calendar). Countdown Busan added from its official site on
 2026-12-23 (EXTRA). Late metro from Gwangan/Geumnyeonsan added 2026-12-30 from the official notice (no times). No road closures: not confirmed. Each row carries its own end (Korea time): pages hide it in the browser from then on (script in index.src.html), and
-tools/audit.py fails 3 days later so it is taken out of the HTML. Removal PRs: Jan 1 (countdown, late metro and the
-Gwangalli luggage row: done), Jan 11, Feb 1.
+tools/audit.py fails 3 days later so it is taken out of the HTML. Removal PRs: Jan 1 (countdown and late metro: done), Jan 11, Feb 1.
+The luggage row (LUGGAGE) is on all three areas and ends with each area's block.
 """
 
 # area -> list of rows (until, official URL, {lang: (title, when, where)}). `until` is a Korea-time date or date+time:
@@ -57,3 +57,10 @@ HOTEL_ALT = {
      'ja': ('南浦周辺の宿を探す（Klook）', '料金で釜山のホテルを比べ、南浦・中区エリアを選べば光復路やチャガルチまで歩けます。'),
      'ko': ('남포 근처 숙소 찾기 (Klook)', '가격으로 부산 호텔을 비교하고 남포·중구를 고르면 광복로·자갈치까지 걸어갈 수 있어요.')},
 }
+
+# All three winter areas (#50, Muse 1/2): a row to the luggage guide for people going to the lights with bags.
+# Internal link, no affiliate, no dates or prices here; it ends with the area's block (same data-until as its last row).
+LUGGAGE = {'en': 'Seeing the lights with bags? Store them first and walk light',
+           'zh-TW': '帶著行李去看燈光節？先寄放再輕鬆逛',
+           'ja': '荷物を持ってイルミネーションへ？先に預けて身軽に',
+           'ko': '짐 들고 빛축제 가세요? 먼저 맡기고 가볍게 걸어요'}
